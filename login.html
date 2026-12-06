@@ -1,91 +1,100 @@
 <!doctype html>
 <html lang="pt-BR" data-theme="light">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>login</title>
-    <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | Floraweb</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
 </head>
-<body class="bg-[#F7FAF6] font-['Inter',sans-serif] text-[#26292C]">
-    <main id="app" class="flex min-h-svh flex-col lg:grid lg:grid-cols-2">
-        <aside aria-label="Apresentação do Floraweb" class="bg-[#183D23] px-6 py-6 text-white sm:px-10 lg:py-16">
-            <div class="mx-auto flex max-w-xl flex-col items-center gap-4 text-center lg:items-start lg:gap-8 lg:text-left">
-                <a href="index.html" class="flex items-center gap-2.5 font-['Manrope',sans-serif] text-2xl leading-tight font-bold text-[#E8F3E9] hover:text-[#A8CFA9]">
-                    <img src="assets/simbolo-cadastro.svg" width="39" height="39" alt="">
-                    Floraweb
-                </a>
+<body class="font-['Inter',sans-serif] text-[#183D23]">
+  <main id="app" class="grid min-h-screen lg:grid-cols-2">
+    <aside aria-labelledby="titulo-apresentacao" class="flex items-center bg-[#042222] bg-[url(assets/textura-jardim.png)] px-6 py-8 text-[#F5F6E7] lg:px-12 lg:py-12">
+      <div class="mx-auto w-full max-w-xl">
+        <a href="index.html" class="inline-block">
+          <img src="assets/Marca.png" width="166" height="29" alt="Floraweb — Início">
+        </a>
+        <p class="mt-7 font-semibold text-[#A8CFA9] lg:mt-10">Bem-vindo ao Floraweb</p>
+        <h2 id="titulo-apresentacao" class="mt-2 font-['Manrope',sans-serif] text-3xl leading-tight font-bold sm:text-4xl xl:text-5xl">
+          Continue acompanhando o verde do bairro
+        </h2>
+        <p class="mt-4 max-w-md text-[#E8F3E9] sm:text-lg">
+          Acesse sua conta e continue ajudando a mapear o bairro Potengi.
+        </p>
+        <img src="assets/cadastro-potengi.png" alt="Ilustração de casas e árvores no Potengi" class="mt-6 hidden h-auto w-full sm:block lg:mt-8">
+        <p class="mt-5 text-sm text-[#A8CFA9]">Potengi, Natal — RN</p>
+      </div>
+    </aside>
 
-                <div>
-                    <p class="text-sm leading-normal lg:text-base">Bem-vindo ao Flora Web</p>
-                    <p class="max-w-lg font-['Manrope',sans-serif] text-2xl leading-tight font-semibold sm:text-3xl lg:text-5xl">Juntos por um bairro mais verde.</p>
-                    <p class="mt-2 max-w-lg text-sm leading-normal font-medium lg:mt-0 lg:min-h-20 lg:text-lg">Acesse sua conta e participe da comunidade.</p>
-                </div>
+    <section aria-labelledby="titulo-login" class="flex items-center bg-[#FAF4E6] bg-[url(assets/textura-jardim.png)] px-6 py-10 lg:px-12">
+      <div class="mx-auto w-full max-w-lg">
+        <h1 id="titulo-login" class="font-['Manrope',sans-serif] text-4xl leading-tight font-bold sm:text-5xl">Bem-vindo de volta</h1>
 
-                <img src="assets/cadastro-potengi.png" class="hidden h-auto w-full lg:block" alt="">
-                <p class="hidden text-sm leading-normal lg:block">Potengi, Natal — RN</p>
+        <form id="form-login" @submit.prevent="entrar" method="post" class="mt-6 grid gap-6">
+          <div class="grid gap-5">
+            <div class="grid gap-2.5">
+              <label for="email" class="font-medium">E-mail</label>
+              <input id="email" name="email" v-model.trim="email" type="email" autocomplete="username" placeholder="Seu e-mail" required
+                class="input h-12 w-full rounded-lg border-[#657667] bg-[#FFFCF2] px-5 text-sm placeholder:text-[#285C35]">
             </div>
-        </aside>
 
-        <section aria-labelledby="titulo-login" class="flex flex-1 items-center justify-center px-5 py-8 sm:px-10 sm:py-12 xl:pr-20">
-            <div class="flex w-full max-w-xl flex-col gap-6 lg:gap-8">
-                <h1 id="titulo-login" class="font-['Manrope',sans-serif] text-3xl leading-tight font-bold text-[#173D23] sm:text-4xl lg:text-5xl xl:text-6xl">Bem-vindo de volta</h1>
-
-                <div class="grid gap-4 lg:gap-5">
-                    <div class="grid gap-2.5">
-                        <label for="email">E-mail</label>
-                        <input id="email" name="email" type="email" autocomplete="username" placeholder="Seu e-mail" v-model="email" class="input h-12 w-full rounded-lg border-[#657667] bg-white px-4 text-sm placeholder:text-[#285C35] lg:h-14 lg:px-5">
-                    </div>
-
-                    <div class="grid gap-2.5">
-                        <label for="senha">Senha</label>
-                        <input id="senha" name="senha" type="password" autocomplete="current-password" placeholder="Sua senha" v-model="senha" class="input h-12 w-full rounded-lg border-[#657667] bg-white px-4 text-sm placeholder:text-[#285C35] lg:h-14 lg:px-5">
-                    </div>
-                </div>
-
-                <div class="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
-                    <label class="flex cursor-pointer items-center gap-2 lg:gap-3">
-                        <input name="lembrar" type="checkbox" v-model="lembrar" class="checkbox size-4 rounded border-[#A8CFA9] bg-[#E6F1E7] checked:border-[#285C35] checked:bg-[#285C35] checked:text-white">
-                        <span>Lembrar de mim</span>
-                    </label>
-
-                    <span class="font-semibold text-[#285C35] transition-colors hover:text-[#367A46] hover:underline">Esqueci minha senha</span>
-                </div>
-
-                <div class="grid gap-3 text-center">
-                    <button type="button" @click="fazerLogin" class="btn flex h-12 w-full items-center justify-center rounded-2xl border-0 bg-[#285C35] text-center text-base font-bold text-[#E8F3E9] shadow-none transition-colors hover:bg-[#183D23] lg:h-14 lg:text-lg">Entrar</button>
-
-                    <p class="text-sm leading-normal text-black">Não tem conta? <a href="cadastro.html" class="font-semibold text-[#285C35] transition-colors hover:text-[#367A46] hover:underline">Cadastre-se</a></p>
-                </div>
+            <div class="grid gap-2.5">
+              <label for="senha" class="font-medium">Senha</label>
+              <input id="senha" name="senha" type="password" autocomplete="current-password" placeholder="Sua senha" minlength="8" required
+                class="input h-12 w-full rounded-lg border-[#657667] bg-[#FFFCF2] px-5 text-sm placeholder:text-[#285C35]">
             </div>
-        </section>
-    </main>
+          </div>
 
-    <script>
-        const { createApp } = Vue;
+          <div class="text-sm">
+            <label class="flex cursor-pointer items-center gap-3">
+              <input id="lembrar" name="lembrar" v-model="lembrar" type="checkbox" class="checkbox size-5 rounded border-[#A8CFA9] bg-[#E6F1E7] checked:border-[#285C35] checked:bg-[#285C35] checked:text-white">
+              <span>Lembrar de mim</span>
+            </label>
+          </div>
 
-        createApp({
-            data() {
-                return {
-                    email: '',
-                    senha: '',
-                    lembrar: false
-                };
-            },
-            methods: {
-                fazerLogin() {
-                    if (!this.email || !this.senha) {
-                        alert('Preencha o e-mail e a senha.');
-                        return;
-                    }
-                    alert('Login realizado para: ' + this.email);
-                }
+
+          <div class="grid gap-3 text-center">
+            <button type="submit" class="btn h-12 w-full rounded-2xl border-0 bg-[#285C35] text-lg font-bold text-[#E8F3E9] shadow-none hover:bg-[#183D23]">Entrar</button>
+            <p class="text-sm">Não tem conta? <a href="cadastro.html" class="font-semibold text-[#285C35] hover:underline">Cadastre-se</a></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const chaveEmail = 'floraweb-email-lembrado';
+
+    Vue.createApp({
+      data() {
+        return { email: '', lembrar: false };
+      },
+      mounted() {
+        try {
+          this.email = localStorage.getItem(chaveEmail) || '';
+          this.lembrar = Boolean(this.email);
+        } catch {
+          // O e-mail é opcional no armazenamento do navegador.
+        }
+      },
+      methods: {
+        entrar() {
+          try {
+            if (this.lembrar) {
+              localStorage.setItem(chaveEmail, this.email);
+            } else {
+              localStorage.removeItem(chaveEmail);
             }
-        }).mount('#app');
-    </script>
+          } catch {
+          }
+          window.location.href = 'perfil.html';
+        }
+      }
+    }).mount('#app');
+  </script>
 </body>
 </html>
