@@ -14,7 +14,9 @@
             background: #e8f3e9;
         }
 
-        #sobre h2 {
+        #sobre h2,
+        #ferramentas h2,
+        #ferramentas .titulo-ferramenta {
             font-family: 'Manrope', Arial, sans-serif;
         }
 
@@ -282,6 +284,73 @@
                         <path d="M2 3L10 11L18 3" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
                 </a>
+            </div>
+        </section>
+
+        <section id="ferramentas" class="bg-[#f2f4f7]">
+            <div class="max-w-[1440px] min-h-[720px] mx-auto px-6 lg:px-[8.33%] py-[69px]">
+                <div class="mb-[55px]">
+                    <p class="text-base font-semibold text-[#285c35]">Nossas ferramentas</p>
+                    <h2 class="text-4xl lg:text-[48px] font-semibold leading-[1.2] text-[#183d23]">
+                        Ferramentas do Floraweb
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-[30px] items-center">
+                    <div class="card rounded-lg overflow-hidden h-[230px] bg-[#e8f3e9]">
+                        <img src="assets/mapa-ferramenta.png" alt="Ilustração de um mapa com pontos de localização" class="w-full h-[150px] object-cover">
+                        <a href="#prioridades" class="btn w-full h-20 bg-[#285c35] text-[#e8f3e9] text-[18px] font-semibold rounded-lg border-none shadow-none justify-between px-5">
+                            Mapeamento interativo
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div class="flex flex-col gap-5">
+                        <a href="#panorama" class="card bg-[#dedfe0] rounded-lg p-[19px] min-h-[105px] flex flex-col gap-4 text-[#183d23]">
+                            <h3 class="titulo-ferramenta text-[24px] leading-[1.2] font-bold">Diagnóstico territorial</h3>
+                            <p class="flex items-center gap-[10px] text-base font-bold">
+                                Conheça o território.
+                                <svg width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true">
+                                    <path d="M1 1L6 6L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </p>
+                        </a>
+
+                        <div class="card bg-[#dedfe0] rounded-lg p-[19px] flex flex-col gap-4 text-[#183d23]">
+                            <h3 class="titulo-ferramenta max-w-[321px] text-[24px] leading-[1.2] font-bold">
+                                Recomendação de espécies
+                            </h3>
+                            <p class="flex items-center gap-[10px] text-base font-bold">
+                                Escolha a árvore adequada.
+                                <svg width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true">
+                                    <path d="M1 1L6 6L1 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-[21px] mt-[18px]">
+                    <div class="card bg-[#dedfe0] rounded-lg min-h-[180px] p-5 flex flex-col gap-[30px]">
+                        <div class="w-6 h-6 rounded-full bg-[#367a46]"></div>
+                        <h3 class="text-base font-bold text-[#183d23]">Gestão e manutenção</h3>
+                        <p class="text-sm text-[#5f656d]">Acompanhe registros</p>
+                    </div>
+
+                    <div class="card bg-[#dedfe0] rounded-lg min-h-[180px] p-5 flex flex-col gap-[30px]">
+                        <div class="w-6 h-6 rounded-full bg-[#367a46]"></div>
+                        <h3 class="text-base font-bold text-[#183d23]">Registro de locais</h3>
+                        <p class="text-sm text-[#5f656d]">Identifique necessidades</p>
+                    </div>
+
+                    <div class="card bg-[#dedfe0] rounded-lg min-h-[180px] p-5 flex flex-col gap-[30px]">
+                        <div class="w-6 h-6 rounded-full bg-[#367a46]"></div>
+                        <h3 class="text-base font-bold text-[#183d23]">Comunidade</h3>
+                        <p class="text-sm text-[#5f656d]">Compartilhe ideias</p>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
