@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão e manutenção | Floraweb</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f7faf6; color: #183d23; font: 16px/1.4 'Inter', Arial, sans-serif; }
+        h1, h2, h3, p { margin: 0; }
+        h1, h2, h3, .numero { font-family: 'Manrope', Arial, sans-serif; }
+        button, input, select, textarea { font: inherit; }
+        button { cursor: pointer; }
+        button:focus-visible, a:focus-visible { outline: 2px solid #367a46; outline-offset: 3px; }
+        [v-cloak] { display: none; }
+        .cabecalho { background: #183d23; color: white; }
+        .navbar { width: 84.45%; max-width: 1216px; min-height: 110px; margin: auto; padding: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+        .marca { width: 166px; height: 29px; object-fit: contain; flex-shrink: 0; }
+        .marca-reserva { display: flex; align-items: center; gap: 8px; color: #a8cfa9; font-size: 29px; font-family: 'Manrope', Arial, sans-serif; }
+        .nav { display: flex; align-items: center; gap: clamp(16px, 3.9vw, 56px); margin-left: auto; white-space: nowrap; }
+        .nav a { color: white; text-decoration: none; }
+        .nav .ativo { color: #bee6c1; }
+        .acoes { display: flex; align-items: center; gap: 16px; }
+        .busca { display: flex; align-items: center; gap: 8px; width: 214px; height: 42px; padding: 0 12px; border: 1px solid #a8cfa9; border-radius: 8px; background: transparent; color: #e8f3e9; font-size: 14px; text-align: left; }
+        .busca img { width: 20px; height: 20px; }
+        .perfil { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #a8cfa9; border-radius: 50%; background: transparent; color: #a8cfa9; flex-shrink: 0; }
+        .perfil img { width: 24px; height: 24px; }
+        .menu-mobile { display: none; }
+        .conteudo { width: 84.45%; max-width: 1216px; min-height: 1090px; margin: auto; padding: 66px 0 60px; }
+        .titulo { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 44px; }
+        .caminho { font-size: 18px; font-weight: 600; color: #777; }
+        h1, .titulo-registros { font-size: 40px; line-height: 1.2; font-weight: 700; }
+        .descricao { color: #52665a; font-size: 14px; margin-top: 5px; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 8px; font-size: 16px; font-weight: 600; text-transform: none; box-shadow: none; }
+        .verde { background: #285c35; color: #e8f3e9; }
+        .bege { background: #f7ede3; color: #593a25; }
+        .novo { width: 266px; height: 60px; background: #275833; color: white; justify-content: flex-start; gap: 24px; }
+        .novo span { font-size: 18px; font-weight: 400; }
+        .resumo { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 29px; margin-bottom: 25px; }
+        .resumo .card { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 10px; height: 230px; padding: 24px 20px; background: white; border: 1px solid #cbdacd; border-radius: 12px; color: #484d55; }
+        .resumo .pendente { background: #f7ede3; border: 0; border-radius: 8px; color: #593a25; }
+        .numero { font-size: 48px; line-height: 1.2; font-weight: 600; }
+        .legenda { font-size: 14px; color: #5f656d; }
+        .pendente .legenda { color: #593a25; }
+        .titulo-registros { margin-bottom: 18px; }
+        .filtros { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 0; }
+        .tabela-area { overflow-x: auto; }
+        .registros { width: 100%; min-width: 670px; table-layout: fixed; border-collapse: separate; border-spacing: 0 12px; text-align: left; }
+        .registros th, .registros td { height: 59px; padding: 12px 12px 12px 0; border: 0; vertical-align: middle; font-size: 16px; overflow-wrap: anywhere; }
+        .registros th { background: #285c35; color: #e8f3e9; font-size: 14px; font-weight: 600; }
+        .registros td { background: #e8f3e9; color: #183d23; }
+        .registros tr > :first-child { padding-left: 20px; border-radius: 6px 0 0 6px; }
+        .registros tr > :last-child { border-radius: 0 6px 6px 0; }
+        .registros tbody tr:hover td { background: #d9eadb; }
+        .registros tbody tr { cursor: pointer; }
+        .detalhes { border: 0; background: none; color: inherit; padding: 0; text-align: left; }
+        .detalhes:hover { text-decoration: underline; }
+        .vazio { text-align: center; cursor: default; }
+        dialog.modal { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; padding: 16px; margin: 0; border: 0; background: transparent; overflow: auto; color: #183d23; }
+        dialog.modal:not([open]) { display: none; }
+        dialog.modal[open] { display: flex; align-items: center; justify-content: center; visibility: visible; opacity: 1; }
+        dialog::backdrop { background: rgba(0, 0, 0, .45); }
+        .modal-box { position: relative; width: 552px; max-width: 100%; max-height: calc(100dvh - 32px); overflow-y: auto; background: white; padding: 32px 36px; border-radius: 20px; box-shadow: none; margin: auto; transform: none; }
+        .modal-lista { width: 550px; padding: 26px 30px; border-radius: 16px; }
+        .modal-grande { width: 700px; min-height: 0; padding: 42px; border-radius: 8px; }
+        .modal-conteudo { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+        .modal-lista .modal-conteudo { gap: 10px; }
+        .modal-tipo { font-size: 14px; font-weight: 600; color: #593a25; }
+        .modal-titulo { font-size: 32px; font-weight: 600; line-height: 1.2; }
+        .modal-texto { font-size: 16px; color: #285c35; }
+        .campo { display: flex; flex-direction: column; gap: 3px; width: 100%; padding: 10px 14px; border-radius: 8px; background: #e8f3e9; }
+        .campo-titulo { font-size: 14px; font-weight: 600; color: #285c35; }
+        .campo input, .campo select, .campo textarea { width: 100%; min-width: 0; border: 0; border-radius: 4px; background: transparent; color: #183d23; padding: 2px 0; outline-offset: 2px; }
+        .campo input::placeholder, .campo textarea::placeholder { color: #52665a; opacity: 1; }
+        .campo textarea { resize: vertical; min-height: 44px; }
+        .modal-acoes { display: flex; flex-wrap: wrap; gap: 12px; }
+        .lista-opcoes { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+        .categorias-busca { display: flex; flex-wrap: wrap; gap: 8px; }
+        .categorias-busca .btn { padding: 0 12px; font-size: 14px; min-height: 36px; height: 36px; }
+        .fechar-x { display: block; margin: 0 0 10px auto; border: 0; background: transparent; color: #183d23; width: 24px; height: 24px; }
+        .ficha { display: grid; grid-template-columns: minmax(0, 297px) minmax(0, 1fr); gap: 36px; align-items: start; }
+        .foto-local { width: 100%; height: 344px; border-radius: 16px; object-fit: contain; }
+        .foto-reserva { display: grid; place-items: center; text-align: center; height: 344px; border-radius: 16px; background: #f7faf6; border: 1px dashed #cbdacd; color: #52665a; padding: 18px; }
+        .ficha h2, .historico h3 { font-size: 24px; line-height: 1.2; font-weight: 700; }
+        .ficha-situacao { font-size: 18px; font-weight: 500; }
+        .dados { display: flex; flex-direction: column; gap: 9px; margin: 35px 0 0; }
+        .dados div { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .dados dt { font-weight: 500; }
+        .dados dd { margin: 0; font-size: 14px; font-weight: 600; text-align: right; }
+        .historico { margin: 28px 0; padding-top: 28px; border-top: 1px solid #cbdacd; }
+        .historico h3 { margin-bottom: 28px; }
+        .historico table { width: 100%; background: #e8f3e9; border-radius: 8px; text-align: left; padding: 12px 16px; border-spacing: 0 8px; }
+        .historico th { font-size: 14px; font-weight: 600; }
+        .historico td { font-size: 16px; }
+        .fechar-detalhes { width: 100%; min-height: 40px; height: 40px; }
+        @media (max-width: 1100px) {
+            .nav { gap: 18px; }
+            .busca { width: 160px; }
+            .resumo { gap: 16px; }
+        }
+        @media (max-width: 850px) {
+            .navbar, .conteudo { width: 92%; }
+            .nav { display: none; }
+            .menu-mobile { display: block; }
+            .menu-mobile summary { cursor: pointer; }
+            .menu-mobile .menu { background: #183d23; color: white; width: 170px; padding: 10px; z-index: 3; }
+            .conteudo { padding-top: 40px; min-height: calc(100vh - 110px); }
+            .resumo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .resumo .card { height: 170px; }
+            h1, .titulo-registros { font-size: 32px; }
+        }
+        @media (max-width: 540px) {
+            .navbar { min-height: 90px; gap: 10px; flex-wrap: wrap; padding: 14px 0; }
+            .acoes { gap: 10px; }
+            .busca { width: 100px; }
+            .titulo { flex-direction: column; margin-bottom: 28px; }
+            .novo { width: 100%; justify-content: center; }
+            .resumo .card { height: 145px; padding: 14px; }
+            .numero { font-size: 38px; }
+            .filtros .btn { padding: 0 12px; font-size: 14px; }
+            .modal-box { padding: 24px; }
+            .modal-titulo { font-size: 28px; }
+            .ficha { grid-template-columns: 1fr; gap: 20px; }
+            .foto-local, .foto-reserva { height: 210px; }
+            .historico td { font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="app" v-cloak>
+        <header class="cabecalho">
+            <nav class="navbar" aria-label="Navegação principal">
+                <img v-if="!falhaMarca" class="marca" src="assets/marca.svg" alt="Floraweb" @error="falhaMarca = true">
+                <div v-else class="marca-reserva">
+                    <svg width="29" height="29" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 3C10 2 3 8 3 15c0 4 3 6 6 6 7 0 12-8 12-18Z" fill="currentColor"/><path d="m4 21 13-13" stroke="#183d23" stroke-width="1.2"/></svg>
+                    Floraweb
+                </div>
+                <div class="nav">
+                    <span>Início</span>
+                    <span>Explorar</span>
+                    <span class="ativo">Arborização</span>
+                    <span>Comunidade</span>
+                </div>
+                <div class="acoes">
+                    <button type="button" class="busca" @click="abrirModal('buscar')">
+                        <img v-if="!falhaLupa" src="assets/lupa.svg" alt="" @error="falhaLupa = true">
+                        <svg v-else width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+                        Buscar
+                    </button>
+                    <details class="dropdown dropdown-end menu-mobile">
+                        <summary aria-label="Menu de navegação">Menu</summary>
+                        <ul class="dropdown-content menu rounded-box">
+                            <li>Início</li><li>Explorar</li><li>Arborização</li><li>Comunidade</li>
+                        </ul>
+                    </details>
+                    <span class="perfil" aria-label="Perfil">
+                        <img v-if="!falhaUsuario" src="assets/usuario.svg" alt="" @error="falhaUsuario = true">
+                        <svg v-else width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/></svg>
+                    </span>
+                </div>
+            </nav>
+        </header>
+        <main class="conteudo">
+            <div class="titulo">
+                <div>
+                    <p class="caminho">Início / Gestão</p>
+                    <h1>Gestão e manutenção</h1>
+                    <p class="descricao">Seis registros demonstrativos do Potengi</p>
+                </div>
+                <button type="button" class="btn novo" @click="novoRegistro"><span>+</span> Novo registro</button>
+            </div>
+            <section class="resumo" aria-label="Resumo dos registros">
+                <div class="card">
+                    <p class="numero">{{ registros.length }}</p>
+                    <p class="legenda">Registros de exemplo</p>
+                </div>
+                <div class="card pendente">
+                    <p class="numero">{{ contar('Pendente') }}</p>
+                    <p class="legenda">Pendentes</p>
+                </div>
+                <div class="card">
+                    <p class="numero">{{ contar('Em andamento') }}</p>
+                    <p class="legenda">Em andamento</p>
+                </div>
+                <div class="card">
+                    <p class="numero">{{ contar('Concluído') }}</p>
+                    <p class="legenda">Concluídos</p>
+                </div>
+            </section>
+            <section aria-labelledby="titulo-registros">
+                <h2 id="titulo-registros" class="titulo-registros">Registros e acompanhamento</h2>
+                <div class="filtros" aria-label="Filtros de situação">
+                    <button v-for="item in filtros" :key="item.nome" type="button" class="btn" :class="filtro === item.valor ? 'verde' : 'bege'" :aria-pressed="filtro === item.valor" @click="filtro = item.valor">
+                        {{ item.nome }}
+                    </button>
+                </div>
+                <div class="tabela-area">
+                    <table class="table registros" aria-label="Registros demonstrativos">
+                        <colgroup><col style="width:22.5%"><col style="width:19%"><col style="width:18%"><col style="width:21%"><col style="width:19.5%"></colgroup>
+                        <thead>
+                            <tr><th scope="col">Local</th><th scope="col">Categoria</th><th scope="col">Prioridade</th><th scope="col">Situação</th><th scope="col">Ações</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr v-for="registro in registrosFiltrados" :key="registro.id" @click="verDetalhes(registro)">
+                                <td>{{ registro.local }}</td>
+                                <td>{{ registro.categoria }}</td>
+                                <td>{{ registro.prioridade }}</td>
+                                <td>{{ registro.situacao }}</td>
+                                <td><button type="button" class="detalhes" :aria-label="'Ver detalhes de ' + registro.local" @click.stop="verDetalhes(registro)">Ver detalhes</button></td>
+                            </tr>
+                            <tr v-if="registrosFiltrados.length === 0">
+                                <td colspan="5" class="vazio" aria-live="polite">{{ filtro === 'Concluído' ? 'Nenhum registro concluído.' : 'Nenhum registro em andamento.' }}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+        <dialog ref="janela" class="modal" :aria-label="tituloModal" @close="limparModal" @click.self="fecharModal">
+            <div class="modal-box" :class="{ 'modal-grande': modal === 'detalhes04', 'modal-lista': ['buscar', 'verdes', 'prioritarios'].includes(modal) }">
+                <div v-if="modal === 'detalhes04' && selecionado">
+                    <button type="button" class="fechar-x" aria-label="Fechar detalhes" @click="fecharDetalhes">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                    </button>
+                    <div class="ficha">
+                        <img v-if="!falhaFoto" class="foto-local" src="assets/local-prioritario-04.png" alt="Imagem demonstrativa do Local prioritário 04" @error="falhaFoto = true">
+                        <div v-else class="foto-reserva">Imagem do registro não disponível.</div>
+                        <div>
+                            <p>Detalhes do registro</p>
+                            <h2>{{ selecionado.local }}</h2>
+                            <p class="ficha-situacao">{{ selecionado.situacao }}</p>
+                            <dl class="dados">
+                                <div><dt>Localização</dt><dd>Potengi</dd></div>
+                                <div><dt>Categoria</dt><dd>{{ selecionado.categoria }}</dd></div>
+                                <div><dt>Prioridade</dt><dd>{{ selecionado.prioridade }}</dd></div>
+                                <div><dt>Situação</dt><dd>{{ selecionado.situacao }}</dd></div>
+                                <div><dt>Data do registro</dt><dd>Exemplo</dd></div>
+                            </dl>
+                        </div>
+                    </div>
+                    <div class="historico">
+                        <h3>Histórico de manutenção</h3>
+                        <table>
+                            <thead><tr><th scope="col">Data</th><th scope="col">Intervenção</th><th scope="col">Situação</th></tr></thead>
+                            <tbody><tr><td>—</td><td>Sem intervenção</td><td>Pendente</td></tr></tbody>
+                        </table>
+                    </div>
+                    <button type="button" class="btn verde fechar-detalhes" @click="fecharDetalhes">Fechar detalhes</button>
+                </div>
+                <div v-else-if="modal === 'detalhes' && selecionado" class="modal-conteudo">
+                    <p class="modal-tipo">Gestão e manutenção</p>
+                    <h2 class="modal-titulo">{{ selecionado.local }}</h2>
+                    <p class="modal-texto">Registro demonstrativo do bairro Potengi, em Natal.</p>
+                    <div class="campo"><p class="campo-titulo">Categoria</p><p>{{ selecionado.categoria }}</p></div>
+                    <div class="campo"><p class="campo-titulo">Prioridade</p><p>{{ selecionado.prioridade }}</p></div>
+                    <div class="campo"><p class="campo-titulo">Situação</p><p>{{ selecionado.situacao }}</p></div>
+                    <button type="button" class="btn bege" @click="fecharDetalhes">Fechar</button>
+                </div>
+                <form v-else-if="modal === 'registro'" class="modal-conteudo" @submit.prevent="revisarRegistro">
+                    <p class="modal-tipo">Mapa interativo</p>
+                    <h2 class="modal-titulo">Registrar local</h2>
+                    <p class="modal-texto">Descreva o ponto que você identificou no Potengi.</p>
+                    <label class="campo">
+                        <span class="campo-titulo">Local</span>
+                        <input v-model.trim="formulario.local" type="text" placeholder="Rua ou ponto de referência" required>
+                    </label>
+                    <label class="campo">
+                        <span class="campo-titulo">Categoria</span>
+                        <select v-model="formulario.categoria" required>
+                            <option disabled value="">Área verde, plantio ou manutenção</option>
+                            <option>Área verde</option><option>Plantio</option><option>Manutenção</option>
+                        </select>
+                    </label>
+                    <label class="campo">
+                        <span class="campo-titulo">Observação</span>
+                        <textarea v-model.trim="formulario.observacao" placeholder="Descreva o que precisa de atenção" rows="2" required></textarea>
+                    </label>
+                    <div class="modal-acoes">
+                        <button type="submit" class="btn verde">Revisar registro</button>
+                        <button type="button" class="btn bege" @click="fecharModal">Fechar</button>
+                    </div>
+                </form>
+                <div v-else-if="modal === 'revisao'" class="modal-conteudo">
+                    <p class="modal-tipo">Mapa interativo</p>
+                    <h2 class="modal-titulo">Revisão · Registrar local</h2>
+                    <p class="modal-texto">Esta etapa demonstra o fluxo do protótipo. O envio dos dados depende da integração com o serviço.</p>
+                    <button type="button" class="btn bege" @click="fecharModal">Fechar</button>
+                </div>
+                <div v-else-if="['buscar', 'verdes', 'prioritarios'].includes(modal)" class="modal-conteudo">
+                    <h2 class="modal-titulo">{{ tituloModal }}</h2>
+                    <p class="modal-texto">{{ modal === 'buscar' ? 'Selecione um local do conjunto demonstrativo.' : '3 locais de exemplo no Potengi.' }}</p>
+                    <div class="lista-opcoes">
+                        <button v-for="registro in locaisModal" :key="registro.id" type="button" class="btn bege" @click="verDetalhes(registro, modal)">{{ registro.local }}</button>
+                    </div>
+                    <div v-if="modal === 'buscar'" class="categorias-busca">
+                        <button type="button" class="btn bege" @click="modal = 'verdes'">Áreas verdes</button>
+                        <button type="button" class="btn bege" @click="modal = 'prioritarios'">Locais prioritários</button>
+                    </div>
+                    <button type="button" class="btn verde" @click="voltarLista">Voltar</button>
+                </div>
+            </div>
+        </dialog>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+    <script>
+        Vue.createApp({
+            data() {
+                return {
+                    filtro: 'Todos',
+                    filtros: [
+                        { nome: 'Todos', valor: 'Todos' },
+                        { nome: 'Pendentes', valor: 'Pendente' },
+                        { nome: 'Em andamento', valor: 'Em andamento' },
+                        { nome: 'Concluídos', valor: 'Concluído' }
+                    ],
+                    registros: [
+                        { id: 2, local: 'Área verde 02', categoria: 'Área verde', prioridade: 'Baixa', situacao: 'Em avaliação' },
+                        { id: 4, local: 'Local prioritário 04', categoria: 'Plantio', prioridade: 'Alta', situacao: 'Pendente' },
+                        { id: 1, local: 'Área verde 01', categoria: 'Área verde', prioridade: 'Baixa', situacao: 'Em avaliação' },
+                        { id: 5, local: 'Local prioritário 05', categoria: 'Plantio', prioridade: 'Alta', situacao: 'Pendente' },
+                        { id: 3, local: 'Área verde 03', categoria: 'Área verde', prioridade: 'Média', situacao: 'Em avaliação' },
+                        { id: 6, local: 'Local prioritário 06', categoria: 'Manutenção', prioridade: 'Média', situacao: 'Pendente' }
+                    ],
+                    modal: '',
+                    selecionado: null,
+                    origemDetalhes: '',
+                    formulario: { local: '', categoria: '', observacao: '' },
+                    falhaMarca: false,
+                    falhaLupa: false,
+                    falhaUsuario: false,
+                    falhaFoto: false
+                };
+            },
+            computed: {
+                registrosFiltrados() {
+                    if (this.filtro === 'Todos') return this.registros;
+                    return this.registros.filter(registro => registro.situacao === this.filtro);
+                },
+                locaisModal() {
+                    let locais = [...this.registros].sort((a, b) => a.id - b.id);
+                    if (this.modal === 'verdes') locais = locais.filter(registro => registro.id <= 3);
+                    if (this.modal === 'prioritarios') locais = locais.filter(registro => registro.id >= 4);
+                    return locais;
+                },
+                tituloModal() {
+                    if (this.modal === 'buscar') return 'Buscar local';
+                    if (this.modal === 'verdes') return 'Áreas verdes';
+                    if (this.modal === 'prioritarios') return 'Locais prioritários';
+                    if (this.modal === 'registro') return 'Registrar local';
+                    if (this.modal === 'revisao') return 'Revisão · Registrar local';
+                    return this.selecionado ? this.selecionado.local : 'Detalhes do registro';
+                }
+            },
+            methods: {
+                contar(situacao) {
+                    return this.registros.filter(registro => registro.situacao === situacao).length;
+                },
+                abrirModal(tipo) {
+                    this.modal = tipo;
+                    if (!this.$refs.janela.open) this.$refs.janela.showModal();
+                },
+                fecharModal() {
+                    this.$refs.janela.close();
+                },
+                limparModal() {
+                    this.modal = '';
+                    this.selecionado = null;
+                    this.origemDetalhes = '';
+                    this.formulario = { local: '', categoria: '', observacao: '' };
+                },
+                verDetalhes(registro, origem = '') {
+                    this.selecionado = registro;
+                    this.origemDetalhes = origem;
+                    this.abrirModal(registro.id === 4 ? 'detalhes04' : 'detalhes');
+                },
+                fecharDetalhes() {
+                    if (this.origemDetalhes) {
+                        this.modal = this.origemDetalhes;
+                        this.origemDetalhes = '';
+                    } else {
+                        this.fecharModal();
+                    }
+                },
+                voltarLista() {
+                    if (this.modal === 'buscar') this.fecharModal();
+                    else this.modal = 'buscar';
+                },
+                novoRegistro() {
+                    this.formulario = { local: '', categoria: '', observacao: '' };
+                    this.abrirModal('registro');
+                },
+                revisarRegistro() {
+                    if (this.formulario.local && this.formulario.categoria && this.formulario.observacao) {
+                        this.modal = 'revisao';
+                    }
+                }
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
