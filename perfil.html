@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meu perfil | Floraweb</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-[#F7FAF6] font-['Inter',sans-serif] text-[#173D23]">
+  <header class="bg-[#183D23]">
+    <div class="navbar mx-auto h-[110px] max-w-[1216px] justify-between gap-8 p-0">
+      <a href="index.html" class="shrink-0">
+        <img src="assets/marca.png" width="166" height="29" alt="Floraweb" class="block h-[29px] w-[166px] object-contain object-left">
+      </a>
+      <div class="flex items-center gap-[64px]">
+        <nav aria-label="Navegação principal">
+          <ul class="flex items-center gap-[56px] whitespace-nowrap text-[16px] leading-[1.4] text-white">
+            <li><a href="index.html" class="transition-colors hover:text-[#A8CFA9]">Início</a></li>
+            <li><a href="especies.html" class="transition-colors hover:text-[#A8CFA9]">Explorar</a></li>
+            <li><a href="gestao.html" class="transition-colors hover:text-[#A8CFA9]">Arborização</a></li>
+            <li><a href="forum.html" class="transition-colors hover:text-[#A8CFA9]">Comunidade</a></li>
+          </ul>
+        </nav>
+        <div class="flex items-center gap-4">
+          <button type="button" class="btn h-[42px] w-[214px] justify-start gap-2 rounded-lg border border-[#A8CFA9] bg-[#183D23] pl-3 text-[14px] leading-[1.4] font-normal text-[#E8F3E9] shadow-none hover:bg-[#183D23] hover:text-[#A8CFA9]">
+            <img src="assets/lupa.png" width="20" height="20" alt="">
+            Buscar
+          </button>
+          <a href="perfil.html" aria-current="page" aria-label="Perfil" class="btn btn-circle size-10 border border-[#A8CFA9] bg-[#183D23] p-0 shadow-none">
+            <img src="assets/Perfil.png" width="24" height="24" alt="">
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto min-h-[898px] max-w-[1200px] pt-[56px] pb-12">
+    <div class="pl-px">
+      <nav aria-label="Localização" class="text-[18px] leading-[1.4] font-semibold text-[#777777]">
+        <a href="index.html" class="transition-colors hover:text-[#367A46]">Início</a> / <span aria-current="page">Perfil</span>
+      </nav>
+      <h1 class="font-['Manrope',sans-serif] text-[48px] leading-[1.2] font-semibold [font-feature-settings:'salt'_1]">
+        Meu perfil
+      </h1>
+    </div>
+
+    <section aria-labelledby="conta" class="relative -left-px mt-8 bg-[#E6F1E7]">
+      <div class="h-[84px] bg-[#A8CFA9]" aria-hidden="true"></div>
+
+      <div class="avatar absolute top-6 left-[71px] grid size-[120px] place-items-center">
+        <img src="assets/avatar.svg" width="120" height="120" alt="" class="absolute inset-0">
+        <span class="relative block size-[44px]">
+          <img src="assets/icone-perfil.svg" width="44" height="44" alt="">
+        </span>
+      </div>
+
+      <div class="flex h-[256px] flex-col justify-between pt-[5px] pr-20 pb-[38px] pl-[203px]">
+        <div class="flex items-start justify-between">
+          <div class="mt-[5px]">
+            <h2 id="conta" class="font-['Manrope',sans-serif] text-[24px] leading-[1.2] font-bold [font-feature-settings:'salt'_1]">
+              Conta da comunidade
+            </h2>
+            <p class="text-[18px] leading-[1.4] font-medium text-[#5F656D]">Potengi · Natal, RN</p>
+          </div>
+          <button type="button" class="btn h-[45px] w-[135px] rounded-lg border-0 bg-[#285D37] px-0 text-[16px] leading-normal font-semibold text-white shadow-none hover:bg-[#285D37] hover:text-[#A8CFA9]">
+            Editar perfil
+          </button>
+        </div>
+
+        <ul aria-label="Resumo de atividades" class="ml-[57px] flex items-center gap-[27px] whitespace-nowrap text-[#484D55]">
+          <li class="flex items-end gap-5">
+            <span class="font-['Manrope',sans-serif] text-[32px] leading-[1.2] font-semibold [font-feature-settings:'salt'_1]">0</span>
+            <span class="text-[18px] leading-[1.4]">Publicações</span>
+          </li>
+          <li class="flex items-end gap-5">
+            <span class="font-['Manrope',sans-serif] text-[32px] leading-[1.2] font-semibold [font-feature-settings:'salt'_1]">0</span>
+            <span class="text-[18px] leading-[1.4]">Registros</span>
+          </li>
+          <li class="flex items-end gap-5">
+            <span class="font-['Manrope',sans-serif] text-[32px] leading-[1.2] font-semibold [font-feature-settings:'salt'_1]">0</span>
+            <span class="text-[18px] leading-[1.4]">Favoritos</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section aria-labelledby="atividades" class="mt-[49px]">
+      <h2 id="atividades" class="text-[28px] leading-[normal] font-semibold">Minhas atividades</h2>
+
+      <ul aria-label="Categorias de atividades" class="mt-[26px] flex gap-[49px] text-[18px] leading-[normal] font-semibold">
+        <li><span class="transition-colors hover:text-[#367A46]">Publicações</span></li>
+        <li><span class="transition-colors hover:text-[#367A46]">Registros</span></li>
+        <li><span class="transition-colors hover:text-[#367A46]">Favoritos</span></li>
+      </ul>
+
+      <div class="mt-[59px] text-[#52665A]">
+        <p class="text-[18px] leading-[normal]">Você ainda não possui atividades.</p>
+        <p class="mt-[18px] text-[16px] leading-[normal]">Explore o mapa ou participe da comunidade para começar.</p>
+      </div>
+      <div class="mt-[43px] flex gap-3">
+        <a href="mapa.html" class="btn h-12 w-[156px] rounded-lg border-0 bg-[#285C35] px-[22px] text-[16px] leading-[1.4] font-semibold text-[#E8F3E9] shadow-none">
+          Explorar mapa
+        </a>
+        <a href="forum.html" class="btn h-12 w-[133px] rounded-lg border-0 bg-[#F7EDE3] px-[22px] text-[16px] leading-[1.4] font-semibold text-[#593A25] shadow-none">
+          Abrir fórum
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer class="min-h-[420px] bg-black px-6 pt-[44px] pb-[41px] text-white">
+    <div class="mx-auto max-w-[1200px]">
+      <div class="grid grid-cols-[331px_1fr] gap-[77px]">
+        <div>
+          <div class="flex items-center gap-[10px]">
+            <img src="assets/folha-floraweb.svg" width="50" height="50" alt="">
+            <p class="font-['Manrope',sans-serif] text-[32px] leading-[1.2] font-semibold [font-feature-settings:'salt'_1]">Floraweb</p>
+          </div>
+          <p class="mt-[22px] max-w-[306px] text-[14px] leading-[1.4] text-[#E8F3E9]">
+            Arborização e participação comunitária no Potengi, em Natal.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-4 gap-[65px]">
+          <section>
+            <h2 class="text-[18px] leading-[1.4] font-bold">Plataforma</h2>
+            <ul class="mt-[18px] grid gap-[18px] text-[14px] leading-[1.4]">
+              <li><a href="index.html" class="transition-colors hover:text-[#A8CFA9]">Início</a></li>
+              <li><a href="mapa.html" class="transition-colors hover:text-[#A8CFA9]">Mapa interativo</a></li>
+              <li><a href="especies.html" class="transition-colors hover:text-[#A8CFA9]">Espécies</a></li>
+              <li><a href="gestao.html" class="transition-colors hover:text-[#A8CFA9]">Gestão</a></li>
+            </ul>
+          </section>
+          <section>
+            <h2 class="text-[18px] leading-[1.4] font-bold">Comunidade</h2>
+            <ul class="mt-[18px] grid gap-[18px] text-[14px] leading-[1.4]">
+              <li><a href="forum.html" class="transition-colors hover:text-[#A8CFA9]">Fórum</a></li>
+              <li><span class="transition-colors hover:text-[#A8CFA9]">Registrar local</span></li>
+              <li><a href="cadastro.html" class="transition-colors hover:text-[#A8CFA9]">Participar</a></li>
+              <li><a href="perfil.html" class="transition-colors hover:text-[#A8CFA9]">Minha conta</a></li>
+            </ul>
+          </section>
+          <section>
+            <h2 class="text-[18px] leading-[1.4] font-bold">Institucional</h2>
+            <ul class="mt-[18px] grid gap-[18px] text-[14px] leading-[1.4]">
+              <li><span class="transition-colors hover:text-[#A8CFA9]">Sobre o projeto</span></li>
+              <li><span class="transition-colors hover:text-[#A8CFA9]">Objetivos</span></li>
+              <li><span class="transition-colors hover:text-[#A8CFA9]">Metodologia</span></li>
+              <li><span class="transition-colors hover:text-[#A8CFA9]">Fontes de dados</span></li>
+            </ul>
+          </section>
+          <section>
+            <h2 class="text-[18px] leading-[1.4] font-bold">Informações</h2>
+            <ul class="mt-[18px] grid gap-[18px] text-[14px] leading-[1.4]">
+              <li><span class="transition-colors hover:text-[#A8CFA9]">Privacidade</span></li>
+              <li><span class="transition-colors hover:text-[#A8CFA9]">Termos de uso</span></li>
+              <li><span class="transition-colors hover:text-[#A8CFA9]">Acessibilidade</span></li>
+              <li><span class="transition-colors hover:text-[#A8CFA9]">Contato</span></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+      <img src="assets/divisor-rodape.svg" width="1200" height="1" alt="" class="mt-[109px] block">
+      <div class="mt-7 flex items-center justify-between text-[14px] leading-[1.4]">
+        <p>© 2026 Flora Web</p>
+        <p>Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte</p>
+        <p>Natal, RN</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
