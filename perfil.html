@@ -6,39 +6,45 @@
   <title>Meu perfil | Floraweb</title>
   <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    [v-cloak] { display: none; }
+    .campo-perfil:focus-within { border-color: #367A46; }
+    .campo-perfil input:focus { outline: none; box-shadow: none; }
+    .titulo-revisao:focus { outline: none; }
+  </style>
 </head>
 <body class="bg-[#F7FAF6] font-['Inter',sans-serif] text-[#173D23]">
-  <header class="bg-[#183D23]">
-    <div class="navbar mx-auto h-[110px] max-w-[1216px] justify-between gap-8 p-0">
+  <header class="bg-[#183D23] text-white">
+    <div class="navbar mx-auto min-h-[110px] max-w-[1216px] flex-wrap items-center justify-between gap-6 px-4 py-4 xl:px-0">
       <a href="index.html" class="shrink-0">
         <img src="assets/marca.png" width="166" height="29" alt="Floraweb" class="block h-[29px] w-[166px] object-contain object-left">
       </a>
-      <div class="flex items-center gap-[64px]">
+      <div class="flex flex-wrap items-center gap-6 xl:gap-16">
         <nav aria-label="Navegação principal">
-          <ul class="flex items-center gap-[56px] whitespace-nowrap text-[16px] leading-[1.4] text-white">
-            <li><a href="index.html" class="transition-colors hover:text-[#A8CFA9]">Início</a></li>
-            <li><a href="especies.html" class="transition-colors hover:text-[#A8CFA9]">Explorar</a></li>
-            <li><a href="gestao.html" class="transition-colors hover:text-[#A8CFA9]">Arborização</a></li>
-            <li><a href="forum.html" class="transition-colors hover:text-[#A8CFA9]">Comunidade</a></li>
+          <ul class="flex flex-wrap items-center gap-5 text-base xl:gap-14">
+            <li><a href="index.html" class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Início</a></li>
+            <li><a href="especies.html" class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Explorar</a></li>
+            <li><a href="gestao.html" class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Arborização</a></li>
+            <li><a href="forum.html" class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Comunidade</a></li>
           </ul>
         </nav>
         <div class="flex items-center gap-4">
-          <button type="button" class="btn h-[42px] w-[214px] justify-start gap-2 rounded-lg border border-[#A8CFA9] bg-[#183D23] pl-3 text-[14px] leading-[1.4] font-normal text-[#E8F3E9] shadow-none hover:bg-[#183D23] hover:text-[#A8CFA9]">
+          <a href="especies.html#busca-especie" class="btn h-[42px] w-[214px] justify-start gap-2 rounded-lg border border-[#A8CFA9] bg-[#183D23] px-3 text-sm font-normal text-[#E8F3E9] shadow-none transition-colors hover:bg-[#285C35] hover:text-white">
             <img src="assets/lupa.png" width="20" height="20" alt="">
             Buscar
-          </button>
-          <a href="perfil.html" aria-current="page" aria-label="Perfil" class="btn btn-circle size-10 border border-[#A8CFA9] bg-[#183D23] p-0 shadow-none">
+          </a>
+          <a href="perfil.html" aria-label="Meu perfil" class="btn btn-circle size-10 border border-[#A8CFA9] bg-[#183D23] p-0 shadow-none transition-colors hover:bg-[#285C35]">
             <img src="assets/Perfil.png" width="24" height="24" alt="">
           </a>
         </div>
       </div>
     </div>
   </header>
-
-  <main class="mx-auto min-h-[898px] max-w-[1200px] pt-[56px] pb-12">
+  <main id="perfil-app" v-cloak class="mx-auto max-w-[1200px] px-6 pt-10 pb-12 lg:min-h-[898px] lg:pt-14 min-[1248px]:px-0">
     <div class="pl-px">
       <nav aria-label="Localização" class="text-[18px] leading-[1.4] font-semibold text-[#777777]">
         <a href="index.html" class="transition-colors hover:text-[#367A46]">Início</a> / <span aria-current="page">Perfil</span>
@@ -49,29 +55,31 @@
     </div>
 
     <section aria-labelledby="conta" class="relative -left-px mt-8 bg-[#E6F1E7]">
-      <div class="h-[84px] bg-[#A8CFA9]" aria-hidden="true"></div>
+      <div class="flex h-[84px] items-center justify-end border-b-4 border-[#A8CFA9] bg-[#183D23] pr-6" aria-hidden="true">
+        <img src="assets/ramo-perfil.svg" alt="" class="block shrink-0">
+      </div>
 
-      <div class="avatar absolute top-6 left-[71px] grid size-[120px] place-items-center">
+      <div class="avatar absolute top-4 left-5 lg:top-6 lg:left-[71px] grid size-[120px] place-items-center">
         <img src="assets/avatar.svg" width="120" height="120" alt="" class="absolute inset-0">
         <span class="relative block size-[44px]">
           <img src="assets/icone-perfil.svg" width="44" height="44" alt="">
         </span>
       </div>
 
-      <div class="flex h-[256px] flex-col justify-between pt-[5px] pr-20 pb-[38px] pl-[203px]">
-        <div class="flex items-start justify-between">
-          <div class="mt-[5px]">
-            <h2 id="conta" class="font-['Manrope',sans-serif] text-[24px] leading-[1.2] font-bold [font-feature-settings:'salt'_1]">
-              Conta da comunidade
+      <div class="flex min-h-64 flex-col justify-between gap-6 px-5 pt-16 pb-8 lg:pt-[5px] lg:pr-20 lg:pb-[38px] lg:pl-[203px]">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="mt-[5px] min-w-0 max-w-full">
+            <h2 id="conta" class="font-['Manrope',sans-serif] text-[24px] leading-[1.2] font-bold break-words [font-feature-settings:'salt'_1]">
+              {{ perfil.nome }}
             </h2>
-            <p class="text-[18px] leading-[1.4] font-medium text-[#5F656D]">Potengi · Natal, RN</p>
+            <p class="text-[18px] leading-[1.4] font-medium break-words text-[#5F656D]">{{ perfil.bairro }}</p>
           </div>
-          <button type="button" class="btn h-[45px] w-[135px] rounded-lg border-0 bg-[#285D37] px-0 text-[16px] leading-normal font-semibold text-white shadow-none hover:bg-[#285D37] hover:text-[#A8CFA9]">
+          <button type="button" @click="abrirEdicao" aria-haspopup="dialog" class="btn h-[45px] w-[135px] rounded-lg border-0 bg-[#285D37] px-0 text-[16px] leading-normal font-semibold text-white shadow-none hover:bg-[#285D37] hover:text-[#A8CFA9]">
             Editar perfil
           </button>
         </div>
 
-        <ul aria-label="Resumo de atividades" class="ml-[57px] flex items-center gap-[27px] whitespace-nowrap text-[#484D55]">
+        <ul aria-label="Resumo de atividades" class="flex flex-wrap items-center gap-x-7 gap-y-2 lg:ml-[57px] text-[#484D55]">
           <li class="flex items-end gap-5">
             <span class="font-['Manrope',sans-serif] text-[32px] leading-[1.2] font-semibold [font-feature-settings:'salt'_1]">0</span>
             <span class="text-[18px] leading-[1.4]">Publicações</span>
@@ -90,7 +98,7 @@
     <section aria-labelledby="atividades" class="mt-[49px]">
       <h2 id="atividades" class="text-[28px] leading-[normal] font-semibold">Minhas atividades</h2>
 
-      <ul aria-label="Categorias de atividades" class="mt-[26px] flex gap-[49px] text-[18px] leading-[normal] font-semibold">
+      <ul aria-label="Categorias de atividades" class="mt-[26px] flex flex-wrap gap-x-12 gap-y-2 text-[18px] leading-[normal] font-semibold">
         <li><span class="transition-colors hover:text-[#367A46]">Publicações</span></li>
         <li><span class="transition-colors hover:text-[#367A46]">Registros</span></li>
         <li><span class="transition-colors hover:text-[#367A46]">Favoritos</span></li>
@@ -100,7 +108,7 @@
         <p class="text-[18px] leading-[normal]">Você ainda não possui atividades.</p>
         <p class="mt-[18px] text-[16px] leading-[normal]">Explore o mapa ou participe da comunidade para começar.</p>
       </div>
-      <div class="mt-[43px] flex gap-3">
+      <div class="mt-[43px] flex flex-wrap gap-3">
         <a href="mapa.html" class="btn h-12 w-[156px] rounded-lg border-0 bg-[#285C35] px-[22px] text-[16px] leading-[1.4] font-semibold text-[#E8F3E9] shadow-none">
           Explorar mapa
         </a>
@@ -109,10 +117,42 @@
         </a>
       </div>
     </section>
+    <p v-if="aviso" role="status" class="mt-4 rounded-lg bg-[#E8F3E9] px-4 py-3 text-sm text-[#183D23]">{{ aviso }}</p>
+    <dialog ref="dialogoPerfil" class="modal" aria-labelledby="titulo-modal-perfil" @close="erro = ''">
+      <div class="modal-box max-w-[552px] rounded-2xl bg-white p-8 text-[#183D23]">
+        <p class="text-sm font-semibold text-[#593A25]">Minha conta</p>
+        <h2 id="titulo-modal-perfil" ref="tituloRevisao" tabindex="-1" class="titulo-revisao mt-4 font-['Manrope',sans-serif] text-3xl font-semibold">
+          {{ revisando ? 'Revisão · Editar perfil' : 'Editar perfil' }}
+        </h2>
+        <p class="mt-3 text-[#285C35]">
+          {{ revisando ? 'Confira os dados antes de salvar neste navegador.' : 'Atualize os dados públicos do perfil.' }}
+        </p>
+
+        <form class="mt-4 grid gap-4" @submit.prevent="confirmar">
+          <div v-for="campo in campos" :key="campo.id" class="campo-perfil rounded-lg border border-transparent bg-[#E8F3E9] px-4 py-3">
+            <label v-if="!revisando" :for="campo.id" class="block text-sm font-semibold text-[#285C35]">{{ campo.rotulo }}</label>
+            <p v-else class="text-sm font-semibold text-[#285C35]">{{ campo.rotulo }}</p>
+            <input v-if="!revisando" :id="campo.id" v-model.trim="rascunho[campo.id]"
+              type="text" required :maxlength="campo.limite" :autocomplete="campo.autocomplete" class="mt-1 w-full border-0 bg-transparent">
+            <p v-else class="mt-1 break-words">{{ rascunho[campo.id] }}</p>
+          </div>
+
+          <p v-if="erro" role="alert" class="text-sm text-red-700">{{ erro }}</p>
+          <div class="flex flex-wrap gap-3">
+            <button type="submit" class="btn h-12 rounded-lg border-0 bg-[#285C35] px-5 text-base text-white shadow-none hover:bg-[#183D23]">
+              {{ revisando ? 'Salvar perfil' : 'Revisar perfil' }}
+            </button>
+            <button v-if="revisando" type="button" @click="voltar" class="btn h-12 rounded-lg border-0 bg-[#F7EDE3] px-5 text-base text-[#593A25] shadow-none">Voltar e editar</button>
+            <button type="button" @click="$refs.dialogoPerfil.close()" class="btn h-12 rounded-lg border-0 bg-[#F7EDE3] px-5 text-base text-[#593A25] shadow-none">Fechar</button>
+          </div>
+        </form>
+      </div>
+      <form method="dialog" class="modal-backdrop"><button aria-label="Fechar janela">Fechar</button></form>
+    </dialog>
   </main>
-  <footer class="min-h-[420px] bg-black px-6 pt-[44px] pb-[41px] text-white">
+  <footer class="min-h-[420px] bg-[#212121] px-6 pt-[44px] pb-[41px] text-white">
     <div class="mx-auto max-w-[1200px]">
-      <div class="grid grid-cols-[331px_1fr] gap-[77px]">
+      <div class="grid gap-8 lg:grid-cols-[331px_1fr] lg:gap-12 xl:gap-[77px]">
         <div>
           <div class="flex items-center gap-[10px]">
             <img src="assets/folha-floraweb.svg" width="50" height="50" alt="">
@@ -123,7 +163,7 @@
           </p>
         </div>
 
-        <div class="grid grid-cols-4 gap-[65px]">
+        <div class="grid grid-cols-2 gap-6 sm:grid-cols-4 xl:gap-[65px]">
           <section>
             <h2 class="text-[18px] leading-[1.4] font-bold">Plataforma</h2>
             <ul class="mt-[18px] grid gap-[18px] text-[14px] leading-[1.4]">
@@ -137,7 +177,7 @@
             <h2 class="text-[18px] leading-[1.4] font-bold">Comunidade</h2>
             <ul class="mt-[18px] grid gap-[18px] text-[14px] leading-[1.4]">
               <li><a href="forum.html" class="transition-colors hover:text-[#A8CFA9]">Fórum</a></li>
-              <li><span class="transition-colors hover:text-[#A8CFA9]">Registrar local</span></li>
+              <li><a href="mapa.html" class="transition-colors hover:text-[#A8CFA9]">Registrar local</a></li>
               <li><a href="cadastro.html" class="transition-colors hover:text-[#A8CFA9]">Participar</a></li>
               <li><a href="perfil.html" class="transition-colors hover:text-[#A8CFA9]">Minha conta</a></li>
             </ul>
@@ -162,13 +202,79 @@
           </section>
         </div>
       </div>
-      <img src="assets/divisor-rodape.svg" width="1200" height="1" alt="" class="mt-[109px] block">
-      <div class="mt-7 flex items-center justify-between text-[14px] leading-[1.4]">
+      <img src="assets/divisor-rodape.svg" width="1200" height="1" alt="" class="mt-14 block max-w-full lg:mt-[109px]">
+      <div class="mt-7 flex flex-wrap items-center justify-between gap-3 text-[14px] leading-[1.4]">
         <p>© 2026 Flora Web</p>
         <p>Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte</p>
         <p>Natal, RN</p>
       </div>
     </div>
   </footer>
+  <script>
+    const chavePerfil = 'floraweb.perfil.v1';
+    Vue.createApp({
+      data() {
+        return {
+          perfil: { nome: 'Conta da comunidade', bairro: 'Potengi · Natal, RN' },
+          campos: [
+            { id: 'nome', rotulo: 'Nome de exibição', limite: 60, autocomplete: 'nickname' },
+            { id: 'bairro', rotulo: 'Bairro', limite: 80 }
+          ],
+          rascunho: {},
+          revisando: false,
+          aviso: '',
+          erro: ''
+        };
+      },
+      mounted() {
+        try {
+          const salvo = JSON.parse(localStorage.getItem(chavePerfil));
+          if (salvo && this.campos.every(campo => typeof salvo[campo.id] === 'string' && salvo[campo.id].trim())) {
+            this.perfil = { nome: salvo.nome.trim().slice(0, 60), bairro: salvo.bairro.trim().slice(0, 80) };
+          }
+        } catch {
+          this.aviso = 'Não foi possível carregar o perfil salvo neste navegador.';
+        }
+      },
+      methods: {
+        async abrirEdicao() {
+          this.rascunho = { ...this.perfil };
+          this.revisando = false;
+          this.aviso = '';
+          this.erro = '';
+          await this.$nextTick();
+          this.$refs.dialogoPerfil.showModal();
+          document.getElementById("nome").focus();
+        },
+        async voltar() {
+          this.revisando = false;
+          this.erro = '';
+          await this.$nextTick();
+          document.getElementById('nome').focus();
+        },
+        async confirmar() {
+          if (!this.revisando) {
+            if (!this.rascunho.nome || !this.rascunho.bairro) {
+              this.erro = 'Preencha o nome de exibição e o bairro.';
+              return;
+            }
+            this.revisando = true;
+            this.erro = '';
+            await this.$nextTick();
+            this.$refs.tituloRevisao.focus();
+            return;
+          }
+          try {
+            localStorage.setItem(chavePerfil, JSON.stringify(this.rascunho));
+            this.perfil = { ...this.rascunho };
+            this.aviso = 'Perfil atualizado neste navegador.';
+            this.$refs.dialogoPerfil.close();
+          } catch {
+            this.erro = 'Não foi possível salvar neste navegador.';
+          }
+        }
+      }
+    }).mount('#perfil-app');
+  </script>
 </body>
 </html>
