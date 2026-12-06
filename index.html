@@ -124,6 +124,289 @@
             .btn-mapa { padding: 0 12px; }
         }
 
+
+        #participacao h2,
+        .marca-rodape {
+            font-family: 'Manrope', Arial, sans-serif;
+        }
+
+        .imagem-participacao {
+            width: 100%;
+            max-width: 700px;
+            margin: 24px auto 0;
+        }
+
+        @media (min-width: 1024px) {
+            .imagem-participacao {
+                position: absolute;
+                left: 46.4%;
+                top: 50%;
+                transform: translateY(-50%);
+                width: 75.2%;
+                max-width: none;
+                margin: 0;
+            }
+        }
+
+        #panorama {
+            background: #e8f3e9;
+            color: #285c35;
+            overflow: hidden;
+        }
+
+        #panorama h2,
+        #panorama h3,
+        #panorama strong {
+            font-family: 'Manrope', Arial, sans-serif;
+        }
+
+        .panorama-conteudo {
+            width: 84.72%;
+            max-width: 1220px;
+            min-height: 900px;
+            margin: 0 auto;
+            padding: 98px 0 150px;
+        }
+
+        .painel-panorama {
+            min-height: 604px;
+        }
+
+        .panorama-colunas {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 40px;
+            align-items: start;
+        }
+
+        .panorama-titulo {
+            color: #183d23;
+            font-size: 48px;
+            font-weight: 600;
+            line-height: 1.2;
+            margin: 6px 0;
+        }
+
+        .panorama-descricao {
+            font-size: 18px;
+            line-height: 1.4;
+            max-width: 607px;
+        }
+
+        .dados-panorama {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            max-width: 520px;
+        }
+
+        .dados-panorama .card {
+            padding: 24px 20px;
+            border-radius: 8px;
+        }
+
+        .card-panorama {
+            min-height: 185px;
+            background: #f2f4f7;
+            box-shadow: 6px 6px 10px #0000004d;
+        }
+
+        .card-panorama h3 {
+            font-size: 48px;
+            font-weight: 600;
+            line-height: 1.2;
+            color: #183d23;
+            margin: 10px 0;
+        }
+
+        .card-panorama p {
+            font-size: 14px;
+            color: #5f656d;
+        }
+
+        .ponto-panorama {
+            width: 24px;
+            height: 24px;
+            background: #285c35;
+            border-radius: 50%;
+        }
+
+        .mapa-panorama {
+            position: relative;
+            height: 394px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mapa-panorama img {
+            position: absolute;
+            width: min(800px, 60vw);
+            max-width: none;
+            height: auto;
+        }
+
+        .dados-ambientais .card {
+            min-height: 155px;
+            padding: 20px;
+            background: #f7ede3;
+            color: #593a25;
+            border-radius: 12px;
+        }
+
+        .dados-ambientais h3 {
+            font-size: 40px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 5px;
+        }
+
+        .dados-ambientais p {
+            font-size: 16px;
+            line-height: 1.4;
+        }
+
+        .grafico-panorama {
+            width: 100%;
+            max-width: 568px;
+            margin: 138px 0 0 auto;
+            padding: 32px;
+            background: #f7ede3;
+            border-radius: 16px;
+        }
+
+        .grafico-panorama h3 {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #593a25;
+            margin-bottom: 20px;
+        }
+
+        .linha-grafico {
+            display: grid;
+            grid-template-columns: 102px minmax(0, 1fr) 60px;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            color: #183d23;
+            font-size: 16px;
+        }
+
+        .barra-grafico {
+            height: 14px;
+            max-width: 262px;
+            background: #e8f3e9;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .barra-grafico div {
+            height: 100%;
+            background: #a8cfa9;
+            border-radius: 4px;
+        }
+
+        .linha-potengi {
+            font-weight: 700;
+        }
+
+        .linha-potengi .barra-grafico div {
+            background: #593a25;
+        }
+
+        .ilustracao-panorama {
+            margin-top: 52px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 13px;
+        }
+
+        .ilustracao-panorama img {
+            width: 100%;
+            max-width: 605px;
+            height: 460px;
+            object-fit: contain;
+        }
+
+        .navegacao-panorama {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        #panorama .botao-panorama {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            height: 48px;
+            min-height: 48px;
+            width: 106px;
+            padding: 0;
+            border: none;
+            border-radius: 8px;
+            background: #285c35;
+            color: #e8f3e9;
+            box-shadow: none;
+            font-size: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        #panorama .numero-panorama {
+            width: 48px;
+            background: #f7ede3;
+            color: #593a25;
+        }
+
+        #panorama .numero-panorama.selecionado {
+            background: #593a25;
+            color: #e8f3e9;
+        }
+
+        #panorama button:disabled {
+            cursor: default;
+        }
+
+        #panorama .botao-territorio {
+            width: 200px;
+            height: 52px;
+        }
+
+        @media (max-width: 1099px) {
+            .panorama-conteudo {
+                width: 88%;
+                min-height: auto;
+                padding: 64px 0;
+            }
+
+            .painel-panorama { min-height: auto; }
+            .panorama-colunas { grid-template-columns: 1fr; gap: 32px; }
+            .panorama-titulo { font-size: 36px; }
+            .mapa-panorama { height: auto; }
+            .mapa-panorama img { position: static; width: 100%; max-width: 800px; }
+            .grafico-panorama { margin: 0; }
+            .ilustracao-panorama { margin-top: 0; }
+            .ilustracao-panorama img { height: auto; max-height: 460px; }
+            .navegacao-panorama { margin-top: 30px; }
+        }
+
+        @media (max-width: 540px) {
+            .dados-panorama { gap: 12px; }
+            .dados-panorama .card { padding: 16px 12px; }
+            .card-panorama h3 { font-size: 30px; }
+            .dados-ambientais h3 { font-size: 30px; }
+            .grafico-panorama { padding: 20px 14px; }
+            .linha-grafico { grid-template-columns: 82px minmax(0, 1fr) 48px; gap: 6px; font-size: 13px; }
+            .navegacao-panorama { gap: 6px; }
+            #panorama .botao-panorama { width: 72px; font-size: 13px; }
+            #panorama .numero-panorama { width: 34px; }
+            #panorama .botao-territorio { width: 200px; }
+        }
+
     </style>
 </head>
 <body>
@@ -184,65 +467,143 @@
         </div>
     </header>
     <main>
-        <section id="panorama" class="bg-[#e8f3e9]">
-            <div class="max-w-[1440px] mx-auto min-h-[900px] px-6 lg:px-[7.6%] py-20">
-                <div class="mb-10">
-                    <p class="text-base font-semibold text-[#285c35]">Panorama territorial</p>
-                    <h2 class="text-4xl lg:text-[48px] font-semibold text-[#183d23] leading-tight">
-                        Conheça o bairro Potengi
-                    </h2>
-                    <p class="max-w-[607px] mt-2 text-[18px] text-[#285c35]">
+        <section id="panorama">
+            <div class="panorama-conteudo">
+                <div class="painel-panorama" v-show="pagina === 1">
+                    <p class="text-base font-semibold">Panorama territorial</p>
+                    <h2 class="panorama-titulo">Conheça o bairro Potengi</h2>
+                    <p class="panorama-descricao font-medium">
                         Dados históricos do estudo de cobertura vegetal de Natal
                         (Barros et al., 2022, Tabela 5).
                     </p>
-                </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                    <div class="w-full max-w-[520px]">
-                        <div class="grid grid-cols-2 gap-6">
-                            <div class="card bg-[#f2f4f7] min-h-[185px] p-5 rounded-lg shadow-[6px_6px_10px_#0000004d]">
-                                <div class="w-6 h-6 rounded-full bg-[#285c35] mb-3"></div>
-                                <h3 class="text-[48px] font-semibold text-[#183d23]">58.687</h3>
-                                <p class="text-sm text-[#5f656d]">Habitantes (base do estudo)</p>
+                    <div class="panorama-colunas" style="margin-top: 40px;">
+                        <div class="dados-panorama">
+                            <div class="card card-panorama">
+                                <div class="ponto-panorama"></div>
+                                <h3>58.687</h3>
+                                <p>Habitantes (base do estudo)</p>
                             </div>
 
-                            <div class="card bg-[#f2f4f7] min-h-[185px] p-5 rounded-lg shadow-[6px_6px_10px_#0000004d]">
-                                <div class="w-6 h-6 rounded-full bg-[#285c35] mb-3"></div>
-                                <h3 class="text-[48px] font-semibold text-[#183d23]">8,0</h3>
-                                <p class="text-sm text-[#5f656d]">Área do bairro (km²)</p>
+                            <div class="card card-panorama">
+                                <div class="ponto-panorama"></div>
+                                <h3>8,0</h3>
+                                <p>Área do bairro (km²)</p>
                             </div>
 
-                            <div class="card bg-[#f2f4f7] min-h-[185px] p-5 rounded-lg shadow-[6px_6px_10px_#0000004d]">
-                                <div class="w-6 h-6 rounded-full bg-[#285c35] mb-3"></div>
-                                <h3 class="text-[48px] font-semibold text-[#183d23]">158,91</h3>
-                                <p class="text-sm text-[#5f656d]">Vegetação (ha)</p>
+                            <div class="card card-panorama">
+                                <div class="ponto-panorama"></div>
+                                <h3>158,91</h3>
+                                <p>Vegetação (ha)</p>
                             </div>
 
-                            <div class="card bg-[#f2f4f7] min-h-[185px] p-5 rounded-lg shadow-[6px_6px_10px_#0000004d]">
-                                <div class="w-6 h-6 rounded-full bg-[#285c35] mb-3"></div>
-                                <h3 class="text-[48px] font-semibold text-[#183d23]">19,9%</h3>
-                                <p class="text-sm text-[#5f656d]">Cobertura vegetal</p>
+                            <div class="card card-panorama">
+                                <div class="ponto-panorama"></div>
+                                <h3>19,9%</h3>
+                                <p>Cobertura vegetal</p>
                             </div>
-
                         </div>
 
-                        <div class="flex flex-wrap items-center gap-2 mt-7">
-                            <button class="btn h-12 bg-[#285c35] text-white border-none w-[106px]">Anterior</button>
-                            <button class="btn w-12 h-12 bg-[#593a25] text-white border-none">1</button>
-                            <button class="btn w-12 h-12 bg-[#f7ede3] text-[#593a25] border-none">2</button>
-                            <button class="btn w-12 h-12 bg-[#f7ede3] text-[#593a25] border-none">3</button>
-                            <button class="btn h-12 bg-[#285c35] text-white border-none w-[106px]">Próximo</button>
+                        <div class="mapa-panorama">
+                            <img src="assets/potengi.png" alt="Mapa aéreo do bairro Potengi">
                         </div>
                     </div>
+                </div>
 
-                    <div class="relative flex items-center justify-center min-w-0 lg:h-[500px]">
-                        <img
-                            src="assets/potengi.png"
-                            alt="Mapa aéreo do bairro Potengi"
-                            class="w-full h-auto object-contain lg:absolute lg:w-[800px] lg:max-w-none"
-                        >
+                <div class="painel-panorama" v-show="pagina === 2" style="display: none;">
+                    <div class="panorama-colunas">
+                        <div>
+                            <p class="text-base font-semibold">Diagnóstico ambiental</p>
+                            <h2 class="panorama-titulo">Quanto verde existe no Potengi?</h2>
+                            <p class="panorama-descricao">
+                                Levantamento de 2020 · Barros, Cestaro e Terto (2022), Tabela 5.
+                            </p>
+
+                            <div class="dados-panorama dados-ambientais" style="margin-top: 90px;">
+                                <div class="card">
+                                    <h3>158,91</h3>
+                                    <p>hectares de vegetação</p>
+                                </div>
+
+                                <div class="card">
+                                    <h3>19,9%</h3>
+                                    <p>do bairro com cobertura vegetal</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card grafico-panorama">
+                            <h3>Cobertura vegetal por bairro</h3>
+
+                            <div class="linha-grafico" v-for="bairro in bairros" :key="bairro.nome" :class="{ 'linha-potengi': bairro.nome === 'Potengi' }">
+                                <span>{{ bairro.nome }}</span>
+                                <div class="barra-grafico" aria-hidden="true">
+                                    <div :style="{ width: (bairro.valor / 40 * 100) + '%' }"></div>
+                                </div>
+                                <span>{{ bairro.valor.toFixed(1).replace('.', ',') }}%</span>
+                            </div>
+
+                            <p class="text-sm text-[#593a25]">Percentual da área de cada bairro · 2020</p>
+                        </div>
                     </div>
                 </div>
+
+                <div class="painel-panorama" v-show="pagina === 3" style="display: none;">
+                    <div class="panorama-colunas">
+                        <div>
+                            <p class="text-base font-semibold">Transformando o território</p>
+                            <h2 class="panorama-titulo">Um bairro com potencial para florescer</h2>
+                            <p class="panorama-descricao">
+                                Os indicadores históricos ajudam a interpretar a arborização do Potengi.
+                                Fonte: Barros, Cestaro e Terto (2022), Tabela 5.
+                            </p>
+
+                            <div class="dados-panorama dados-ambientais" style="margin-top: 24px; row-gap: 16px;">
+                                <div class="card">
+                                    <h3>27,1</h3>
+                                    <p>m² de vegetação por habitante</p>
+                                </div>
+
+                                <div class="card">
+                                    <h3>80,1%</h3>
+                                    <p>da área sem cobertura vegetal</p>
+                                </div>
+
+                                <div class="card">
+                                    <h3>6.946</h3>
+                                    <p>fragmentos vegetais</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ilustracao-panorama">
+                            <img src="assets/bairro-sobre.png" alt="Ilustração do bairro Potengi arborizado">
+                            <a href="#prioridades" class="btn botao-panorama botao-territorio">Conheça o território</a>
+                        </div>
+                    </div>
+                </div>
+
+                <nav class="navegacao-panorama" aria-label="Navegação do panorama">
+                    <button type="button" class="btn botao-panorama" @click="anterior" :disabled="pagina === 1">
+                        Anterior
+                    </button>
+
+                    <button type="button" class="btn botao-panorama numero-panorama" :class="{ selecionado: pagina === 1 }" :aria-current="pagina === 1 ? 'page' : null" @click="pagina = 1">
+                        1
+                    </button>
+
+                    <button type="button" class="btn botao-panorama numero-panorama" :class="{ selecionado: pagina === 2 }" :aria-current="pagina === 2 ? 'page' : null" @click="pagina = 2">
+                        2
+                    </button>
+
+                    <button type="button" class="btn botao-panorama numero-panorama" :class="{ selecionado: pagina === 3 }" :aria-current="pagina === 3 ? 'page' : null" @click="pagina = 3">
+                        3
+                    </button>
+
+                    <button type="button" class="btn botao-panorama" @click="proximo" :disabled="pagina === 3">
+                        Próximo
+                    </button>
+                </nav>
             </div>
         </section>
 
@@ -591,6 +952,115 @@
                 </div>
             </div>
         </section>
+        <section id="participacao" class="bg-[#285c35] text-[#e8f3e9] overflow-hidden">
+            <div class="max-w-[1440px] mx-auto min-h-[500px] px-6 lg:px-[5.55%] py-12 lg:py-[77px] relative flex flex-col lg:block">
+                <div class="relative z-10 w-full lg:w-[46%] max-w-[588px]">
+                    <p class="text-base font-semibold">Faça parte da transformação</p>
+                    <h2 class="text-4xl lg:text-[48px] font-semibold leading-[1.2]">
+                        Participe do Floraweb
+                    </h2>
+
+                    <p class="mt-8 lg:mt-[73px] text-[18px] leading-[1.4]">
+                        Compartilhe observações e ajude a identificar onde o bairro precisa de mais árvores.
+                    </p>
+
+                    <button type="button" class="btn mt-[44px] w-full max-w-[280px] h-[60px] rounded-lg bg-[#a8cfa9] text-[#183d23] text-[18px] font-bold border-none shadow-none justify-start px-[17px]">
+                        Crie sua conta
+                    </button>
+                </div>
+
+                <div class="imagem-participacao">
+                    <img src="assets/arvores.png" alt="Ilustração de três árvores" class="block w-full h-auto">
+                </div>
+            </div>
+        </section>
     </main>
+
+    <footer id="rodape" class="bg-[#212121] text-white">
+        <div class="max-w-[1200px] w-[88%] lg:w-[83.33%] mx-auto min-h-[420px] flex flex-col pt-[44px] pb-[40px]">
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-[1.8fr_1fr_1fr_1fr_1fr] gap-x-6 gap-y-10">
+                <div class="col-span-2 sm:col-span-4 lg:col-span-1">
+                    <a href="#inicio" class="flex items-center gap-[10px]">
+                        <img src="assets/folha-footer.svg" alt="" width="50" height="50">
+                        <span class="marca-rodape text-[32px] font-semibold">Floraweb</span>
+                    </a>
+                    <p class="text-sm leading-[1.4] text-[#e8f3e9] mt-[22px] max-w-[306px]">
+                        Arborização e participação comunitária no Potengi, em Natal.
+                    </p>
+                </div>
+
+                <div class="flex flex-col gap-[18px] text-sm">
+                    <h3 class="text-[18px] font-bold">Plataforma</h3>
+                    <a href="#inicio" class="link link-hover">Início</a>
+                    <a href="#prioridades" class="link link-hover">Mapa interativo</a>
+                    <span>Espécies</span>
+                    <span>Gestão</span>
+                </div>
+
+                <div class="flex flex-col gap-[18px] text-sm">
+                    <h3 class="text-[18px] font-bold">Comunidade</h3>
+                    <a href="#comunidade" class="link link-hover">Fórum</a>
+                    <span>Registrar local</span>
+                    <a href="#participacao" class="link link-hover">Participar</a>
+                    <span>Minha conta</span>
+                </div>
+
+                <div class="flex flex-col gap-[18px] text-sm">
+                    <h3 class="text-[18px] font-bold">Institucional</h3>
+                    <a href="#sobre" class="link link-hover">Sobre o projeto</a>
+                    <span>Objetivos</span>
+                    <span>Metodologia</span>
+                    <span>Fontes de dados</span>
+                </div>
+
+                <div class="flex flex-col gap-[18px] text-sm">
+                    <h3 class="text-[18px] font-bold">Informações</h3>
+                    <span>Privacidade</span>
+                    <span>Termos de uso</span>
+                    <span>Acessibilidade</span>
+                    <span>Contato</span>
+                </div>
+            </div>
+
+            <div class="mt-auto pt-12">
+                <hr class="border-[#a7acb4]">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-4 pt-[27px] text-sm text-center">
+                    <p>© 2026 Flora Web</p>
+                    <p>Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte</p>
+                    <p>Natal, RN</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+    <script>
+        Vue.createApp({
+            data() {
+                return {
+                    pagina: 1,
+                    bairros: [
+                        { nome: 'Ponta Negra', valor: 39.2 },
+                        { nome: 'Redinha', valor: 37.7 },
+                        { nome: 'Pajuçara', valor: 27.1 },
+                        { nome: 'Potengi', valor: 19.9 },
+                        { nome: 'Salinas', valor: 16.1 },
+                        { nome: 'Alecrim', valor: 8.1 }
+                    ]
+                };
+            },
+            methods: {
+                anterior() {
+                    if (this.pagina > 1) {
+                        this.pagina--;
+                    }
+                },
+                proximo() {
+                    if (this.pagina < 3) {
+                        this.pagina++;
+                    }
+                }
+            }
+        }).mount('#panorama');
+    </script>
 </body>
 </html>
