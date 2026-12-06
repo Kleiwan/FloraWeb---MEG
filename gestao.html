@@ -1,312 +1,312 @@
 <!doctype html>
 <html lang="pt-BR" data-theme="light">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gestao</title>
-  <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
-  <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestao</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
 </head>
 <body class="bg-[#F7FAF6] font-['Inter',sans-serif] text-[#183D23]">
-  <div id="app" hidden>
-  <header class="bg-[#183D23] text-white">
-    <div class="navbar mx-auto min-h-[110px] max-w-[1216px] flex-wrap items-center justify-between gap-6 px-4 py-4 xl:px-0">
-      <a href="index.html" class="shrink-0">
-        <img src="assets/marca.png" width="166" height="29" alt="Floraweb" class="block h-[29px] w-[166px] object-contain object-left">
-      </a>
-      <div class="flex flex-wrap items-center gap-6 xl:gap-16">
-        <nav aria-label="Navegação principal">
-          <ul class="flex flex-wrap items-center gap-5 text-base xl:gap-14">
-            <li><a href="index.html" class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Início</a></li>
-            <li><a href="especies.html" class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Explorar</a></li>
-            <li><a href="gestao.html" class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Arborização</a></li>
-            <li><a href="forum.html" class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Comunidade</a></li>
-          </ul>
-        </nav>
-        <div class="flex items-center gap-4">
-          <button type="button" @click="abrir('buscar')" aria-haspopup="dialog" class="btn h-[42px] w-[214px] justify-start gap-2 rounded-lg border border-[#A8CFA9] bg-[#183D23] px-3 text-sm font-normal text-[#E8F3E9] shadow-none transition-colors hover:bg-[#285C35] hover:text-white">
-            <img src="assets/lupa.png" width="20" height="20" alt="">
-            Buscar
-          </button>
-          <a href="perfil.html" aria-label="Meu perfil" class="btn btn-circle size-10 border border-[#A8CFA9] bg-[#183D23] p-0 shadow-none transition-colors hover:bg-[#285C35]">
-            <img src="assets/Perfil.png" width="24" height="24" alt="">
-          </a>
-        </div>
-      </div>
-    </div>
-  </header>
-
-    <main class="mx-auto max-w-7xl px-6 py-12 sm:px-8">
-      <div class="mb-10 flex flex-wrap items-start justify-between gap-5">
-        <div>
-          <nav aria-label="Localização" class="font-semibold text-[#777777]">
-            <a href="index.html" class="hover:text-[#285C35]">Início</a> /
-            <span aria-current="page">Gestão</span>
-          </nav>
-          <h1 class="font-['Manrope',sans-serif] text-3xl font-bold sm:text-4xl">Gestão e manutenção</h1>
-          <p class="mt-1 text-sm text-[#52665A]">Registros do bairro Potengi</p>
-        </div>
-        <button type="button" @click="abrir('registro')" class="btn h-14 w-full border-0 bg-[#285C35] text-white shadow-none hover:bg-[#183D23] sm:w-64">
-          <span aria-hidden="true">+</span> Novo registro
-        </button>
-      </div>
-
-      <section aria-label="Resumo dos registros" class="mb-7 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div v-for="card in resumo" :key="card.nome" class="card justify-center gap-2 rounded-xl border border-[#CBDACD] p-5 sm:min-h-44"
-          :class="card.situacao === 'Pendente' ? 'bg-[#F7EDE3] text-[#593A25]' : 'bg-white text-[#484D55]'">
-          <p class="font-['Manrope',sans-serif] text-4xl font-semibold">{{ contar(card.situacao) }}</p>
-          <p class="text-sm">{{ card.nome }}</p>
-        </div>
-      </section>
-
-      <section aria-labelledby="titulo-registros">
-        <h2 id="titulo-registros" class="mb-4 font-['Manrope',sans-serif] text-3xl font-bold">Registros e acompanhamento</h2>
-        <div role="group" aria-label="Filtros de situação" class="flex flex-wrap gap-2">
-          <button v-for="item in filtros" :key="item.valor" type="button" @click="filtro = item.valor" :aria-pressed="filtro === item.valor"
-            class="btn border-0 shadow-none"
-            :class="filtro === item.valor ? 'bg-[#285C35] text-white hover:bg-[#183D23]' : 'bg-[#F7EDE3] text-[#593A25] hover:bg-[#E1BC9B]'">
-            {{ item.nome }}
-          </button>
-        </div>
-        <p v-if="aviso" role="status" class="mt-4 text-sm">{{ aviso }}</p>
-
-        <div class="mt-4 overflow-x-auto">
-          <table class="table min-w-max border-separate border-spacing-y-2" aria-label="Registros do Potengi">
-            <thead>
-              <tr class="bg-[#285C35] text-white">
-                <th v-for="coluna in colunas" :key="coluna" scope="col" class="first:rounded-l-md last:rounded-r-md">{{ coluna }}</th>
-              </tr>
-            </thead>
-            <tbody class="text-base">
-              <tr v-for="local in registrosFiltrados" :key="local.id" @click="verDetalhes(local)" class="cursor-pointer bg-[#E8F3E9] hover:bg-[#D9EADB]">
-                <td class="rounded-l-md font-medium">{{ local.nome }}</td>
-                <td>{{ local.categoria }}</td>
-                <td>{{ local.prioridade }}</td>
-                <td>{{ local.situacao }}</td>
-                <td class="rounded-r-md">
-                  <button type="button" class="cursor-pointer text-sm font-semibold hover:underline"
-                    :aria-label="'Ver detalhes de ' + local.nome" @click.stop="verDetalhes(local)">
-                    Ver detalhes
-                  </button>
-                </td>
-              </tr>
-              <tr v-if="!registrosFiltrados.length" class="bg-[#E8F3E9]">
-                <td colspan="5" class="rounded-md text-center" role="status">Nenhum registro nesta situação.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-    </main>
-
-    <dialog ref="janela" class="modal" aria-labelledby="titulo-modal">
-      <div class="modal-box rounded-2xl bg-white p-6 sm:p-8" :class="selecionado?.id === 4 ? 'max-w-2xl' : 'max-w-xl'">
-        <h2 id="titulo-modal" class="mb-4 font-['Manrope',sans-serif] text-3xl font-semibold">{{ tituloModal }}</h2>
-
-        <template v-if="modal === 'detalhes' && selecionado">
-          <div :class="selecionado.id === 4 ? 'grid gap-5 sm:grid-cols-2' : ''">
-            <img v-if="selecionado.id === 4" src="assets/cadastro-potengi.png" alt="Ilustração do bairro Potengi" class="h-56 w-full rounded-xl object-contain">
-            <div>
-              <p class="break-words text-[#52665A]">{{ selecionado.observacao }}</p>
-              <dl class="mt-4 grid gap-2 rounded-lg bg-[#E8F3E9] p-4">
-                <div v-for="campo in detalhes" :key="campo.rotulo" class="flex justify-between gap-4">
-                  <dt>{{ campo.rotulo }}</dt><dd class="text-right font-semibold">{{ campo.valor }}</dd>
+    <div id="app" hidden>
+    <header class="bg-[#183D23] text-white">
+        <div class="navbar mx-auto min-h-0 xl:min-h-[110px] max-w-[1216px] flex-wrap items-center justify-between gap-3 px-4 py-4 xl:gap-6 xl:px-0">
+            <a href="index.html" class="shrink-0">
+                <img src="assets/marca.png" width="166" height="29" alt="Floraweb" class="block h-[29px] w-[166px] object-contain object-left">
+            </a>
+            <div class="contents xl:flex xl:items-center xl:gap-16">
+                <nav aria-label="Navegação principal" class="order-last w-full xl:order-none xl:w-auto">
+                    <ul class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm sm:gap-x-6 xl:gap-14 xl:text-base">
+                        <li><a href="index.html" class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Início</a></li>
+                        <li><a href="especies.html" class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Explorar</a></li>
+                        <li><a href="gestao.html" class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Arborização</a></li>
+                        <li><a href="forum.html" class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Comunidade</a></li>
+                    </ul>
+                </nav>
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <button type="button" @click="abrir('buscar')" aria-haspopup="dialog" aria-label="Buscar" class="btn h-[42px] w-10 justify-center sm:w-[214px] sm:justify-start gap-2 rounded-lg border border-[#A8CFA9] bg-[#183D23] px-3 text-sm font-normal text-[#E8F3E9] shadow-none transition-colors hover:bg-[#285C35] hover:text-white">
+                        <img src="assets/lupa.png" width="20" height="20" alt="">
+                        <span class="hidden sm:inline">Buscar</span>
+                    </button>
+                    <a href="perfil.html" aria-label="Meu perfil" class="btn btn-circle size-10 border border-[#A8CFA9] bg-[#183D23] p-0 shadow-none transition-colors hover:bg-[#285C35]">
+                        <img src="assets/Perfil.png" width="24" height="24" alt="">
+                    </a>
                 </div>
-              </dl>
             </div>
-          </div>
-          <section v-if="selecionado.id === 4" class="mt-6 border-t border-[#CBDACD] pt-4">
-            <h3 class="font-semibold">Histórico de manutenção</h3>
-            <table class="table mt-3 rounded-lg bg-[#E8F3E9]">
-              <thead><tr><th scope="col">Data</th><th scope="col">Intervenção</th><th scope="col">Situação</th></tr></thead>
-              <tbody><tr><td>—</td><td>Sem intervenção</td><td>{{ selecionado.situacao }}</td></tr></tbody>
-            </table>
-          </section>
-        </template>
-
-        <template v-else-if="modal === 'buscar'">
-          <label for="busca" class="sr-only">Buscar por local ou categoria</label>
-          <input id="busca" type="search" v-model="busca" placeholder="Buscar por local ou categoria" class="input w-full border-[#A8CFA9] focus:outline-[#367A46]">
-          <div role="group" aria-label="Tipo de local" class="mt-4 flex flex-wrap gap-2">
-            <button v-for="tipo in tipos" :key="tipo.valor" type="button" @click="tipoBusca = tipo.valor"
-              :aria-pressed="tipoBusca === tipo.valor"
-              class="btn btn-sm border-0 shadow-none"
-              :class="tipoBusca === tipo.valor ? 'bg-[#285C35] text-white' : 'bg-[#E8F3E9] text-[#183D23]'">
-              {{ tipo.nome }}
-            </button>
-          </div>
-          <ul class="mt-4 grid gap-2">
-            <li v-for="local in resultados" :key="local.id">
-              <button type="button" @click="verDetalhes(local, true)" class="btn w-full justify-start border-0 bg-[#E8F3E9] text-[#183D23] shadow-none hover:bg-[#A8CFA9]">{{ local.nome }}</button>
-            </li>
-          </ul>
-          <p v-if="!resultados.length" role="status" class="mt-4 text-sm">Nenhum local encontrado.</p>
-        </template>
-
-        <form v-else class="grid gap-3" @submit.prevent="confirmarRegistro">
-          <p class="text-sm text-[#52665A]">{{ modal === 'revisao' ? 'Confira os dados antes de salvar neste navegador.' : 'Descreva o ponto que você identificou no Potengi.' }}</p>
-          <div class="grid gap-1 rounded-lg bg-[#E8F3E9] p-3">
-            <label for="registro-nome" class="text-sm font-semibold">Local</label>
-            <input id="registro-nome" v-model.trim="rascunho.nome" type="text" required maxlength="100" :readonly="modal === 'revisao'" placeholder="Rua ou ponto de referência" class="input w-full border-[#A8CFA9] bg-white focus:outline-[#367A46]">
-          </div>
-          <div class="grid gap-1 rounded-lg bg-[#E8F3E9] p-3">
-            <label for="registro-categoria" class="text-sm font-semibold">Categoria</label>
-            <select id="registro-categoria" v-model="rascunho.categoria" required :disabled="modal === 'revisao'" class="select w-full border-[#A8CFA9] bg-white focus:outline-[#367A46]">
-              <option disabled value="">Selecione a categoria</option>
-              <option v-for="categoria in categorias" :key="categoria">{{ categoria }}</option>
-            </select>
-          </div>
-          <div class="grid gap-1 rounded-lg bg-[#E8F3E9] p-3">
-            <label for="registro-observacao" class="text-sm font-semibold">Observação</label>
-            <textarea id="registro-observacao" v-model.trim="rascunho.observacao" required maxlength="500" rows="2" :readonly="modal === 'revisao'"
-              placeholder="Descreva o que precisa de atenção" class="textarea w-full border-[#A8CFA9] bg-white focus:outline-[#367A46]"></textarea>
-          </div>
-          <p v-if="erro" role="alert" class="text-sm text-red-700">{{ erro }}</p>
-          <div class="flex flex-wrap gap-3">
-            <button type="submit" class="btn border-0 bg-[#285C35] text-white shadow-none hover:bg-[#183D23]">{{ modal === 'revisao' ? 'Salvar registro' : 'Revisar registro' }}</button>
-            <button v-if="modal === 'revisao'" type="button" @click="modal = 'registro'" class="btn border-0 bg-[#F7EDE3] text-[#593A25] shadow-none">Voltar e editar</button>
-          </div>
-        </form>
-
-        <div class="mt-5 flex flex-wrap gap-3">
-          <button v-if="modal === 'detalhes' && veioDaBusca" type="button" @click="modal = 'buscar'; selecionado = null"
-            class="btn border-0 bg-[#E8F3E9] text-[#183D23] shadow-none">Voltar à busca</button>
-          <form method="dialog"><button class="btn border-0 bg-[#F7EDE3] text-[#593A25] shadow-none hover:bg-[#E1BC9B]">Fechar</button></form>
         </div>
-      </div>
-      <form method="dialog" class="modal-backdrop"><button aria-label="Fechar janela">Fechar</button></form>
-    </dialog>
-  </div>
-  <script>
-    const registrosExemplo = [
-      { id: 2, nome: 'Área verde 02', categoria: 'Área verde', prioridade: 'Baixa', situacao: 'Em avaliação' },
-      { id: 4, nome: 'Local prioritário 04', categoria: 'Plantio', prioridade: 'Alta', situacao: 'Pendente' },
-      { id: 1, nome: 'Área verde 01', categoria: 'Área verde', prioridade: 'Baixa', situacao: 'Em avaliação' },
-      { id: 5, nome: 'Local prioritário 05', categoria: 'Plantio', prioridade: 'Alta', situacao: 'Pendente' },
-      { id: 3, nome: 'Área verde 03', categoria: 'Área verde', prioridade: 'Média', situacao: 'Em avaliação' },
-      { id: 6, nome: 'Local prioritário 06', categoria: 'Manutenção', prioridade: 'Média', situacao: 'Pendente' }
-    ].map(local => ({ ...local, observacao: 'Registro demonstrativo do bairro Potengi, em Natal.' }));
-    const chaveRegistros = 'floraweb.locais-potengi.v1';
-    const categorias = ['Área verde', 'Plantio', 'Manutenção'];
+    </header>
 
-    function lerRegistros() {
-      const registros = JSON.parse(localStorage.getItem(chaveRegistros) || '[]');
-      if (!Array.isArray(registros)) throw new Error('Lista de registros inválida.');
-      return registros;
-    }
+        <main class="mx-auto max-w-7xl px-4 py-8 sm:px-8 lg:py-12">
+            <div class="mb-6 flex flex-wrap items-start justify-between gap-4 lg:mb-10 lg:gap-5">
+                <div>
+                    <nav aria-label="Localização" class="text-sm font-semibold text-[#777777] sm:text-base">
+                        <a href="index.html" class="hover:text-[#285C35]">Início</a> /
+                        <span aria-current="page">Gestão</span>
+                    </nav>
+                    <h1 class="font-['Manrope',sans-serif] text-2xl font-bold sm:text-4xl">Gestão e manutenção</h1>
+                    <p class="mt-1 text-sm text-[#52665A]">Registros do bairro Potengi</p>
+                </div>
+                <button type="button" @click="abrir('registro')" class="btn h-12 w-full border-0 sm:h-14 bg-[#285C35] text-white shadow-none hover:bg-[#183D23] sm:w-64">
+                    <span aria-hidden="true">+</span> Novo registro
+                </button>
+            </div>
 
-    function normalizar(texto) {
-      return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    }
+            <section aria-label="Resumo dos registros" class="mb-7 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+                <div v-for="card in resumo" :key="card.nome" class="card justify-center gap-2 rounded-xl border border-[#CBDACD] p-3 sm:min-h-44 sm:p-5"
+                    :class="card.situacao === 'Pendente' ? 'bg-[#F7EDE3] text-[#593A25]' : 'bg-white text-[#484D55]'">
+                    <p class="font-['Manrope',sans-serif] text-3xl font-semibold sm:text-4xl">{{ contar(card.situacao) }}</p>
+                    <p class="text-sm">{{ card.nome }}</p>
+                </div>
+            </section>
 
-    Vue.createApp({
-      data() {
-        const resumo = [
-          { nome: 'Registros', situacao: '' },
-          { nome: 'Pendentes', situacao: 'Pendente' },
-          { nome: 'Em andamento', situacao: 'Em andamento' },
-          { nome: 'Concluídos', situacao: 'Concluído' }
-        ];
-        return {
-          resumo,
-          colunas: ['Local', 'Categoria', 'Prioridade', 'Situação', 'Ações'],
-          filtros: [{ nome: 'Todos', valor: '' }, { nome: 'Em avaliação', valor: 'Em avaliação' },
-            ...resumo.slice(1).map(card => ({ nome: card.nome, valor: card.situacao }))],
-          tipos: [{ nome: 'Todos', valor: '' }, { nome: 'Áreas verdes', valor: 'verdes' }, { nome: 'Locais prioritários', valor: 'prioritarios' }],
-          categorias,
-          salvos: [], filtro: '', busca: '', tipoBusca: '', modal: '',
-          selecionado: null, veioDaBusca: false, rascunho: {}, aviso: '', erro: ''
-        };
-      },
-      mounted() {
-        try {
-          this.salvos = lerRegistros();
-        } catch {
-          this.aviso = 'Não foi possível carregar os registros deste navegador.';
+            <section aria-labelledby="titulo-registros">
+                <h2 id="titulo-registros" class="mb-4 font-['Manrope',sans-serif] text-2xl font-bold sm:text-3xl">Registros e acompanhamento</h2>
+                <div role="group" aria-label="Filtros de situação" class="flex flex-wrap gap-2">
+                    <button v-for="item in filtros" :key="item.valor" type="button" @click="filtro = item.valor" :aria-pressed="filtro === item.valor"
+                        class="btn btn-sm sm:btn-md flex-1 border-0 shadow-none sm:flex-none"
+                        :class="filtro === item.valor ? 'bg-[#285C35] text-white hover:bg-[#183D23]' : 'bg-[#F7EDE3] text-[#593A25] hover:bg-[#E1BC9B]'">
+                        {{ item.nome }}
+                    </button>
+                </div>
+                <p v-if="aviso" role="status" class="mt-4 text-sm">{{ aviso }}</p>
+
+                <div class="mt-4 max-w-full overflow-x-auto" tabindex="0" role="region" aria-label="Tabela de registros">
+                    <table class="table table-sm min-w-[640px] border-separate border-spacing-y-2 lg:table-md" aria-label="Registros do Potengi">
+                        <thead>
+                            <tr class="bg-[#285C35] text-white">
+                                <th v-for="coluna in colunas" :key="coluna" scope="col" class="first:rounded-l-md last:rounded-r-md">{{ coluna }}</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm lg:text-base">
+                            <tr v-for="local in registrosFiltrados" :key="local.id" @click="verDetalhes(local)" class="cursor-pointer bg-[#E8F3E9] hover:bg-[#D9EADB]">
+                                <td class="rounded-l-md font-medium">{{ local.nome }}</td>
+                                <td>{{ local.categoria }}</td>
+                                <td>{{ local.prioridade }}</td>
+                                <td>{{ local.situacao }}</td>
+                                <td class="rounded-r-md">
+                                    <button type="button" class="cursor-pointer text-sm font-semibold hover:underline"
+                                        :aria-label="'Ver detalhes de ' + local.nome" @click.stop="verDetalhes(local)">
+                                        Ver detalhes
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr v-if="!registrosFiltrados.length" class="bg-[#E8F3E9]">
+                                <td colspan="5" class="rounded-md text-center" role="status">Nenhum registro nesta situação.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <dialog ref="janela" class="modal" aria-labelledby="titulo-modal">
+            <div class="modal-box w-[calc(100%_-_2rem)] max-h-[90dvh] overflow-y-auto rounded-2xl bg-white p-4 sm:w-11/12 sm:p-8" :class="selecionado?.id === 4 ? 'max-w-2xl' : 'max-w-xl'">
+                <h2 id="titulo-modal" class="mb-4 font-['Manrope',sans-serif] text-2xl font-semibold sm:text-3xl">{{ tituloModal }}</h2>
+
+                <template v-if="modal === 'detalhes' && selecionado">
+                    <div :class="selecionado.id === 4 ? 'grid gap-5 sm:grid-cols-2' : ''">
+                        <img v-if="selecionado.id === 4" src="assets/cadastro-potengi.png" alt="Ilustração do bairro Potengi" class="h-40 w-full rounded-xl object-contain sm:h-56">
+                        <div>
+                            <p class="break-words text-[#52665A]">{{ selecionado.observacao }}</p>
+                            <dl class="mt-4 grid gap-2 rounded-lg bg-[#E8F3E9] p-4">
+                                <div v-for="campo in detalhes" :key="campo.rotulo" class="flex flex-wrap justify-between gap-x-4 gap-y-1">
+                                    <dt>{{ campo.rotulo }}</dt><dd class="text-right font-semibold">{{ campo.valor }}</dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </div>
+                    <section v-if="selecionado.id === 4" class="mt-6 overflow-x-auto border-t border-[#CBDACD] pt-4">
+                        <h3 class="font-semibold">Histórico de manutenção</h3>
+                        <table class="table table-sm mt-3 min-w-[320px] rounded-lg bg-[#E8F3E9] sm:table-md">
+                            <thead><tr><th scope="col">Data</th><th scope="col">Intervenção</th><th scope="col">Situação</th></tr></thead>
+                            <tbody><tr><td>—</td><td>Sem intervenção</td><td>{{ selecionado.situacao }}</td></tr></tbody>
+                        </table>
+                    </section>
+                </template>
+
+                <template v-else-if="modal === 'buscar'">
+                    <label for="busca" class="sr-only">Buscar por local ou categoria</label>
+                    <input id="busca" type="search" v-model="busca" placeholder="Buscar por local ou categoria" class="input w-full border-[#A8CFA9] focus:outline-[#367A46]">
+                    <div role="group" aria-label="Tipo de local" class="mt-4 flex flex-wrap gap-2">
+                        <button v-for="tipo in tipos" :key="tipo.valor" type="button" @click="tipoBusca = tipo.valor"
+                            :aria-pressed="tipoBusca === tipo.valor"
+                            class="btn btn-sm border-0 shadow-none"
+                            :class="tipoBusca === tipo.valor ? 'bg-[#285C35] text-white' : 'bg-[#E8F3E9] text-[#183D23]'">
+                            {{ tipo.nome }}
+                        </button>
+                    </div>
+                    <ul class="mt-4 grid gap-2">
+                        <li v-for="local in resultados" :key="local.id">
+                            <button type="button" @click="verDetalhes(local, true)" class="btn h-auto min-h-10 w-full justify-start whitespace-normal text-left border-0 bg-[#E8F3E9] text-[#183D23] shadow-none hover:bg-[#A8CFA9]">{{ local.nome }}</button>
+                        </li>
+                    </ul>
+                    <p v-if="!resultados.length" role="status" class="mt-4 text-sm">Nenhum local encontrado.</p>
+                </template>
+
+                <form v-else class="grid gap-3" @submit.prevent="confirmarRegistro">
+                    <p class="text-sm text-[#52665A]">{{ modal === 'revisao' ? 'Confira os dados antes de salvar neste navegador.' : 'Descreva o ponto que você identificou no Potengi.' }}</p>
+                    <div class="grid gap-1 rounded-lg bg-[#E8F3E9] p-3">
+                        <label for="registro-nome" class="text-sm font-semibold">Local</label>
+                        <input id="registro-nome" v-model.trim="rascunho.nome" type="text" required maxlength="100" :readonly="modal === 'revisao'" placeholder="Rua ou ponto de referência" class="input w-full border-[#A8CFA9] bg-white focus:outline-[#367A46]">
+                    </div>
+                    <div class="grid gap-1 rounded-lg bg-[#E8F3E9] p-3">
+                        <label for="registro-categoria" class="text-sm font-semibold">Categoria</label>
+                        <select id="registro-categoria" v-model="rascunho.categoria" required :disabled="modal === 'revisao'" class="select w-full border-[#A8CFA9] bg-white focus:outline-[#367A46]">
+                            <option disabled value="">Selecione a categoria</option>
+                            <option v-for="categoria in categorias" :key="categoria">{{ categoria }}</option>
+                        </select>
+                    </div>
+                    <div class="grid gap-1 rounded-lg bg-[#E8F3E9] p-3">
+                        <label for="registro-observacao" class="text-sm font-semibold">Observação</label>
+                        <textarea id="registro-observacao" v-model.trim="rascunho.observacao" required maxlength="500" rows="2" :readonly="modal === 'revisao'"
+                            placeholder="Descreva o que precisa de atenção" class="textarea w-full border-[#A8CFA9] bg-white focus:outline-[#367A46]"></textarea>
+                    </div>
+                    <p v-if="erro" role="alert" class="text-sm text-red-700">{{ erro }}</p>
+                    <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                        <button type="submit" class="btn border-0 bg-[#285C35] text-white shadow-none hover:bg-[#183D23]">{{ modal === 'revisao' ? 'Salvar registro' : 'Revisar registro' }}</button>
+                        <button v-if="modal === 'revisao'" type="button" @click="modal = 'registro'" class="btn border-0 bg-[#F7EDE3] text-[#593A25] shadow-none">Voltar e editar</button>
+                    </div>
+                </form>
+
+                <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                    <button v-if="modal === 'detalhes' && veioDaBusca" type="button" @click="modal = 'buscar'; selecionado = null"
+                        class="btn border-0 bg-[#E8F3E9] text-[#183D23] shadow-none">Voltar à busca</button>
+                    <form method="dialog"><button class="btn w-full sm:w-auto border-0 bg-[#F7EDE3] text-[#593A25] shadow-none hover:bg-[#E1BC9B]">Fechar</button></form>
+                </div>
+            </div>
+            <form method="dialog" class="modal-backdrop"><button aria-label="Fechar janela">Fechar</button></form>
+        </dialog>
+    </div>
+    <script>
+        const registrosExemplo = [
+            { id: 2, nome: 'Área verde 02', categoria: 'Área verde', prioridade: 'Baixa', situacao: 'Em avaliação' },
+            { id: 4, nome: 'Local prioritário 04', categoria: 'Plantio', prioridade: 'Alta', situacao: 'Pendente' },
+            { id: 1, nome: 'Área verde 01', categoria: 'Área verde', prioridade: 'Baixa', situacao: 'Em avaliação' },
+            { id: 5, nome: 'Local prioritário 05', categoria: 'Plantio', prioridade: 'Alta', situacao: 'Pendente' },
+            { id: 3, nome: 'Área verde 03', categoria: 'Área verde', prioridade: 'Média', situacao: 'Em avaliação' },
+            { id: 6, nome: 'Local prioritário 06', categoria: 'Manutenção', prioridade: 'Média', situacao: 'Pendente' }
+        ].map(local => ({ ...local, observacao: 'Registro demonstrativo do bairro Potengi, em Natal.' }));
+        const chaveRegistros = 'floraweb.locais-potengi.v1';
+        const categorias = ['Área verde', 'Plantio', 'Manutenção'];
+
+        function lerRegistros() {
+            const registros = JSON.parse(localStorage.getItem(chaveRegistros) || '[]');
+            if (!Array.isArray(registros)) throw new Error('Lista de registros inválida.');
+            return registros;
         }
-      },
-      computed: {
-        registros() {
-          return [...registrosExemplo, ...this.salvos];
-        },
-        registrosFiltrados() {
-          return this.registros.filter(local => !this.filtro || local.situacao === this.filtro);
-        },
-        resultados() {
-          const termo = normalizar(this.busca.trim());
-          return this.registros.filter(local => {
-            const verde = local.categoria === 'Área verde';
-            if ((this.tipoBusca === 'verdes' && !verde) || (this.tipoBusca === 'prioritarios' && verde)) return false;
-            return normalizar(local.nome + ' ' + local.categoria).includes(termo);
-          });
-        },
-        tituloModal() {
-          if (this.modal === 'buscar') return 'Buscar local';
-          if (this.modal === 'revisao') return 'Revisão · Registrar local';
-          if (this.modal === 'detalhes') return this.selecionado.nome;
-          return 'Registrar local';
-        },
-        detalhes() {
-          const local = this.selecionado;
-          return [
-            { rotulo: 'Localização', valor: 'Potengi' },
-            { rotulo: 'Categoria', valor: local.categoria },
-            { rotulo: 'Prioridade', valor: local.prioridade },
-            { rotulo: 'Situação', valor: local.situacao }
-          ];
+
+        function normalizar(texto) {
+            return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
         }
-      },
-      methods: {
-        contar(situacao) {
-          return this.registros.filter(local => !situacao || local.situacao === situacao).length;
-        },
-        async abrir(tipo) {
-          this.modal = tipo;
-          this.erro = '';
-          if (tipo === 'registro') this.rascunho = { nome: '', categoria: '', observacao: '' };
-          if (tipo === 'buscar') {
-            this.busca = '';
-            this.tipoBusca = '';
-          }
-          await this.$nextTick();
-          if (!this.$refs.janela.open) this.$refs.janela.showModal();
-        },
-        verDetalhes(local, veioDaBusca = false) {
-          this.selecionado = local;
-          this.veioDaBusca = veioDaBusca;
-          this.abrir('detalhes');
-        },
-        confirmarRegistro() {
-          if (!this.rascunho.nome || !categorias.includes(this.rascunho.categoria) || !this.rascunho.observacao) {
-            this.erro = 'Preencha o local, a categoria e a observação.';
-            return;
-          }
-          this.erro = '';
-          if (this.modal === 'registro') {
-            this.modal = 'revisao';
-            return;
-          }
-          try {
-            const registros = lerRegistros();
-            const id = Math.max(6, ...registros.map(local => local.id)) + 1;
-            registros.push({ ...this.rascunho, id, prioridade: 'A definir', situacao: 'Pendente' });
-            localStorage.setItem(chaveRegistros, JSON.stringify(registros));
-            this.salvos = registros;
-          } catch {
-            this.erro = 'Não foi possível salvar neste navegador.';
-            return;
-          }
-          this.filtro = '';
-          this.aviso = 'Registro salvo neste navegador.';
-          this.$refs.janela.close();
-        }
-      }
-    }).mount('#app');
-    document.getElementById('app').hidden = false;
-  </script>
+
+        Vue.createApp({
+            data() {
+                const resumo = [
+                    { nome: 'Registros', situacao: '' },
+                    { nome: 'Pendentes', situacao: 'Pendente' },
+                    { nome: 'Em andamento', situacao: 'Em andamento' },
+                    { nome: 'Concluídos', situacao: 'Concluído' }
+                ];
+                return {
+                    resumo,
+                    colunas: ['Local', 'Categoria', 'Prioridade', 'Situação', 'Ações'],
+                    filtros: [{ nome: 'Todos', valor: '' }, { nome: 'Em avaliação', valor: 'Em avaliação' },
+                        ...resumo.slice(1).map(card => ({ nome: card.nome, valor: card.situacao }))],
+                    tipos: [{ nome: 'Todos', valor: '' }, { nome: 'Áreas verdes', valor: 'verdes' }, { nome: 'Locais prioritários', valor: 'prioritarios' }],
+                    categorias,
+                    salvos: [], filtro: '', busca: '', tipoBusca: '', modal: '',
+                    selecionado: null, veioDaBusca: false, rascunho: {}, aviso: '', erro: ''
+                };
+            },
+            mounted() {
+                try {
+                    this.salvos = lerRegistros();
+                } catch {
+                    this.aviso = 'Não foi possível carregar os registros deste navegador.';
+                }
+            },
+            computed: {
+                registros() {
+                    return [...registrosExemplo, ...this.salvos];
+                },
+                registrosFiltrados() {
+                    return this.registros.filter(local => !this.filtro || local.situacao === this.filtro);
+                },
+                resultados() {
+                    const termo = normalizar(this.busca.trim());
+                    return this.registros.filter(local => {
+                        const verde = local.categoria === 'Área verde';
+                        if ((this.tipoBusca === 'verdes' && !verde) || (this.tipoBusca === 'prioritarios' && verde)) return false;
+                        return normalizar(local.nome + ' ' + local.categoria).includes(termo);
+                    });
+                },
+                tituloModal() {
+                    if (this.modal === 'buscar') return 'Buscar local';
+                    if (this.modal === 'revisao') return 'Revisão · Registrar local';
+                    if (this.modal === 'detalhes') return this.selecionado.nome;
+                    return 'Registrar local';
+                },
+                detalhes() {
+                    const local = this.selecionado;
+                    return [
+                        { rotulo: 'Localização', valor: 'Potengi' },
+                        { rotulo: 'Categoria', valor: local.categoria },
+                        { rotulo: 'Prioridade', valor: local.prioridade },
+                        { rotulo: 'Situação', valor: local.situacao }
+                    ];
+                }
+            },
+            methods: {
+                contar(situacao) {
+                    return this.registros.filter(local => !situacao || local.situacao === situacao).length;
+                },
+                async abrir(tipo) {
+                    this.modal = tipo;
+                    this.erro = '';
+                    if (tipo === 'registro') this.rascunho = { nome: '', categoria: '', observacao: '' };
+                    if (tipo === 'buscar') {
+                        this.busca = '';
+                        this.tipoBusca = '';
+                    }
+                    await this.$nextTick();
+                    if (!this.$refs.janela.open) this.$refs.janela.showModal();
+                },
+                verDetalhes(local, veioDaBusca = false) {
+                    this.selecionado = local;
+                    this.veioDaBusca = veioDaBusca;
+                    this.abrir('detalhes');
+                },
+                confirmarRegistro() {
+                    if (!this.rascunho.nome || !categorias.includes(this.rascunho.categoria) || !this.rascunho.observacao) {
+                        this.erro = 'Preencha o local, a categoria e a observação.';
+                        return;
+                    }
+                    this.erro = '';
+                    if (this.modal === 'registro') {
+                        this.modal = 'revisao';
+                        return;
+                    }
+                    try {
+                        const registros = lerRegistros();
+                        const id = Math.max(6, ...registros.map(local => local.id)) + 1;
+                        registros.push({ ...this.rascunho, id, prioridade: 'A definir', situacao: 'Pendente' });
+                        localStorage.setItem(chaveRegistros, JSON.stringify(registros));
+                        this.salvos = registros;
+                    } catch {
+                        this.erro = 'Não foi possível salvar neste navegador.';
+                        return;
+                    }
+                    this.filtro = '';
+                    this.aviso = 'Registro salvo neste navegador.';
+                    this.$refs.janela.close();
+                }
+            }
+        }).mount('#app');
+        document.getElementById('app').hidden = false;
+    </script>
 </body>
 </html>
