@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floraweb</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Inter', Arial, sans-serif;
+            background: #e8f3e9;
+        }
+
+        .capa {
+            background: #183d23;
+            color: white;
+            min-height: 900px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            width: 84.45%;
+            max-width: 1216px;
+            min-height: 122px;
+            margin: 0 auto;
+            padding: 0;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .marca { width: 166px; flex-shrink: 0; }
+        .nav { display: flex; align-items: center; gap: clamp(16px, 3.89vw, 56px); margin-left: auto; }
+        .nav a { white-space: nowrap; }
+        .ativo { color: #a8cfa9; border-bottom: 2px solid #a8cfa9; padding-bottom: 5px; }
+        .acoes { display: flex; align-items: center; gap: 16px; }
+
+        .busca {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 214px;
+            height: 42px;
+            padding: 0 12px;
+            border: 1px solid #a8cfa9;
+            border-radius: 8px;
+            background: transparent;
+            color: #e8f3e9;
+        }
+
+        .busca img { width: 20px; height: 20px; }
+        .busca input {
+            width: 100%;
+            min-width: 0;
+            background: transparent;
+            color: #e8f3e9;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+        .busca input::placeholder { color: #e8f3e9; opacity: 1; }
+        .busca:focus-within { outline: 1px solid #a8cfa9; }
+        .perfil { width: 40px; height: 40px; border: 1px solid #a8cfa9; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; }
+        .perfil img { width: 24px; height: 24px; }
+        .menu-mobile { display: none; }
+
+        .hero-content {
+            width: 86.5%;
+            max-width: 1246px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 500px) minmax(0, 610px);
+            justify-content: space-between;
+            gap: 40px;
+            padding: 61px 0 80px;
+            flex: 1;
+            align-items: start;
+        }
+        .hero-copy { padding-top: 12px; }
+        .local { font-size: 18px; color: #a8cfa9; margin-bottom: 8px; }
+        h1 { font-family: 'Manrope', Arial, sans-serif; font-size: clamp(44px, 5vw, 72px); font-weight: 700; line-height: 1.2; margin-bottom: 30px; }
+        h1 span { color: #a8cfa9; }
+        .hero-cta { background: #a8cfa9; color: #183d23; border-radius: 12px; padding: 10px 10px 10px 28px; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 80px; }
+        .hero-cta strong { font-size: 18px; }
+        .hero-cta p { font-size: 16px; color: #285c35; }
+        .btn-mapa { background: #285c35; color: white; border: none; box-shadow: none; border-radius: 8px; min-height: 60px; padding: 0 18px; white-space: nowrap; }
+        .hero-note { display: flex; align-items: center; gap: 9px; margin-top: 30px; color: #e8f3e9; font-size: 16px; }
+        .cidade { width: 100%; max-width: 610px; height: auto; }
+        .ondas { height: 162px; position: relative; overflow: hidden; }
+        .ondas > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+        .descer { position: absolute; right: 8%; bottom: 19px; width: 52px; height: 52px; display: grid; place-items: center; background: #183d23; color: white; border-radius: 50%; }
+
+        @media (max-width: 1150px) {
+            .navbar { gap: 12px; }
+            .nav { gap: 18px; }
+            .busca { width: 150px; }
+            .hero-cta { padding-left: 16px; }
+            .hero-cta strong { font-size: 15px; }
+            .hero-cta p { font-size: 13px; }
+        }
+        @media (max-width: 900px) {
+            .navbar { width: 88%; min-height: 80px; }
+            .nav, .busca { display: none; }
+            .menu-mobile { display: block; }
+            .menu-mobile ul { background: #183d23; color: white; z-index: 2; width: 180px; }
+            .capa { min-height: auto; }
+            .hero-content { width: 88%; grid-template-columns: 1fr; gap: 32px; padding: 25px 0 45px; }
+            .cidade { margin: auto; }
+            .ondas { height: 100px; }
+            .hero-note { font-size: 14px; }
+            .btn-mapa { padding: 0 12px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="capa" id="inicio">
+        <nav class="navbar" aria-label="Navegação principal">
+            <a href="#inicio"><img class="marca" src="assets/marca.svg" alt="Floraweb"></a>
+            <div class="nav">
+                <a class="ativo" href="#inicio">Início</a>
+                <a href="#panorama">Explorar</a>
+                <a href="#ferramentas">Arborização</a>
+                <a href="#comunidade">Comunidade</a>
+            </div>
+            <div class="acoes">
+                <label class="busca">
+                    <img src="assets/lupa.svg" alt="">
+                    <input type="search" placeholder="Buscar" aria-label="Buscar">
+                </label>
+                <div class="dropdown dropdown-end menu-mobile">
+                    <button class="btn btn-ghost" tabindex="0" aria-label="Abrir menu">☰</button>
+                    <ul class="dropdown-content menu rounded-box" tabindex="0">
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#panorama">Explorar</a></li>
+                        <li><a href="#ferramentas">Arborização</a></li>
+                        <li><a href="#comunidade">Comunidade</a></li>
+                    </ul>
+                </div>
+                <a class="perfil" href="#participacao" aria-label="Perfil">
+                    <img src="assets/usuario.svg" alt="">
+                </a>
+            </div>
+        </nav>
+
+        <div class="hero-content">
+            <div class="hero-copy">
+                <p class="local">Potengi, Natal - RN</p>
+                <h1>Um bairro<br><span>mais verde</span><br>começa aqui.</h1>
+                <div class="hero-cta">
+                    <div>
+                        <strong>Conheça o Potengi</strong>
+                        <p>Explore áreas verdes do bairro</p>
+                    </div>
+                    <a class="btn btn-mapa" href="#prioridades">Ver mapa ↗</a>
+                </div>
+                <p class="hero-note">ⓘ Uma iniciativa colaborativa para o Potengi</p>
+            </div>
+            <img class="cidade" src="assets/cidade.png" alt="Ilustração do bairro Potengi arborizado">
+        </div>
+
+        <div class="ondas">
+            <img src="assets/onda-posterior.svg" alt="">
+            <img src="assets/onda-intermediaria.svg" alt="">
+            <img src="assets/onda-frontal.svg" alt="">
+            <a class="descer" href="#panorama" aria-label="Próxima seção">
+                <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true">
+                    <path d="M1 2L10 11L19 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </a>
+        </div>
+    </header>
+    <main id="panorama"></main>
+</body>
+</html>
