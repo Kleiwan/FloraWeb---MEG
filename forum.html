@@ -1,282 +1,281 @@
 <!doctype html>
 <html lang="pt-BR" data-theme="light">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Forum</title>
-  <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
-  <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
-  <style>[v-cloak] { display: none; }</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Forum</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
 </head>
 <body class="bg-white font-['Inter',sans-serif] text-[#173D23]">
-  <div id="forum-app">
-  <header class="bg-[#183D23] text-white">
-  <div class="navbar mx-auto min-h-[110px] max-w-[1216px] flex-wrap items-center justify-between gap-6 px-4 py-4 xl:px-0">
-    <a href="index.html" class="shrink-0">
-      <img src="assets/marca.png" width="166" height="29" alt="Floraweb">
-    </a>
-  <div class="flex flex-wrap items-center gap-6 xl:gap-16">
-      <nav>
-        <ul class="flex flex-wrap items-center gap-5 text-base xl:gap-14">
-          <li>
-            <a href="index.html"
-              class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">
-              Início
-            </a>
-          </li>
-          <li>
-            <a href="mapa.html"
-              class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">
-              Explorar
-            </a>
-          </li>
-          <li>
-            <a href="gestao.html"
-              class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">
-              Arborização
-            </a>
-          </li>
-          <li>
-            <a href="forum.html"
-              class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">
-              Comunidade
-            </a>
-          </li>
-        </ul>
-      </nav>
-
-      <div class="flex items-center gap-4">
-        <button type="button"
-          class="btn h-[42px] w-[214px] justify-start gap-2 rounded-lg border border-[#A8CFA9] bg-[#183D23] px-3 text-sm font-normal text-[#E8F3E9] shadow-none transition-colors hover:bg-[#285C35] hover:text-white">
-          <img src="assets/lupa.png" width="20" height="20" alt="">
-          Buscar
-        </button>
-        <a href="perfil.html" aria-label="Meu perfil"
-          class="btn btn-circle size-10 border border-[#A8CFA9] bg-[#183D23] p-0 shadow-none transition-colors hover:bg-[#285C35]">
-          <img src="assets/Perfil.png" width="24" height="24" alt="">
+    <div id="forum-app">
+    <header class="bg-[#183D23] text-white">
+    <div class="navbar mx-auto min-h-0 xl:min-h-[110px] max-w-[1216px] flex-wrap items-center justify-between gap-3 px-4 py-4 xl:gap-6 xl:px-0">
+        <a href="index.html" class="shrink-0">
+            <img src="assets/Marca.png" width="166" height="29" alt="Floraweb">
         </a>
-      </div>
+    <div class="contents xl:flex xl:items-center xl:gap-16">
+            <nav class="order-last w-full xl:order-none xl:w-auto">
+                <ul class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm sm:gap-x-6 xl:gap-14 xl:text-base">
+                    <li>
+                        <a href="index.html"
+                            class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">
+                            Início
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mapa.html"
+                            class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">
+                            Explorar
+                        </a>
+                    </li>
+                    <li>
+                        <a href="gestao.html"
+                            class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">
+                            Arborização
+                        </a>
+                    </li>
+                    <li>
+                        <a href="forum.html"
+                            class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">
+                            Comunidade
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="flex items-center gap-2 sm:gap-4">
+                <button type="button" aria-label="Buscar" @click="focarBusca"
+                    class="btn h-[42px] w-10 justify-center sm:w-[214px] sm:justify-start gap-2 rounded-lg border border-[#A8CFA9] bg-[#183D23] px-3 text-sm font-normal text-[#E8F3E9] shadow-none transition-colors hover:bg-[#285C35] hover:text-white">
+                    <img src="assets/Lupa.png" width="20" height="20" alt="">
+                    <span class="hidden sm:inline">Buscar</span>
+                </button>
+                <a href="perfil.html" aria-label="Meu perfil"
+                    class="btn btn-circle size-10 border border-[#A8CFA9] bg-[#183D23] p-0 shadow-none transition-colors hover:bg-[#285C35]">
+                    <img src="assets/Perfil.png" width="24" height="24" alt="">
+                </a>
+            </div>
+        </div>
     </div>
-  </div>
 </header>
 
-  <main class="mx-auto max-w-7xl px-6 py-12 lg:px-10 lg:py-16" v-cloak>
-    <div class="grid items-end gap-5 lg:grid-cols-4 lg:gap-7">
-      <div class="lg:col-span-3">
-        <nav aria-label="Localização" class="font-semibold text-[#777777]">
-          <a href="index.html" class="hover:text-[#285C35]">Início</a> / <span aria-current="page">Comunidade</span>
-        </nav>
-        <h1 class="font-['Manrope',sans-serif] text-3xl leading-tight font-bold text-[#173D23] lg:text-4xl">Fórum da comunidade</h1>
-      </div>
-      <a href="novapublicacao.html" class="btn relative h-14 w-full justify-center rounded-lg border-0 bg-[#285C35] text-center font-semibold text-white shadow-none transition-colors hover:bg-[#183D23]">
-        <span aria-hidden="true" class="absolute left-5">+</span>
-        Nova publicação
-      </a>
+    <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-10 lg:py-16 [&[v-cloak]]:hidden" v-cloak>
+        <div class="grid items-end gap-5 xl:grid-cols-4 lg:gap-7">
+            <div class="xl:col-span-3">
+                <nav aria-label="Localização" class="font-semibold text-[#777777]">
+                    <a href="index.html" class="hover:text-[#285C35]">Início</a> / <span aria-current="page">Comunidade</span>
+                </nav>
+                <h1 class="font-['Manrope',sans-serif] text-2xl leading-tight font-bold sm:text-3xl text-[#173D23] lg:text-4xl">Fórum da comunidade</h1>
+            </div>
+            <a href="novapublicacao.html" class="btn relative h-14 w-full justify-center rounded-lg border-0 bg-[#285C35] text-center font-semibold text-white shadow-none transition-colors hover:bg-[#183D23]">
+                <span aria-hidden="true" class="absolute left-5">+</span>
+                Nova publicação
+            </a>
+        </div>
+
+        <div class="mt-5 grid items-start gap-5 xl:mt-7 xl:grid-cols-4 xl:gap-7">
+            <section aria-label="Publicações" class="min-w-0 xl:col-span-3">
+                <template v-if="!publicacaoAberta">
+                    <div class="mb-7 flex flex-wrap items-center justify-between gap-4">
+                        <div role="group" aria-label="Filtrar por categoria" class="grid w-full grid-cols-3 gap-2 sm:flex sm:w-auto sm:flex-wrap">
+                            <button v-for="categoria in abas" :key="categoria" type="button"
+                                class="btn h-11 min-w-0 px-2 rounded border-0 text-xs font-normal shadow-none transition-colors sm:min-w-36"
+                                :class="categoriaAtiva === categoria ? 'bg-[#285C35] text-white hover:bg-[#183D23]' : 'bg-[#E6F1E7] text-[#52665A] hover:bg-[#A8CFA9]'"
+                                :aria-pressed="categoriaAtiva === categoria" @click="selecionarCategoria(categoria)">
+                                {{ categoria }}
+                            </button>
+                        </div>
+
+                        <div class="relative w-full sm:w-64">
+                            <label for="busca-publicacao" class="sr-only">Buscar publicação</label>
+                            <input id="busca-publicacao" ref="campoBusca" v-model="busca" type="search" placeholder="Buscar publicação"
+                                class="input h-11 w-full rounded-lg border-[#657667] bg-white pr-10 pl-5 text-sm placeholder:text-[#285C35]">
+                            <img src="assets/busca-forum.png" width="20" height="20" alt="" class="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2">
+                        </div>
+                    </div>
+
+                    <p v-if="publicacoesVisiveis.length === 0" role="status" class="rounded-xl border border-[#CBDACD] p-6 text-[#52665A]">
+                        {{ busca.trim() ? 'Nenhuma publicação encontrada.' : 'Nenhuma publicação nesta categoria.' }}
+                    </p>
+
+                    <div v-else class="grid gap-5">
+                        <article v-for="publicacao in publicacoesVisiveis" :key="publicacao.id" class="card gap-4 rounded-xl border border-[#CBDACD] bg-white px-4 py-4 sm:gap-5 sm:px-7">
+                            <img :src="publicacao.id === 3 ? 'assets/linha-forum-terceira.svg' : 'assets/linha-forum.svg'" alt="" class="block max-w-full">
+                            <div class="flex items-center gap-4 pt-2">
+                                <span class="relative grid size-12 sm:size-16 shrink-0 place-items-center font-bold text-[#285C35]">
+                                    <img src="assets/avatar-forum.svg" width="64" height="64" alt="" class="absolute inset-0 size-full">
+                                    <span class="relative">FW</span>
+                                </span>
+                                <div>
+                                    <p class="font-semibold text-[#5F656D]">Equipe Flora Web</p>
+                                    <p class="text-xs text-[#5F656D]">{{ publicacao.categoria }}</p>
+                                </div>
+                            </div>
+                            <h2 class="text-xl sm:text-2xl leading-tight font-semibold text-[#5F656D]">{{ publicacao.titulo }}</h2>
+                            <p class="text-base leading-normal text-[#52665A]">{{ publicacao.texto }}</p>
+                            <div>
+                                <img :src="publicacao.id === 3 ? 'assets/linha-forum-final.svg' : 'assets/linha-forum.svg'" alt="" class="block max-w-full">
+                                <button type="button" :aria-label="'Abrir publicação: ' + publicacao.titulo" :ref="'abrir-' + publicacao.id" @click="abrirPublicacao(publicacao)"
+                                    class="flex w-full items-center justify-between pt-3 text-left text-sm font-semibold text-[#48614E] hover:text-[#285C35] hover:underline">
+                                    Nenhuma resposta
+                                    <img src="assets/seta-forum.svg" width="12" height="12" alt="">
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                </template>
+
+                <article v-else class="card gap-5 rounded-xl border border-[#CBDACD] bg-white p-4 sm:p-8">
+                    <h2 ref="tituloPublicacao" tabindex="-1" class="font-['Manrope',sans-serif] text-2xl sm:text-3xl font-semibold">{{ publicacaoAberta.titulo }}</h2>
+                    <p class="text-[#52665A]">{{ publicacaoAberta.texto }}</p>
+                    <dl class="grid gap-3 sm:grid-cols-2">
+                        <div class="rounded-lg bg-[#E6F1E7] p-4">
+                            <dt class="text-sm font-semibold">Autoria</dt>
+                            <dd>Equipe Flora Web</dd>
+                        </div>
+                        <div class="rounded-lg bg-[#E6F1E7] p-4">
+                            <dt class="text-sm font-semibold">Categoria</dt>
+                            <dd>{{ publicacaoAberta.categoria }}</dd>
+                        </div>
+                    </dl>
+                    <button type="button" @click="voltar" class="btn w-fit rounded-lg border-0 bg-[#285C35] text-white shadow-none hover:bg-[#183D23]">Voltar ao fórum</button>
+                </article>
+            </section>
+            <aside aria-label="Sobre a comunidade e categorias" class="grid gap-5 sm:grid-cols-2 xl:mt-5 xl:grid-cols-1">
+                <section class="rounded bg-[#E6F1E7] p-5">
+                    <h2 class="text-lg font-semibold text-[#173D23]">Sobre a comunidade</h2>
+                    <p class="mt-2 text-sm leading-normal text-[#52665A]">Compartilhe experiências e participe de iniciativas.</p>
+                </section>
+
+                <section class="rounded bg-[#F7EDE3] p-5">
+                    <h2 class="text-lg font-semibold text-[#173D23]">Categorias</h2>
+                    <div class="mt-2 flex flex-wrap items-center gap-1 text-sm text-[#52665A]">
+                        <button type="button" :aria-pressed="categoriaAtiva === 'Arborização'" @click="selecionarCategoria('Arborização')" class="cursor-pointer hover:text-[#285C35] hover:underline aria-pressed:font-semibold">Arborização</button>
+                        <span aria-hidden="true">·</span>
+                        <button type="button" :aria-pressed="categoriaAtiva === 'Dúvidas'" @click="selecionarCategoria('Dúvidas')" class="cursor-pointer hover:text-[#285C35] hover:underline aria-pressed:font-semibold">Dúvidas</button>
+                    </div>
+                    <button type="button" :aria-pressed="categoriaAtiva === 'Participação'" @click="selecionarCategoria('Participação')" class="mt-1 cursor-pointer text-sm text-[#52665A] hover:text-[#285C35] hover:underline aria-pressed:font-semibold">Iniciativas locais</button>
+                </section>
+            </aside>
+        </div>
+    </main>
     </div>
-
-    <div class="mt-7 grid items-start gap-7 lg:grid-cols-4">
-      <section aria-label="Publicações" class="min-w-0 lg:col-span-3">
-        <template v-if="!publicacaoAberta">
-          <div class="mb-7 flex flex-wrap items-center justify-between gap-4">
-            <div role="group" aria-label="Filtrar por categoria" class="flex flex-wrap gap-2">
-              <button v-for="categoria in abas" :key="categoria" type="button"
-                class="btn h-11 min-w-28 rounded border-0 text-xs font-normal shadow-none transition-colors sm:min-w-36"
-                :class="categoriaAtiva === categoria ? 'bg-[#285C35] text-white hover:bg-[#183D23]' : 'bg-[#E6F1E7] text-[#52665A] hover:bg-[#A8CFA9]'"
-                :aria-pressed="categoriaAtiva === categoria" @click="selecionarCategoria(categoria)">
-                {{ categoria }}
-              </button>
-            </div>
-
-            <div class="relative w-full sm:w-64">
-              <label for="busca-publicacao" class="sr-only">Buscar publicação</label>
-              <input id="busca-publicacao" ref="campoBusca" v-model="busca" type="search" placeholder="Buscar publicação"
-                class="input h-11 w-full rounded-lg border-[#657667] bg-white pr-10 pl-5 text-sm placeholder:text-[#285C35]">
-              <img src="assets/busca-forum.png" width="20" height="20" alt="" class="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2">
-            </div>
-          </div>
-
-          <p v-if="publicacoesVisiveis.length === 0" role="status" class="rounded-xl border border-[#CBDACD] p-6 text-[#52665A]">
-            {{ busca.trim() ? 'Nenhuma publicação encontrada.' : 'Nenhuma publicação nesta categoria.' }}
-          </p>
-
-          <div v-else class="grid gap-5">
-            <article v-for="publicacao in publicacoesVisiveis" :key="publicacao.id" class="card gap-5 rounded-xl border border-[#CBDACD] bg-white px-5 py-4 sm:px-7">
-              <img :src="publicacao.id === 3 ? 'assets/linha-forum-terceira.svg' : 'assets/linha-forum.svg'" alt="" class="block max-w-full">
-              <div class="flex items-center gap-4 pt-2">
-                <span class="relative grid size-16 shrink-0 place-items-center font-bold text-[#285C35]">
-                  <img src="assets/avatar-forum.svg" width="64" height="64" alt="" class="absolute inset-0">
-                  <span class="relative">FW</span>
-                </span>
+    <footer class="bg-[#212121] px-5 py-8 sm:px-6 xl:min-h-[420px] xl:pt-[44px] xl:pb-[41px] text-white">
+        <div class="mx-auto max-w-[1200px]">
+            <div class="grid gap-8 xl:grid-cols-[331px_1fr] xl:gap-[77px]">
                 <div>
-                  <p class="font-semibold text-[#5F656D]">Equipe Flora Web</p>
-                  <p class="text-xs text-[#5F656D]">{{ publicacao.categoria }}</p>
+                    <div class="flex items-center gap-[10px]">
+                        <img src="assets/folha-floraweb.svg" width="50" height="50" alt="">
+                        <p class="font-['Manrope',sans-serif] text-[32px] leading-[1.2] font-semibold [font-feature-settings:'salt'_1]">Floraweb</p>
+                    </div>
+                    <p class="mt-[22px] max-w-[306px] text-[14px] leading-[1.4] text-[#E8F3E9]">
+                        Arborização e participação comunitária no Potengi, em Natal.
+                    </p>
                 </div>
-              </div>
-              <h2 class="text-2xl leading-tight font-semibold text-[#5F656D]">{{ publicacao.titulo }}</h2>
-              <p class="text-base leading-normal text-[#52665A]">{{ publicacao.texto }}</p>
-              <div>
-                <img :src="publicacao.id === 3 ? 'assets/linha-forum-final.svg' : 'assets/linha-forum.svg'" alt="" class="block max-w-full">
-                <button type="button" :aria-label="'Abrir publicação: ' + publicacao.titulo" :ref="'abrir-' + publicacao.id" @click="abrirPublicacao(publicacao)"
-                  class="flex w-full items-center justify-between pt-3 text-left text-sm font-semibold text-[#48614E] hover:text-[#285C35] hover:underline">
-                  Nenhuma resposta
-                  <img src="assets/seta-forum.svg" width="12" height="12" alt="">
-                </button>
-              </div>
-            </article>
-          </div>
-        </template>
-
-        <article v-else class="card gap-5 rounded-xl border border-[#CBDACD] bg-white p-6 sm:p-8">
-          <h2 ref="tituloPublicacao" tabindex="-1" class="font-['Manrope',sans-serif] text-3xl font-semibold">{{ publicacaoAberta.titulo }}</h2>
-          <p class="text-[#52665A]">{{ publicacaoAberta.texto }}</p>
-          <dl class="grid gap-3 sm:grid-cols-2">
-            <div class="rounded-lg bg-[#E6F1E7] p-4">
-              <dt class="text-sm font-semibold">Autoria</dt>
-              <dd>Equipe Flora Web</dd>
+                <div class="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-6 xl:gap-[65px]">
+                    <section>
+                        <h2 class="text-[18px] leading-[1.4] font-bold">Plataforma</h2>
+                        <ul class="mt-3 grid gap-3 xl:mt-[18px] xl:gap-[18px] text-[14px] leading-[1.4]">
+                            <li><a href="index.html" class="transition-colors hover:text-[#A8CFA9]">Início</a></li>
+                            <li><a href="mapa.html" class="transition-colors hover:text-[#A8CFA9]">Mapa interativo</a></li>
+                            <li><a href="especies.html" class="transition-colors hover:text-[#A8CFA9]">Espécies</a></li>
+                            <li><a href="gestao.html" class="transition-colors hover:text-[#A8CFA9]">Gestão</a></li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h2 class="text-[18px] leading-[1.4] font-bold">Comunidade</h2>
+                        <ul class="mt-3 grid gap-3 xl:mt-[18px] xl:gap-[18px] text-[14px] leading-[1.4]">
+                            <li><a href="forum.html" class="transition-colors hover:text-[#A8CFA9]">Fórum</a></li>
+                            <li><span class="transition-colors hover:text-[#A8CFA9]">Registrar local</span></li>
+                            <li><a href="cadastro.html" class="transition-colors hover:text-[#A8CFA9]">Participar</a></li>
+                            <li><a href="perfil.html" class="transition-colors hover:text-[#A8CFA9]">Minha conta</a></li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h2 class="text-[18px] leading-[1.4] font-bold">Institucional</h2>
+                        <ul class="mt-3 grid gap-3 xl:mt-[18px] xl:gap-[18px] text-[14px] leading-[1.4]">
+                            <li><span class="transition-colors hover:text-[#A8CFA9]">Sobre o projeto</span></li>
+                            <li><span class="transition-colors hover:text-[#A8CFA9]">Objetivos</span></li>
+                            <li><span class="transition-colors hover:text-[#A8CFA9]">Metodologia</span></li>
+                            <li><span class="transition-colors hover:text-[#A8CFA9]">Fontes de dados</span></li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h2 class="text-[18px] leading-[1.4] font-bold">Informações</h2>
+                        <ul class="mt-3 grid gap-3 xl:mt-[18px] xl:gap-[18px] text-[14px] leading-[1.4]">
+                            <li><span class="transition-colors hover:text-[#A8CFA9]">Privacidade</span></li>
+                            <li><span class="transition-colors hover:text-[#A8CFA9]">Termos de uso</span></li>
+                            <li><span class="transition-colors hover:text-[#A8CFA9]">Acessibilidade</span></li>
+                            <li><span class="transition-colors hover:text-[#A8CFA9]">Contato</span></li>
+                        </ul>
+                    </section>
+                </div>
             </div>
-            <div class="rounded-lg bg-[#E6F1E7] p-4">
-              <dt class="text-sm font-semibold">Categoria</dt>
-              <dd>{{ publicacaoAberta.categoria }}</dd>
+            <img src="assets/divisor-rodape.svg" width="1200" height="1" alt="" class="mt-10 block w-full xl:mt-[109px]">
+            <div class="mt-7 flex flex-col items-center gap-3 text-center text-[14px] md:flex-row md:justify-between md:text-left leading-[1.4]">
+                <p>© 2026 Flora Web</p>
+                <p>Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte</p>
+                <p>Natal, RN</p>
             </div>
-          </dl>
-          <button type="button" @click="voltar" class="btn w-fit rounded-lg border-0 bg-[#285C35] text-white shadow-none hover:bg-[#183D23]">Voltar ao fórum</button>
-        </article>
-      </section>
-      <aside aria-label="Sobre a comunidade e categorias" class="grid gap-5 lg:mt-5">
-        <section class="rounded bg-[#E6F1E7] p-5">
-          <h2 class="text-lg font-semibold text-[#173D23]">Sobre a comunidade</h2>
-          <p class="mt-2 text-sm leading-normal text-[#52665A]">Compartilhe experiências e participe de iniciativas.</p>
-        </section>
-
-        <section class="rounded bg-[#F7EDE3] p-5">
-          <h2 class="text-lg font-semibold text-[#173D23]">Categorias</h2>
-          <div class="mt-2 flex flex-wrap items-center gap-1 text-sm text-[#52665A]">
-            <button type="button" :aria-pressed="categoriaAtiva === 'Arborização'" @click="selecionarCategoria('Arborização')" class="cursor-pointer hover:text-[#285C35] hover:underline aria-pressed:font-semibold">Arborização</button>
-            <span aria-hidden="true">·</span>
-            <button type="button" :aria-pressed="categoriaAtiva === 'Dúvidas'" @click="selecionarCategoria('Dúvidas')" class="cursor-pointer hover:text-[#285C35] hover:underline aria-pressed:font-semibold">Dúvidas</button>
-          </div>
-          <button type="button" :aria-pressed="categoriaAtiva === 'Participação'" @click="selecionarCategoria('Participação')" class="mt-1 cursor-pointer text-sm text-[#52665A] hover:text-[#285C35] hover:underline aria-pressed:font-semibold">Iniciativas locais</button>
-        </section>
-      </aside>
-    </div>
-  </main>
-  </div>
-  <footer class="min-h-[420px] bg-[#212121] px-6 pt-[44px] pb-[41px] text-white">
-    <div class="mx-auto max-w-[1200px]">
-      <div class="grid grid-cols-[331px_1fr] gap-[77px]">
-        <div>
-          <div class="flex items-center gap-[10px]">
-            <img src="assets/folha-floraweb.svg" width="50" height="50" alt="">
-            <p class="font-['Manrope',sans-serif] text-[32px] leading-[1.2] font-semibold [font-feature-settings:'salt'_1]">Floraweb</p>
-          </div>
-          <p class="mt-[22px] max-w-[306px] text-[14px] leading-[1.4] text-[#E8F3E9]">
-            Arborização e participação comunitária no Potengi, em Natal.
-          </p>
         </div>
-        <div class="grid grid-cols-4 gap-[65px]">
-          <section>
-            <h2 class="text-[18px] leading-[1.4] font-bold">Plataforma</h2>
-            <ul class="mt-[18px] grid gap-[18px] text-[14px] leading-[1.4]">
-              <li><a href="index.html" class="transition-colors hover:text-[#A8CFA9]">Início</a></li>
-              <li><a href="mapa.html" class="transition-colors hover:text-[#A8CFA9]">Mapa interativo</a></li>
-              <li><a href="especies.html" class="transition-colors hover:text-[#A8CFA9]">Espécies</a></li>
-              <li><a href="gestao.html" class="transition-colors hover:text-[#A8CFA9]">Gestão</a></li>
-            </ul>
-          </section>
-          <section>
-            <h2 class="text-[18px] leading-[1.4] font-bold">Comunidade</h2>
-            <ul class="mt-[18px] grid gap-[18px] text-[14px] leading-[1.4]">
-              <li><a href="forum.html" class="transition-colors hover:text-[#A8CFA9]">Fórum</a></li>
-              <li><span class="transition-colors hover:text-[#A8CFA9]">Registrar local</span></li>
-              <li><a href="cadastro.html" class="transition-colors hover:text-[#A8CFA9]">Participar</a></li>
-              <li><a href="perfil.html" class="transition-colors hover:text-[#A8CFA9]">Minha conta</a></li>
-            </ul>
-          </section>
-          <section>
-            <h2 class="text-[18px] leading-[1.4] font-bold">Institucional</h2>
-            <ul class="mt-[18px] grid gap-[18px] text-[14px] leading-[1.4]">
-              <li><span class="transition-colors hover:text-[#A8CFA9]">Sobre o projeto</span></li>
-              <li><span class="transition-colors hover:text-[#A8CFA9]">Objetivos</span></li>
-              <li><span class="transition-colors hover:text-[#A8CFA9]">Metodologia</span></li>
-              <li><span class="transition-colors hover:text-[#A8CFA9]">Fontes de dados</span></li>
-            </ul>
-          </section>
-          <section>
-            <h2 class="text-[18px] leading-[1.4] font-bold">Informações</h2>
-            <ul class="mt-[18px] grid gap-[18px] text-[14px] leading-[1.4]">
-              <li><span class="transition-colors hover:text-[#A8CFA9]">Privacidade</span></li>
-              <li><span class="transition-colors hover:text-[#A8CFA9]">Termos de uso</span></li>
-              <li><span class="transition-colors hover:text-[#A8CFA9]">Acessibilidade</span></li>
-              <li><span class="transition-colors hover:text-[#A8CFA9]">Contato</span></li>
-            </ul>
-          </section>
-        </div>
-      </div>
-      <img src="assets/divisor-rodape.svg" width="1200" height="1" alt="" class="mt-[109px] block">
-      <div class="mt-7 flex items-center justify-between text-[14px] leading-[1.4]">
-        <p>© 2026 Flora Web</p>
-        <p>Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte</p>
-        <p>Natal, RN</p>
-      </div>
-    </div>
-  </footer>
-  <script>
-    Vue.createApp({
-      data() {
-        return {
-          abas: ['Todos', 'Arborização', 'Dúvidas'],
-          categoriaAtiva: 'Todos',
-          busca: '',
-          publicacaoAberta: null,
-          idPublicacaoAnterior: null,
-          publicacoes: [
-            { id: 1, categoria: 'Conscientização', titulo: 'Por que plantar árvores?', texto: 'Árvores oferecem sombra, ajudam a reduzir o calor e acolhem a biodiversidade.' },
-            { id: 2, categoria: 'Arborização', titulo: 'A árvore certa no lugar certo', texto: 'Antes de plantar, observe o espaço, a fiação e as condições do solo.' },
-            { id: 3, categoria: 'Participação', titulo: 'Transforme seu bairro', texto: 'Identifique áreas que precisam de atenção e compartilhe ideias com a comunidade.' }
-          ]
-        };
-      },
-      computed: {
-        publicacoesVisiveis() {
-          const termo = this.normalizar(this.busca.trim());
-          return this.publicacoes.filter((publicacao) => {
-            const categoriaCorresponde = this.categoriaAtiva === 'Todos' || publicacao.categoria === this.categoriaAtiva;
-            const conteudo = this.normalizar(publicacao.titulo + ' ' + publicacao.texto + ' ' + publicacao.categoria);
-            return categoriaCorresponde && conteudo.includes(termo);
-          });
-        }
-      },
-      methods: {
-        normalizar(texto) {
-          return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-        },
-        selecionarCategoria(categoria) {
-          this.categoriaAtiva = categoria;
-          this.busca = '';
-          this.publicacaoAberta = null;
-        },
-        async focarBusca() {
-          this.publicacaoAberta = null;
-          await this.$nextTick();
-          this.$refs.campoBusca.focus();
-        },
-        async abrirPublicacao(publicacao) {
-          this.idPublicacaoAnterior = publicacao.id;
-          this.publicacaoAberta = publicacao;
-          await this.$nextTick();
-          this.$refs.tituloPublicacao.focus();
-        },
-        async voltar() {
-          this.publicacaoAberta = null;
-          await this.$nextTick();
-          this.$refs['abrir-' + this.idPublicacaoAnterior]?.[0]?.focus();
-        }
-      }
-    }).mount('#forum-app');
-  </script>
+    </footer>
+    <script>
+        Vue.createApp({
+            data() {
+                return {
+                    abas: ['Todos', 'Arborização', 'Dúvidas'],
+                    categoriaAtiva: 'Todos',
+                    busca: '',
+                    publicacaoAberta: null,
+                    idPublicacaoAnterior: null,
+                    publicacoes: [
+                        { id: 1, categoria: 'Conscientização', titulo: 'Por que plantar árvores?', texto: 'Árvores oferecem sombra, ajudam a reduzir o calor e acolhem a biodiversidade.' },
+                        { id: 2, categoria: 'Arborização', titulo: 'A árvore certa no lugar certo', texto: 'Antes de plantar, observe o espaço, a fiação e as condições do solo.' },
+                        { id: 3, categoria: 'Participação', titulo: 'Transforme seu bairro', texto: 'Identifique áreas que precisam de atenção e compartilhe ideias com a comunidade.' }
+                    ]
+                };
+            },
+            computed: {
+                publicacoesVisiveis() {
+                    const termo = this.normalizar(this.busca.trim());
+                    return this.publicacoes.filter((publicacao) => {
+                        const categoriaCorresponde = this.categoriaAtiva === 'Todos' || publicacao.categoria === this.categoriaAtiva;
+                        const conteudo = this.normalizar(publicacao.titulo + ' ' + publicacao.texto + ' ' + publicacao.categoria);
+                        return categoriaCorresponde && conteudo.includes(termo);
+                    });
+                }
+            },
+            methods: {
+                normalizar(texto) {
+                    return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                },
+                selecionarCategoria(categoria) {
+                    this.categoriaAtiva = categoria;
+                    this.busca = '';
+                    this.publicacaoAberta = null;
+                },
+                async focarBusca() {
+                    this.publicacaoAberta = null;
+                    await this.$nextTick();
+                    this.$refs.campoBusca.focus();
+                },
+                async abrirPublicacao(publicacao) {
+                    this.idPublicacaoAnterior = publicacao.id;
+                    this.publicacaoAberta = publicacao;
+                    await this.$nextTick();
+                    this.$refs.tituloPublicacao.focus();
+                },
+                async voltar() {
+                    this.publicacaoAberta = null;
+                    await this.$nextTick();
+                    this.$refs['abrir-' + this.idPublicacaoAnterior]?.[0]?.focus();
+                }
+            }
+        }).mount('#forum-app');
+    </script>
 </body>
 </html>
