@@ -1,77 +1,112 @@
-<!DOCTYPE html>
-<html lang="pt-br" data-theme="light">
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro - FloraWeb</title>
-    <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
 </head>
-<body class="min-h-svh bg-[#f9fafb] font-['Inter'] flex flex-col lg:flex-row">
+<body class="font-['Inter',sans-serif] text-[#183D23]">
+  <main class="grid min-h-screen lg:grid-cols-2">
+    <aside aria-labelledby="titulo-apresentacao" class="flex items-center bg-[#042222] bg-[url(assets/textura-jardim.png)] px-6 py-8 text-[#F5F6E7] lg:px-12 lg:py-12">
+      <div class="mx-auto w-full max-w-xl">
+        <a href="index.html" class="inline-block">
+          <img src="assets/Marca.png" width="166" height="29" alt="Floraweb — Início">
+        </a>
+        <p class="mt-7 font-semibold text-[#A8CFA9] lg:mt-10">Arborização no Potengi</p>
+        <h2 id="titulo-apresentacao" class="mt-2 font-['Manrope',sans-serif] text-3xl leading-tight font-bold sm:text-4xl xl:text-5xl">
+          Mapeie, cuide e transforme seu bairro.
+        </h2>
+        <p class="mt-4 max-w-md text-[#E8F3E9] sm:text-lg">
+          Ninguém conhece as ruas do bairro melhor do que quem passa por elas todos os dias. Entre para o Floraweb e ajude a mudar a paisagem do Potengi.
+        </p>
+        <img src="assets/cadastro-potengi.png" alt="Ilustração de casas e árvores no Potengi" class="mt-6 hidden h-auto w-full sm:block lg:mt-8">
+        <p class="mt-5 text-sm text-[#A8CFA9]">Potengi, Natal — RN</p>
+      </div>
+    </aside>
 
-    <div class="bg-[#5f656d] px-6 py-6 sm:px-10 lg:py-16 flex flex-col justify-center lg:w-[46.5%]">
-        <div class="flex flex-col items-center gap-4 text-center lg:items-start lg:gap-8 lg:text-left">
+    <section aria-labelledby="titulo-cadastro" class="flex items-center bg-[#FAF4E6] bg-[url(assets/textura-jardim.png)] px-6 py-10 lg:px-12">
+      <div class="mx-auto w-full max-w-lg">
+        <h1 id="titulo-cadastro" class="font-['Manrope',sans-serif] text-4xl font-bold sm:text-5xl">Crie sua conta</h1>
+        <p class="mt-3 text-[#52665A]">Preencha seus dados para começar.</p>
 
-            <div class="flex items-center gap-2.5">
-                <img src="img/logo.png" alt="logo" class="w-14 h-[39px]">
-                <span class="font-['Manrope'] font-bold text-2xl leading-[1.2] text-[#eaecf0]">FLORAWEB</span>
+        <form id="form-cadastro" method="post" class="mt-6 grid gap-6">
+          <div class="grid gap-5">
+            <div class="grid gap-2.5">
+              <label for="nome" class="font-medium">Nome completo</label>
+              <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome" required class="input h-12 w-full rounded-lg border-[#657667] bg-[#FFFCF2] px-5 text-sm placeholder:text-[#285C35]">
             </div>
-
-            <div class="text-white max-w-[524px]">
-                <p class="text-sm lg:text-base leading-[1.4]">Lorem ipsum dolor sit amet.</p>
-                <p class="font-['Manrope'] font-semibold text-2xl sm:text-3xl lg:text-5xl leading-[1.2]">Lorem ipsum dolor sit amet.</p>
-                <p class="text-sm lg:text-lg font-medium leading-[1.4] mt-2 lg:mt-0">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <div class="grid gap-2.5">
+              <label for="email" class="font-medium">E-mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="Seu e-mail" required class="input h-12 w-full rounded-lg border-[#657667] bg-[#FFFCF2] px-5 text-sm placeholder:text-[#285C35]">
             </div>
-
-            <img src="img/cidade_arvore.png" alt="cidade com árvores" class="hidden lg:block w-full h-auto">
-
-            <p class="hidden lg:block text-sm leading-[1.4] text-white">Lorem ipsum dolor sit amet.</p>
-        </div>
-    </div>
-
-    <div class="flex-1 flex items-center justify-center px-5 py-8 sm:px-10 sm:py-12">
-        <form action="#" class="w-full max-w-[590px] flex flex-col gap-6 lg:gap-[30px]">
-            <h1 class="font-['Manrope'] font-bold text-3xl sm:text-4xl lg:text-5xl xl:text-[56px] leading-[1.2] text-[#26292c]">Crie sua conta</h1>
-
-            <p class="max-w-[549px] text-sm sm:text-base leading-[1.4] text-[#26292c]">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-
-            <div class="flex flex-col gap-4 lg:gap-5">
-                <div class="flex flex-col gap-2.5">
-                    <label for="campo1" class="text-sm sm:text-base leading-[1.4] text-[#26292c]">Lorem ipsum</label>
-                    <input id="campo1" type="text" placeholder="Lorem ipsum" class="input h-12 lg:h-[60px] w-full bg-[#dedfe0] border-0 rounded-lg px-4 lg:px-5 text-base text-[#26292c] placeholder:text-xs placeholder:text-[#484d55]">
-                </div>
-
-                <div class="flex flex-col gap-2.5">
-                    <label for="campo2" class="text-sm sm:text-base leading-[1.4] text-[#26292c]">Lorem ipsum</label>
-                    <input id="campo2" type="text" placeholder="Lorem ipsum" class="input h-12 lg:h-[60px] w-full bg-[#dedfe0] border-0 rounded-lg px-4 lg:px-5 text-base text-[#26292c] placeholder:text-xs placeholder:text-[#484d55]">
-                </div>
-
-                <div class="flex flex-col gap-2.5">
-                    <label for="campo3" class="text-sm sm:text-base leading-[1.4] text-[#26292c]">Lorem ipsum</label>
-                    <input id="campo3" type="text" placeholder="Lorem ipsum" class="input h-12 lg:h-[60px] w-full bg-[#dedfe0] border-0 rounded-lg px-4 lg:px-5 text-base text-[#26292c] placeholder:text-xs placeholder:text-[#484d55]">
-                </div>
-
-                <div class="flex flex-col gap-2.5">
-                    <label for="campo4" class="text-sm sm:text-base leading-[1.4] text-[#26292c]">Lorem ipsum</label>
-                    <input id="campo4" type="text" placeholder="Lorem ipsum" class="input h-12 lg:h-[60px] w-full bg-[#dedfe0] border-0 rounded-lg px-4 lg:px-5 text-base text-[#26292c] placeholder:text-xs placeholder:text-[#484d55]">
-                </div>
+            <div class="grid gap-2.5">
+              <label for="senha" class="font-medium">Senha</label>
+              <div class="relative">
+                <input id="senha" name="senha" type="password" autocomplete="new-password" placeholder="Crie uma senha" minlength="8" required class="input h-12 w-full rounded-lg border-[#657667] bg-[#FFFCF2] pr-16 pl-5 text-sm placeholder:text-[#285C35]">
+                <button type="button" aria-controls="senha" aria-label="Mostrar senha" aria-pressed="false" class="btn btn-ghost btn-square absolute top-1/2 right-2 z-10 size-10 -translate-y-1/2 hover:bg-[#E8F3E9] aria-pressed:bg-[#E8F3E9]">
+                  <img src="assets/olho-senha.svg" width="20" height="20" alt="">
+                </button>
+              </div>
             </div>
-
-            <label class="flex items-center gap-3 text-sm leading-[1.4] text-black">
-                <input type="checkbox" class="checkbox size-4 shrink-0 rounded border-0 bg-[#dedfe0] checked:bg-[#7a7f88] checked:text-white">
-                Lorem ipsum dolor sit amet
-            </label>
-
-            <div class="flex flex-col items-center gap-[11px]">
-                <button type="submit" class="btn h-12 lg:h-[60px] w-full border-0 bg-[#7a7f88] rounded-2xl text-base lg:text-lg font-bold text-[#eaecf0] shadow-none">Lorem ipsum dolor sit amet.</button>
-
-                <a href="#" class="text-sm leading-[1.4] text-black">Lorem ipsum dolor sit amet</a>
+            <div class="grid gap-2.5">
+              <label for="confirmar-senha" class="font-medium">Confirmar senha</label>
+              <div class="relative">
+                <input id="confirmar-senha" name="confirmar-senha" type="password" autocomplete="new-password" placeholder="Repita sua senha" required class="input h-12 w-full rounded-lg border-[#657667] bg-[#FFFCF2] pr-16 pl-5 text-sm placeholder:text-[#285C35]">
+                <button type="button" aria-controls="confirmar-senha" aria-label="Mostrar confirmação de senha" aria-pressed="false" class="btn btn-ghost btn-square absolute top-1/2 right-2 z-10 size-10 -translate-y-1/2 hover:bg-[#E8F3E9] aria-pressed:bg-[#E8F3E9]">
+                  <img src="assets/olho-senha.svg" width="20" height="20" alt="">
+                </button>
+              </div>
             </div>
+          </div>
+
+          <label class="flex w-fit cursor-pointer items-center gap-3 text-sm">
+            <input name="termos" type="checkbox" required class="checkbox size-5 rounded border-[#A8CFA9] bg-[#E6F1E7] checked:border-[#285C35] checked:bg-[#285C35] checked:text-white">
+            <span>Aceito os termos de uso</span>
+          </label>
+          <div class="grid gap-3 text-center">
+            <button type="submit" class="btn flex h-12 w-full items-center justify-center rounded-2xl border-0 bg-[#285C35] text-center text-lg font-bold text-[#E8F3E9] shadow-none hover:bg-[#183D23]">Criar conta</button>
+            <p class="text-sm">Já tem conta? <a href="login.html" class="font-semibold text-[#285C35] transition-colors hover:text-[#367A46] hover:underline">Entre</a></p>
+          </div>
         </form>
-    </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const formulario = document.getElementById('form-cadastro');
 
+    const senha = document.getElementById('senha');
+    const confirmacao = document.getElementById('confirmar-senha');
+
+    formulario.addEventListener('input', () => {
+      confirmacao.setCustomValidity('');
+    });
+
+    formulario.addEventListener('submit', (evento) => {
+      evento.preventDefault();
+
+      if (senha.value !== confirmacao.value) {
+        confirmacao.setCustomValidity('As senhas precisam ser iguais.');
+        confirmacao.reportValidity();
+        return;
+      }
+
+      window.location.href = 'index.html';
+    });
+
+    for (const botao of formulario.querySelectorAll('button[aria-controls]')) {
+      const campo = document.getElementById(botao.getAttribute('aria-controls'));
+
+      botao.addEventListener('click', () => {
+        const mostrar = campo.type === 'password';
+        campo.type = mostrar ? 'text' : 'password';
+        botao.setAttribute('aria-pressed', String(mostrar));
+      });
+    }
+  </script>
 </body>
 </html>
