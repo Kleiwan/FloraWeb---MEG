@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Institucional | Flora Web</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap">
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+</head>
+<body class="min-h-screen bg-[#F6EFDC] font-['Inter',sans-serif] text-[#183F35]">
+    <header class="bg-[#042222] bg-[url(assets/textura-jardim.png)] text-white">
+        <div
+            class="navbar mx-auto min-h-0 max-w-[1216px] flex-wrap items-center justify-between gap-3 px-4 py-3 xl:min-h-[110px] xl:gap-6 xl:py-4 xl:pl-0 xl:pr-12">
+            <a href="index.html" class="shrink-0">
+                <img src="assets/marca.png" width="960" height="185" alt="Floraweb — Início" class="block h-auto max-w-full w-[148px] min-[375px]:w-[164px] sm:w-[210px]">
+            </a>
+            <div class="contents xl:flex xl:items-center xl:gap-14 2xl:gap-20">
+                <nav aria-label="Navegação principal" class="order-last w-full xl:order-none xl:w-auto">
+                    <ul
+                        class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm sm:gap-x-8 xl:gap-9 xl:text-base 2xl:gap-[60px]">
+                        <li><a href="index.html"
+                                class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Início</a>
+                        </li>
+                        <li><a href="especies.html"
+                                class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Explorar</a>
+                        </li>
+                        <li><a href="gestao.html"
+                                class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Arborização</a>
+                        </li>
+                        <li><a href="forum.html"
+                                class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Comunidade</a>
+                        </li>
+                    </ul>
+                </nav>
+                <div class="flex shrink-0 items-center gap-2 sm:gap-5">
+                    <div id="busca-floraweb" class="relative z-30" hidden>
+                        <form role="search" @submit.prevent="aberta = true" @focusout="fecharAoSair"
+                            @keydown.esc="fecharBusca">
+                            <label
+                                class="flex h-[42px] w-24 items-center gap-1 min-[375px]:w-28 sm:w-[214px] sm:gap-2 rounded-lg border border-[#A8CFA9] bg-[#183D23] px-2 sm:px-3 focus-within:ring-2 focus-within:ring-[#A8CFA9]">
+                                <svg class="size-5 shrink-0 text-[#A8CFA9]" viewBox="0 0 20 20" fill="none"
+                                    aria-hidden="true">
+                                    <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.7" />
+                                    <path d="M13 13l5 5" stroke="currentColor" stroke-width="1.7"
+                                        stroke-linecap="round" />
+                                </svg>
+                                <input ref="campo" v-model="termo" type="text" role="searchbox" inputmode="search"
+                                    aria-label="Buscar no Floraweb" aria-controls="resultados-busca"
+                                    placeholder="Buscar" autocomplete="off"
+                                    class="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-sm text-[#E8F3E9] shadow-none outline-none placeholder:text-[#E8F3E9]"
+                                    @focus="aberta = true" @input="aberta = true">
+                            </label>
+                            <div id="resultados-busca" v-if="aberta && termo.trim()"
+                                class="absolute right-0 top-full mt-2 max-h-72 w-56 max-w-[calc(100vw-2rem)] overflow-auto sm:right-auto sm:left-0 sm:w-64 rounded-lg bg-[#FCF8E9] p-2 text-sm text-[#183D23] shadow-lg">
+                                <p class="sr-only" role="status">{{ resultados.length }} resultados</p>
+                                <ul v-if="resultados.length" aria-label="Resultados da busca">
+                                    <li v-for="item in resultados" :key="item[0]">
+                                        <a :href="item[1]"
+                                            class="block rounded px-3 py-2 hover:bg-[#D3EFD5] focus-visible:bg-[#D3EFD5]"
+                                            @click="aberta = false">{{ item[0] }}</a>
+                                    </li>
+                                </ul>
+                                <p v-else class="px-3 py-2">Nenhum resultado encontrado.</p>
+                            </div>
+                        </form>
+                    </div>
+                    <a href="perfil.html" aria-label="Meu perfil"
+                        class="btn btn-circle size-10 border border-[#A8CFA9] bg-[#183D23] p-0 shadow-none transition-colors hover:bg-[#285C35]">
+                        <img src="assets/usuario.svg" width="24" height="24" alt="">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-12">
+        <p class="text-sm sm:text-base"><a href="index.html" class="hover:underline">Flora Web</a> / Institucional / <span id="trilha">Objetivos</span></p>
+        <h1 id="titulo" class="mt-8 text-4xl font-bold sm:text-5xl lg:text-[64px] lg:leading-tight">Objetivos</h1>
+        <p id="descricao" class="mt-4 text-lg lg:text-2xl">O que queremos alcançar com a arborização do Potengi.</p>
+        <div class="mt-10 grid items-start gap-6 lg:mt-16 lg:grid-cols-[19rem_1fr] lg:gap-10">
+            <nav aria-label="Institucional" class="rounded-2xl bg-[#E8F3E9] p-4">
+                <h2 class="mb-4 px-2 text-2xl font-bold">Institucional</h2>
+                <ul class="menu grid w-full gap-2 p-0 text-base">
+                    <li><a href="sobre.html" class="rounded-lg px-4 py-3 hover:bg-[#D4E6D7] aria-[current=location]:bg-[#285C35] aria-[current=location]:text-white">Sobre o projeto</a></li>
+                    <li><a href="#objetivos" class="rounded-lg px-4 py-3 hover:bg-[#D4E6D7] aria-[current=location]:bg-[#285C35] aria-[current=location]:text-white">Objetivos</a></li>
+                    <li><a href="#metodologia" class="rounded-lg px-4 py-3 hover:bg-[#D4E6D7] aria-[current=location]:bg-[#285C35] aria-[current=location]:text-white">Metodologia</a></li>
+                    <li><a href="#fontes-de-dados" class="rounded-lg px-4 py-3 hover:bg-[#D4E6D7] aria-[current=location]:bg-[#285C35] aria-[current=location]:text-white">Fontes de dados</a></li>
+                </ul>
+            </nav>
+            <section data-secao="objetivos" data-descricao="O que queremos alcançar com a arborização do Potengi." aria-label="Objetivos">
+                <div class="grid gap-4">
+                    <article class="card gap-4 rounded-2xl bg-[#FFFDF6] p-6 lg:min-h-36">
+                        <h2 class="text-xl font-bold lg:text-2xl">Conhecer o território</h2>
+                        <p class="text-base leading-relaxed lg:text-xl">Reunir no mapa informações sobre áreas verdes, locais com potencial para plantio e pontos que precisam de manutenção.</p>
+                    </article>
+                    <article class="card gap-4 rounded-2xl bg-[#FFFDF6] p-6 lg:min-h-36">
+                        <h2 class="text-xl font-bold lg:text-2xl">Orientar o plantio</h2>
+                        <p class="text-base leading-relaxed lg:text-xl">Ajudar a escolher espécies considerando o espaço disponível, a incidência de sol e as condições de cada local.</p>
+                    </article>
+                    <article class="card gap-4 rounded-2xl bg-[#FFFDF6] p-6 lg:min-h-36">
+                        <h2 class="text-xl font-bold lg:text-2xl">Ampliar a participação</h2>
+                        <p class="text-base leading-relaxed lg:text-xl">Dar aos moradores um espaço para registrar observações e trocar experiências sobre o cuidado com as árvores do bairro.</p>
+                    </article>
+                </div>
+            </section>
+            <section data-secao="metodologia" data-descricao="Como o Flora Web reúne pesquisas e observações da comunidade." aria-label="Metodologia" hidden>
+                <div class="grid gap-4">
+                    <article class="card gap-4 rounded-2xl bg-[#FFFDF6] p-6 lg:min-h-36">
+                        <h2 class="text-xl font-bold lg:text-2xl">Consultar as fontes</h2>
+                        <p class="text-base leading-relaxed lg:text-xl">Identificamos o ano, a área estudada e o que cada levantamento mede antes de selecionar os indicadores do panorama.</p>
+                    </article>
+                    <article class="card gap-4 rounded-2xl bg-[#FFFDF6] p-6 lg:min-h-36">
+                        <h2 class="text-xl font-bold lg:text-2xl">Organizar os registros</h2>
+                        <p class="text-base leading-relaxed lg:text-xl">O mapa distingue áreas verdes, sugestões de plantio e pedidos de manutenção. Os exemplos demonstrativos recebem identificação própria.</p>
+                    </article>
+                    <article class="card gap-4 rounded-2xl bg-[#FFFDF6] p-6 lg:min-h-36">
+                        <h2 class="text-xl font-bold lg:text-2xl">Interpretar os indicadores</h2>
+                        <p class="text-base leading-relaxed lg:text-xl">Uma imagem de satélite mostra a vegetação na data da captura. Registros comunitários acrescentam observações locais e podem precisar de avaliação em campo.</p>
+                    </article>
+                </div>
+            </section>
+            <section data-secao="fontes-de-dados" data-descricao="De onde vêm os números apresentados no panorama do Potengi." aria-label="Fontes de dados" hidden>
+                <div class="grid gap-4">
+                    <article class="card gap-4 rounded-2xl bg-[#FFFDF6] p-6 lg:min-h-36">
+                        <h2 class="text-xl font-bold lg:text-2xl">Cobertura vegetal · imagens de 2013</h2>
+                        <p class="text-base leading-relaxed lg:text-xl">Barros, Cestaro e Terto (2022), tabela 5. As imagens de 2013 indicam 158,91 hectares de vegetação no Potengi, ou 19,9% da área do bairro. <a class="link" href="https://periodicos.uem.br/ojs/index.php/BolGeogr/article/view/58644">Consultar o artigo</a>.</p>
+                    </article>
+                    <article class="card gap-4 rounded-2xl bg-[#FFFDF6] p-6 lg:min-h-36">
+                        <h2 class="text-xl font-bold lg:text-2xl">Espaços livres e áreas verdes · base de 2022</h2>
+                        <p class="text-base leading-relaxed lg:text-xl">O plano municipal de Natal publicado em 2025 registra 229,63 hectares nessa categoria (28,73% do bairro). A definição inclui espaços livres. <a class="link" href="https://www.natal.rn.gov.br/storage/app/media/semurb/publicacoes/_ATUAL_PLANO_COMPLETO_24_07_2025.pdf#page=139">Consultar a tabela municipal</a>.</p>
+                    </article>
+                    <article class="card gap-4 rounded-2xl bg-[#FFFDF6] p-6 lg:min-h-36">
+                        <h2 class="text-xl font-bold lg:text-2xl">População e território</h2>
+                        <p class="text-base leading-relaxed lg:text-xl">O Censo 2022 indica cerca de 48 mil moradores. O Anuário de Natal 2023 informa uma área de aproximadamente 8 km² para o Potengi. <a class="link" href="https://www.prefeitura.natal.br/storage/app/media/semurb/publicacoes/Anuario_2023.pdf#page=29">Consultar a área do bairro</a>.</p>
+                    </article>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer id="rodape" class="bg-[url(assets/textura-jardim.png)] bg-[#132E29] px-4 py-8 text-white sm:px-6 sm:py-10">
+        <div class="mx-auto max-w-7xl">
+            <div class="grid gap-8 lg:grid-cols-3">
+                <div>
+                    <a href="index.html" class="flex items-center gap-3 text-3xl font-semibold"><img src="assets/marca.png" width="960" height="185" alt="Floraweb" class="block h-auto max-w-full w-[190px] sm:w-[220px]"></a>
+                    <p class="mt-4 max-w-xs text-sm text-[#E8F3E9]">Arborização e participação comunitária no Potengi,
+                        em Natal.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-5 text-sm sm:grid-cols-4 sm:gap-6 lg:col-span-2">
+                    <div class="grid content-start gap-3">
+                        <h2 class="font-bold">Plataforma</h2><a class="link link-hover" href="index.html">Início</a><a
+                            class="link link-hover" href="mapa.html">Mapa interativo</a><a class="link link-hover"
+                            href="especies.html">Espécies</a><a class="link link-hover" href="gestao.html">Gestão</a>
+                    </div>
+                    <div class="grid content-start gap-3">
+                        <h2 class="font-bold">Comunidade</h2><a class="link link-hover" href="forum.html">Fórum</a><a
+                            class="link link-hover" href="mapa.html">Registrar local</a><a class="link link-hover"
+                            href="index.html#participacao">Participar</a><a class="link link-hover" href="perfil.html">Minha
+                            conta</a>
+                    </div>
+                    <div class="grid content-start gap-3">
+                        <h2 class="font-bold">Institucional</h2><a class="link link-hover" href="sobre.html">Sobre o
+                            projeto</a><a class="link link-hover" href="institucional.html">Objetivos</a><a class="link link-hover" href="institucional.html">Metodologia</a><a class="link link-hover" href="institucional.html">Fontes de dados</a>
+                    </div>
+                    <div class="grid content-start gap-3">
+                        <h2 class="font-bold">Informações</h2><a class="link link-hover" href="informacoes.html">Privacidade</a><a class="link link-hover" href="informacoes.html">Termos de
+                            uso</a><a class="link link-hover" href="informacoes.html">Acessibilidade</a><a class="link link-hover" href="informacoes.html">Contato</a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-12 border-[#A7ACB4]">
+            <div
+                class="mt-6 flex flex-col gap-3 text-sm sm:flex-row sm:flex-wrap sm:justify-between hover:text-[#A8CFA9]">
+                <p>© 2026 Flora Web</p>
+                <p>Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte</p>
+                <p>Natal, RN</p>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/js/busca.js"></script>
+
+    <script>
+        const secoes = [...document.querySelectorAll('[data-secao]')];
+        const links = document.querySelectorAll('main nav a[href^="#"]');
+
+        function mostrarSecao() {
+            const destino = location.hash.slice(1);
+            const ativa = secoes.find(secao => secao.dataset.secao === destino) || secoes[0];
+            for (const secao of secoes) secao.hidden = secao !== ativa;
+            for (const link of links) {
+                if (link.hash === '#' + ativa.dataset.secao) link.setAttribute('aria-current', 'location');
+                else link.removeAttribute('aria-current');
+            }
+            const titulo = ativa.getAttribute('aria-label');
+            document.getElementById('titulo').textContent = titulo;
+            document.getElementById('trilha').textContent = titulo;
+            document.getElementById('descricao').textContent = ativa.dataset.descricao;
+            document.title = titulo + ' | Institucional | Flora Web';
+        }
+
+        window.addEventListener('hashchange', mostrarSecao);
+        mostrarSecao();
+
+    </script>
+</body>
+</html>

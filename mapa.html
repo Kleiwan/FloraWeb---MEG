@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="pt-BR" data-theme="light">
+
 <head>
+    <link rel="icon" href="assets/favicon.ico">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Mapa interativo | Floraweb</title>
@@ -11,185 +13,254 @@
     <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap"
+        rel="stylesheet">
 </head>
+
 <body class="bg-white font-['Inter',sans-serif] text-[#173D23]">
     <div id="mapa-app" hidden>
-  <header class="bg-[#042222] bg-[url(assets/textura-jardim.png)] text-white">
-    <div class="navbar mx-auto min-h-0 max-w-[1216px] flex-wrap items-center justify-between gap-3 px-4 py-4 xl:min-h-[110px] xl:gap-6 xl:px-0">
-        <a href="index.html" class="shrink-0">
-            <img src="assets/marca.png" width="960" height="185" alt="Floraweb — Início" class="block h-auto max-w-full w-[148px] min-[375px]:w-[164px] sm:w-[210px]">
-        </a>
+        <header class="bg-[#042222] bg-[url(assets/textura-jardim.png)] text-white">
+            <div
+                class="navbar mx-auto min-h-0 max-w-[1216px] flex-wrap items-center justify-between gap-3 px-4 py-4 xl:min-h-[110px] xl:gap-6 xl:px-0">
+                <a href="index.html" class="shrink-0">
+                    <img src="assets/marca.png" width="960" height="185" alt="Floraweb — Início"
+                        class="block h-auto max-w-full w-[148px] min-[375px]:w-[164px] sm:w-[210px]">
+                </a>
 
-    <div class="contents xl:flex xl:items-center xl:gap-16">
-            <nav aria-label="Navegação principal" class="order-last w-full xl:order-none xl:w-auto">
-                <ul class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm sm:gap-x-6 xl:gap-14 xl:text-base">
-                    <li>
-                        <a href="index.html"
-                            class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">
-                            Início
+                <div class="contents xl:flex xl:items-center xl:gap-16">
+                    <nav aria-label="Navegação principal" class="order-last w-full xl:order-none xl:w-auto">
+                        <ul
+                            class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm sm:gap-x-6 xl:gap-14 xl:text-base">
+                            <li>
+                                <a href="index.html"
+                                    class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">
+                                    Início
+                                </a>
+                            </li>
+                            <li>
+                                <a href="mapa.html"
+                                    class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">
+                                    Explorar
+                                </a>
+                            </li>
+                            <li>
+                                <a href="gestao.html"
+                                    class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">
+                                    Arborização
+                                </a>
+                            </li>
+                            <li>
+                                <a href="forum.html"
+                                    class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">
+                                    Comunidade
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+
+                    <div class="flex items-center gap-2 sm:gap-4">
+                        <button type="button" aria-label="Buscar" @click="focarBusca"
+                            class="btn h-[42px] w-10 justify-center gap-2 sm:w-[214px] sm:justify-start rounded-lg border border-[#A8CFA9] bg-[#183D23] px-3 text-sm font-normal text-[#E8F3E9] shadow-none transition-colors hover:bg-[#285C35] hover:text-white">
+                            <img src="assets/lupa.png" width="20" height="20" alt="">
+                            <span class="hidden sm:inline">Buscar</span>
+                        </button>
+                        <a href="perfil.html" aria-label="Meu perfil"
+                            class="btn btn-circle size-10 border border-[#A8CFA9] bg-[#183D23] p-0 shadow-none transition-colors hover:bg-[#285C35]">
+                            <img src="assets/Perfil.png" width="24" height="24" alt="">
                         </a>
-                    </li>
-                    <li>
-                        <a href="mapa.html"
-                            class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">
-                            Explorar
-                        </a>
-                    </li>
-                    <li>
-                        <a href="gestao.html"
-                            class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">
-                            Arborização
-                        </a>
-                    </li>
-                    <li>
-                        <a href="forum.html"
-                            class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">
-                            Comunidade
-                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="grid items-start lg:grid-cols-8">
+            <section aria-labelledby="titulo-mapa"
+                class="order-2 min-w-0 px-4 py-6 sm:px-8 lg:order-none lg:col-span-3 lg:px-6 lg:py-10 xl:px-14">
+                <h1 id="titulo-mapa"
+                    class="font-['Manrope',sans-serif] text-2xl leading-tight font-semibold text-[#173D23] sm:text-3xl xl:text-5xl">
+                    Mapa interativo</h1>
+
+                <label for="busca-local" class="sr-only">Buscar local no Potengi</label>
+                <input id="busca-local" ref="campoBusca" v-model="busca" type="search"
+                    placeholder="Buscar local no Potengi"
+                    class="input mt-5 h-12 w-full sm:h-16 rounded-none border-0 bg-[#EBF2EB] px-5 text-base text-[#263D30] placeholder:text-[#52665A]">
+
+                <div role="group" aria-label="Filtrar registros por tipo" class="mt-5 grid grid-cols-3 gap-2">
+                    <button v-for="opcao in filtros" :key="opcao.id" type="button" @click="filtro = opcao.id"
+                        :aria-pressed="filtro === opcao.id"
+                        :class="filtro === opcao.id ? 'bg-[#285C35] font-semibold text-white hover:bg-[#183D23]' : 'bg-[#E8F3E9] font-normal text-[#183D23] hover:bg-[#A8CFA9]'"
+                        class="btn h-auto min-h-10 w-full whitespace-normal rounded-lg border-0 px-1 py-2 text-xs shadow-none sm:text-sm">
+                        {{ opcao.rotulo }}
+                    </button>
+                </div>
+
+                <p class="mt-5 text-lg font-semibold text-[#777777]" aria-live="polite">
+                    {{ resumoResultados }}
+                </p>
+
+                <ul class="mt-2 grid gap-2">
+                    <li v-for="local in locaisVisiveis" :key="local.id">
+                        <button type="button" @click="abrirDetalhes(local)" aria-haspopup="dialog"
+                            class="flex min-h-14 w-full cursor-pointer items-center gap-4 rounded-xl bg-[#F4F7F4] px-4 py-2 text-left font-semibold text-[#263D30] transition-colors hover:bg-[#E8F3E9] focus-visible:outline-2 focus-visible:outline-[#367A46]">
+                            <span aria-hidden="true"
+                                class="grid size-8 shrink-0 place-items-center rounded-full text-sm text-white"
+                                :class="local.categoria === 'Área verde' ? 'bg-[#285C35]' : 'bg-[#593A25]'">{{ local.id
+                                }}</span>
+                            <span class="min-w-0 break-words">{{ local.nome }}</span>
+                        </button>
                     </li>
                 </ul>
-            </nav>
+                <p v-if="!locaisVisiveis.length" class="mt-2 rounded-lg bg-[#F4F7F4] p-4 text-sm text-[#52665A]">Nenhum
+                    local encontrado com esses filtros.</p>
 
-            <div class="flex items-center gap-2 sm:gap-4">
-                <button type="button" aria-label="Buscar" @click="focarBusca"
-                    class="btn h-[42px] w-10 justify-center gap-2 sm:w-[214px] sm:justify-start rounded-lg border border-[#A8CFA9] bg-[#183D23] px-3 text-sm font-normal text-[#E8F3E9] shadow-none transition-colors hover:bg-[#285C35] hover:text-white">
-                    <img src="assets/lupa.png" width="20" height="20" alt="">
-                    <span class="hidden sm:inline">Buscar</span>
+                <button type="button" @click="abrirCadastro" aria-haspopup="dialog"
+                    class="btn mt-6 min-h-10 w-full rounded-lg border-0 bg-[#285C35] font-semibold text-white shadow-none hover:bg-[#183D23]">
+                    <span aria-hidden="true">+</span> Registrar novo local
                 </button>
-                <a href="perfil.html" aria-label="Meu perfil"
-                    class="btn btn-circle size-10 border border-[#A8CFA9] bg-[#183D23] p-0 shadow-none transition-colors hover:bg-[#285C35]">
-                    <img src="assets/Perfil.png" width="24" height="24" alt="">
-                </a>
-            </div>
-        </div>
-    </div>
-</header>
+                <p v-if="aviso" role="status" class="mt-3 rounded-lg bg-[#E8F3E9] p-3 text-sm text-[#183D23]">{{ aviso
+                    }}</p>
+            </section>
 
-    <main class="grid items-start lg:grid-cols-8">
-        <section aria-labelledby="titulo-mapa" class="order-2 min-w-0 px-4 py-6 sm:px-8 lg:order-none lg:col-span-3 lg:px-6 lg:py-10 xl:px-14">
-            <h1 id="titulo-mapa" class="font-['Manrope',sans-serif] text-2xl leading-tight font-semibold text-[#173D23] sm:text-3xl xl:text-5xl">Mapa interativo</h1>
+            <figure aria-label="Mapa interativo do bairro Potengi"
+                class="order-1 min-w-0 relative bg-[#E8F3E9] lg:order-none lg:col-span-5">
+                <div ref="mapaGeografico" role="application"
+                    aria-label="Mapa do Potengi. Arraste para mover, use + e - para ampliar ou reduzir."
+                    :hidden="mapaIndisponivel" class="relative z-0 h-[320px] w-full sm:h-[420px] lg:h-[700px]"></div>
+                <img v-if="mapaIndisponivel" src="assets/mapa-potengi.svg" width="912" height="790"
+                    alt="Mapa esquemático do Potengi com seis pontos demonstrativos numerados."
+                    class="block h-auto w-full">
+                <figcaption class="px-4 py-2 text-xs font-semibold text-[#183D23] sm:text-sm" aria-live="polite">
+                    <template v-if="pontoEscolhido">Ponto marcado: {{ pontoEscolhido.lat }}, {{ pontoEscolhido.lng }}.
+                        Use "Registrar novo local" para salvar com esta posição.</template>
+                    <template v-else-if="mapaIndisponivel">Mapa ilustrativo · não foi possível carregar o mapa
+                        geográfico</template>
+                    <template v-else>Clique no mapa para marcar a posição de um novo registro. Os registros
+                        demonstrativos ainda não têm coordenadas.</template>
+                </figcaption>
+            </figure>
 
-            <label for="busca-local" class="sr-only">Buscar local no Potengi</label>
-            <input id="busca-local" ref="campoBusca" v-model="busca" type="search" placeholder="Buscar local no Potengi"
-                class="input mt-5 h-12 w-full sm:h-16 rounded-none border-0 bg-[#EBF2EB] px-5 text-base text-[#263D30] placeholder:text-[#52665A]">
+            <dialog ref="dialogo" class="modal" aria-labelledby="titulo-dialogo" @close="limparModal">
+                <div
+                    class="modal-box w-[calc(100%_-_2rem)] max-w-xl max-h-[90dvh] overflow-y-auto rounded-2xl bg-white p-4 text-[#183D23] sm:w-11/12 sm:p-9">
+                    <p class="text-sm font-semibold text-[#593A25]">Mapa interativo</p>
 
-            <div role="group" aria-label="Filtrar registros por tipo" class="mt-5 grid grid-cols-3 gap-2">
-                <button v-for="opcao in filtros" :key="opcao.id" type="button" @click="filtro = opcao.id"
-                    :aria-pressed="filtro === opcao.id"
-                    :class="filtro === opcao.id ? 'bg-[#285C35] font-semibold text-white hover:bg-[#183D23]' : 'bg-[#E8F3E9] font-normal text-[#183D23] hover:bg-[#A8CFA9]'"
-                    class="btn h-auto min-h-10 w-full whitespace-normal rounded-lg border-0 px-1 py-2 text-xs shadow-none sm:text-sm">
-                    {{ opcao.rotulo }}
-                </button>
-            </div>
+                    <template v-if="tela === 'cadastro'">
+                        <h2 id="titulo-dialogo"
+                            class="mt-4 font-['Manrope',sans-serif] text-2xl font-semibold sm:text-3xl">Registrar local
+                        </h2>
+                        <p class="mt-3 text-[#285C35]">Descreva o ponto que você identificou no Potengi.</p>
+                        <form class="mt-5 grid gap-4" @submit.prevent="revisar">
+                            <div class="grid gap-1 rounded-lg bg-[#E8F3E9] p-3">
+                                <label for="nome-local" class="text-sm font-semibold text-[#285C35]">Local</label>
+                                <input id="nome-local" v-model.trim="rascunho.nome" type="text" required maxlength="100"
+                                    placeholder="Rua ou ponto de referência"
+                                    class="input w-full border-[#A8CFA9] bg-white">
+                            </div>
+                            <div class="grid gap-1 rounded-lg bg-[#E8F3E9] p-3">
+                                <label for="categoria-local"
+                                    class="text-sm font-semibold text-[#285C35]">Categoria</label>
+                                <select id="categoria-local" v-model="rascunho.categoria" required
+                                    class="select w-full border-[#A8CFA9] bg-white">
+                                    <option value="" disabled>Área verde, plantio ou manutenção</option>
+                                    <option v-for="categoria in categorias" :key="categoria">{{ categoria }}</option>
+                                </select>
+                            </div>
+                            <div class="grid gap-1 rounded-lg bg-[#E8F3E9] p-3">
+                                <label for="observacao-local"
+                                    class="text-sm font-semibold text-[#285C35]">Observação</label>
+                                <textarea id="observacao-local" v-model.trim="rascunho.observacao" required
+                                    maxlength="500" rows="3" placeholder="Descreva o que precisa de atenção"
+                                    class="textarea w-full border-[#A8CFA9] bg-white"></textarea>
+                            </div>
+                            <p class="text-sm text-[#52665A]">
+                                <template v-if="pontoEscolhido">Posição no mapa: {{ pontoEscolhido.lat }}, {{
+                                    pontoEscolhido.lng }}
+                                    <button type="button" @click="limparPonto"
+                                        class="font-semibold text-[#285C35] underline">Remover ponto</button>
+                                </template>
+                                <template v-else>Sem posição no mapa (opcional). Para marcar, feche esta janela, clique
+                                    no mapa e abra o registro de novo.</template>
+                            </p>
+                            <p v-if="erro" role="alert" class="text-sm font-medium text-red-700">{{ erro }}</p>
+                            <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                                <button type="submit"
+                                    class="btn rounded-lg border-0 bg-[#285C35] text-white shadow-none hover:bg-[#183D23]">Revisar
+                                    registro</button>
+                                <button type="button" @click="fecharModal"
+                                    class="btn rounded-lg border-0 bg-[#F7EDE3] text-[#593A25] shadow-none hover:bg-[#E1BC9B]">Fechar</button>
+                            </div>
+                        </form>
+                    </template>
 
-            <p class="mt-5 text-lg font-semibold text-[#777777]" aria-live="polite">
-                {{ locaisVisiveis.length }} {{ locaisVisiveis.length === 1 ? 'registro encontrado' : 'registros encontrados' }}
-            </p>
-
-            <ul class="mt-2 grid gap-2">
-                <li v-for="local in locaisVisiveis" :key="local.id">
-                    <button type="button" @click="abrirDetalhes(local)" aria-haspopup="dialog"
-                        class="flex min-h-14 w-full cursor-pointer items-center gap-4 rounded-xl bg-[#F4F7F4] px-4 py-2 text-left font-semibold text-[#263D30] transition-colors hover:bg-[#E8F3E9] focus-visible:outline-2 focus-visible:outline-[#367A46]">
-                        <span aria-hidden="true" class="grid size-8 shrink-0 place-items-center rounded-full text-sm text-white"
-                            :class="local.categoria === 'Área verde' ? 'bg-[#285C35]' : 'bg-[#593A25]'">{{ local.id }}</span>
-                        <span class="min-w-0 break-words">{{ local.nome }}</span>
-                    </button>
-                </li>
-            </ul>
-            <p v-if="!locaisVisiveis.length" class="mt-2 rounded-lg bg-[#F4F7F4] p-4 text-sm text-[#52665A]">Nenhum local encontrado com esses filtros.</p>
-
-            <button type="button" @click="abrirCadastro" aria-haspopup="dialog"
-                class="btn mt-6 min-h-10 w-full rounded-lg border-0 bg-[#285C35] font-semibold text-white shadow-none hover:bg-[#183D23]">
-                <span aria-hidden="true">+</span> Registrar novo local
-            </button>
-            <p v-if="aviso" role="status" class="mt-3 rounded-lg bg-[#E8F3E9] p-3 text-sm text-[#183D23]">{{ aviso }}</p>
-        </section>
-
-        <figure aria-label="Mapa interativo do bairro Potengi" class="order-1 min-w-0 relative bg-[#E8F3E9] lg:order-none lg:col-span-5">
-            <div ref="mapaGeografico" role="application" aria-label="Mapa do Potengi. Arraste para mover, use + e - para ampliar ou reduzir." :hidden="mapaIndisponivel" class="relative z-0 h-[320px] w-full sm:h-[420px] lg:h-[700px]"></div>
-            <img v-if="mapaIndisponivel" src="assets/mapa-potengi.svg" width="912" height="790" alt="Mapa esquemático do Potengi com seis pontos demonstrativos numerados." class="block h-auto w-full">
-            <figcaption class="px-4 py-2 text-xs font-semibold text-[#183D23] sm:text-sm" aria-live="polite">
-                <template v-if="pontoEscolhido">Ponto marcado: {{ pontoEscolhido.lat }}, {{ pontoEscolhido.lng }}. Use "Registrar novo local" para salvar com esta posição.</template>
-                <template v-else-if="mapaIndisponivel">Mapa ilustrativo · não foi possível carregar o mapa geográfico</template>
-                <template v-else>Clique no mapa para marcar a posição de um novo registro. Os registros demonstrativos ainda não têm coordenadas.</template>
-            </figcaption>
-        </figure>
-
-        <dialog ref="dialogo" class="modal" aria-labelledby="titulo-dialogo" @close="limparModal">
-            <div class="modal-box w-[calc(100%_-_2rem)] max-w-xl max-h-[90dvh] overflow-y-auto rounded-2xl bg-white p-4 text-[#183D23] sm:w-11/12 sm:p-9">
-                <p class="text-sm font-semibold text-[#593A25]">Mapa interativo</p>
-
-                <template v-if="tela === 'cadastro'">
-                    <h2 id="titulo-dialogo" class="mt-4 font-['Manrope',sans-serif] text-2xl font-semibold sm:text-3xl">Registrar local</h2>
-                    <p class="mt-3 text-[#285C35]">Descreva o ponto que você identificou no Potengi.</p>
-                    <form class="mt-5 grid gap-4" @submit.prevent="revisar">
-                        <div class="grid gap-1 rounded-lg bg-[#E8F3E9] p-3">
-                            <label for="nome-local" class="text-sm font-semibold text-[#285C35]">Local</label>
-                            <input id="nome-local" v-model.trim="rascunho.nome" type="text" required maxlength="100"
-                                placeholder="Rua ou ponto de referência" class="input w-full border-[#A8CFA9] bg-white">
+                    <template v-else-if="tela === 'revisao'">
+                        <h2 id="titulo-dialogo" ref="tituloRevisao" tabindex="-1"
+                            class="mt-4 font-['Manrope',sans-serif] text-2xl font-semibold sm:text-3xl">Revisar registro
+                        </h2>
+                        <p class="mt-3 text-[#285C35]">Confira as informações antes de salvar neste navegador.</p>
+                        <dl class="mt-5 grid gap-3 break-words">
+                            <div class="rounded-lg bg-[#E8F3E9] p-3">
+                                <dt class="font-semibold">Local</dt>
+                                <dd>{{ rascunho.nome }}</dd>
+                            </div>
+                            <div class="rounded-lg bg-[#E8F3E9] p-3">
+                                <dt class="font-semibold">Categoria</dt>
+                                <dd>{{ rascunho.categoria }}</dd>
+                            </div>
+                            <div class="rounded-lg bg-[#E8F3E9] p-3">
+                                <dt class="font-semibold">Observação</dt>
+                                <dd class="whitespace-pre-wrap">{{ rascunho.observacao }}</dd>
+                            </div>
+                            <div v-if="pontoEscolhido" class="rounded-lg bg-[#E8F3E9] p-3">
+                                <dt class="font-semibold">Posição no mapa</dt>
+                                <dd>{{ pontoEscolhido.lat }}, {{ pontoEscolhido.lng }}</dd>
+                            </div>
+                        </dl>
+                        <p v-if="erro" role="alert" class="mt-4 text-sm font-medium text-red-700">{{ erro }}</p>
+                        <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                            <button type="button" @click="salvar"
+                                class="btn rounded-lg border-0 bg-[#285C35] text-white shadow-none hover:bg-[#183D23]">Salvar
+                                registro</button>
+                            <button type="button" @click="editar"
+                                class="btn rounded-lg border-0 bg-[#F7EDE3] text-[#593A25] shadow-none hover:bg-[#E1BC9B]">Voltar
+                                e editar</button>
                         </div>
-                        <div class="grid gap-1 rounded-lg bg-[#E8F3E9] p-3">
-                            <label for="categoria-local" class="text-sm font-semibold text-[#285C35]">Categoria</label>
-                            <select id="categoria-local" v-model="rascunho.categoria" required class="select w-full border-[#A8CFA9] bg-white">
-                                <option value="" disabled>Área verde, plantio ou manutenção</option>
-                                <option v-for="categoria in categorias" :key="categoria">{{ categoria }}</option>
-                            </select>
-                        </div>
-                        <div class="grid gap-1 rounded-lg bg-[#E8F3E9] p-3">
-                            <label for="observacao-local" class="text-sm font-semibold text-[#285C35]">Observação</label>
-                            <textarea id="observacao-local" v-model.trim="rascunho.observacao" required maxlength="500" rows="3"
-                                placeholder="Descreva o que precisa de atenção" class="textarea w-full border-[#A8CFA9] bg-white"></textarea>
-                        </div>
-                        <p class="text-sm text-[#52665A]">
-                            <template v-if="pontoEscolhido">Posição no mapa: {{ pontoEscolhido.lat }}, {{ pontoEscolhido.lng }}
-                                <button type="button" @click="limparPonto" class="font-semibold text-[#285C35] underline">Remover ponto</button>
-                            </template>
-                            <template v-else>Sem posição no mapa (opcional). Para marcar, feche esta janela, clique no mapa e abra o registro de novo.</template>
-                        </p>
-                        <p v-if="erro" role="alert" class="text-sm font-medium text-red-700">{{ erro }}</p>
-                        <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                            <button type="submit" class="btn rounded-lg border-0 bg-[#285C35] text-white shadow-none hover:bg-[#183D23]">Revisar registro</button>
-                            <button type="button" @click="fecharModal" class="btn rounded-lg border-0 bg-[#F7EDE3] text-[#593A25] shadow-none hover:bg-[#E1BC9B]">Fechar</button>
-                        </div>
-                    </form>
-                </template>
+                    </template>
 
-                <template v-else-if="tela === 'revisao'">
-                    <h2 id="titulo-dialogo" ref="tituloRevisao" tabindex="-1" class="mt-4 font-['Manrope',sans-serif] text-2xl font-semibold sm:text-3xl">Revisar registro</h2>
-                    <p class="mt-3 text-[#285C35]">Confira as informações antes de salvar neste navegador.</p>
-                    <dl class="mt-5 grid gap-3 break-words">
-                        <div class="rounded-lg bg-[#E8F3E9] p-3"><dt class="font-semibold">Local</dt><dd>{{ rascunho.nome }}</dd></div>
-                        <div class="rounded-lg bg-[#E8F3E9] p-3"><dt class="font-semibold">Categoria</dt><dd>{{ rascunho.categoria }}</dd></div>
-                        <div class="rounded-lg bg-[#E8F3E9] p-3"><dt class="font-semibold">Observação</dt><dd class="whitespace-pre-wrap">{{ rascunho.observacao }}</dd></div>
-                        <div v-if="pontoEscolhido" class="rounded-lg bg-[#E8F3E9] p-3"><dt class="font-semibold">Posição no mapa</dt><dd>{{ pontoEscolhido.lat }}, {{ pontoEscolhido.lng }}</dd></div>
-                    </dl>
-                    <p v-if="erro" role="alert" class="mt-4 text-sm font-medium text-red-700">{{ erro }}</p>
-                    <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                        <button type="button" @click="salvar" class="btn rounded-lg border-0 bg-[#285C35] text-white shadow-none hover:bg-[#183D23]">Salvar registro</button>
-                        <button type="button" @click="editar" class="btn rounded-lg border-0 bg-[#F7EDE3] text-[#593A25] shadow-none hover:bg-[#E1BC9B]">Voltar e editar</button>
-                    </div>
-                </template>
-
-                <template v-else-if="localAberto">
-                    <h2 id="titulo-dialogo" class="mt-4 break-words font-['Manrope',sans-serif] text-2xl font-semibold sm:text-3xl">{{ localAberto.nome }}</h2>
-                    <p class="mt-3 whitespace-pre-wrap break-words text-[#285C35]">{{ localAberto.observacao }}</p>
-                    <dl class="mt-5 grid gap-3">
-                        <div class="rounded-lg bg-[#E8F3E9] p-3"><dt class="font-semibold">Categoria</dt><dd>{{ localAberto.categoria }}</dd></div>
-                        <div class="rounded-lg bg-[#E8F3E9] p-3"><dt class="font-semibold">Prioridade</dt><dd>{{ localAberto.prioridade }}</dd></div>
-                        <div class="rounded-lg bg-[#E8F3E9] p-3"><dt class="font-semibold">Situação</dt><dd>{{ localAberto.situacao }}</dd></div>
-                        <div v-if="temCoordenadas(localAberto)" class="rounded-lg bg-[#E8F3E9] p-3"><dt class="font-semibold">Posição no mapa</dt><dd>{{ localAberto.lat }}, {{ localAberto.lng }}</dd></div>
-                    </dl>
-                    <form method="dialog">
-                        <button type="submit" class="btn mt-5 w-full rounded-lg sm:w-auto border-0 bg-[#F7EDE3] text-[#593A25] shadow-none hover:bg-[#E1BC9B]">Fechar</button>
-                    </form>
-                </template>
-            </div>
-            <form method="dialog" class="modal-backdrop">
-                <button type="submit" aria-label="Fechar janela">Fechar</button>
-            </form>
-        </dialog>
-    </main>
+                    <template v-else-if="localAberto">
+                        <h2 id="titulo-dialogo"
+                            class="mt-4 break-words font-['Manrope',sans-serif] text-2xl font-semibold sm:text-3xl">{{
+                            localAberto.nome }}</h2>
+                        <p class="mt-3 whitespace-pre-wrap break-words text-[#285C35]">{{ localAberto.observacao }}</p>
+                        <dl class="mt-5 grid gap-3">
+                            <div class="rounded-lg bg-[#E8F3E9] p-3">
+                                <dt class="font-semibold">Categoria</dt>
+                                <dd>{{ localAberto.categoria }}</dd>
+                            </div>
+                            <div class="rounded-lg bg-[#E8F3E9] p-3">
+                                <dt class="font-semibold">Prioridade</dt>
+                                <dd>{{ localAberto.prioridade }}</dd>
+                            </div>
+                            <div class="rounded-lg bg-[#E8F3E9] p-3">
+                                <dt class="font-semibold">Situação</dt>
+                                <dd>{{ localAberto.situacao }}</dd>
+                            </div>
+                            <div v-if="temCoordenadas(localAberto)" class="rounded-lg bg-[#E8F3E9] p-3">
+                                <dt class="font-semibold">Posição no mapa</dt>
+                                <dd>{{ localAberto.lat }}, {{ localAberto.lng }}</dd>
+                            </div>
+                        </dl>
+                        <form method="dialog">
+                            <button type="submit"
+                                class="btn mt-5 w-full rounded-lg sm:w-auto border-0 bg-[#F7EDE3] text-[#593A25] shadow-none hover:bg-[#E1BC9B]">Fechar</button>
+                        </form>
+                    </template>
+                </div>
+                <form method="dialog" class="modal-backdrop">
+                    <button type="submit" aria-label="Fechar janela">Fechar</button>
+                </form>
+            </dialog>
+        </main>
     </div>
 
     <footer class="bg-[#212121] px-4 py-8 sm:px-6 xl:min-h-[420px] xl:pt-[44px] xl:pb-[41px] text-white">
@@ -197,7 +268,8 @@
             <div class="grid gap-8 xl:grid-cols-[331px_1fr] xl:gap-[77px]">
                 <div>
                     <div class="flex items-center gap-[10px]">
-                        <img src="assets/marca.png" width="960" height="185" alt="Floraweb" class="block h-auto max-w-full w-[190px] sm:w-[220px]">
+                        <img src="assets/marca.png" width="960" height="185" alt="Floraweb"
+                            class="block h-auto max-w-full w-[190px] sm:w-[220px]">
                     </div>
                     <p class="mt-[22px] max-w-[306px] text-[14px] leading-[1.4] text-[#E8F3E9]">
                         Arborização e participação comunitária no Potengi, em Natal.
@@ -209,7 +281,8 @@
                         <h2 class="text-[18px] leading-[1.4] font-bold">Plataforma</h2>
                         <ul class="mt-3 grid gap-3 xl:mt-[18px] xl:gap-[18px] text-[14px] leading-[1.4]">
                             <li><a href="index.html" class="transition-colors hover:text-[#A8CFA9]">Início</a></li>
-                            <li><a href="mapa.html" class="transition-colors hover:text-[#A8CFA9]">Mapa interativo</a></li>
+                            <li><a href="mapa.html" class="transition-colors hover:text-[#A8CFA9]">Mapa interativo</a>
+                            </li>
                             <li><a href="especies.html" class="transition-colors hover:text-[#A8CFA9]">Espécies</a></li>
                             <li><a href="gestao.html" class="transition-colors hover:text-[#A8CFA9]">Gestão</a></li>
                         </ul>
@@ -219,33 +292,37 @@
                         <ul class="mt-3 grid gap-3 xl:mt-[18px] xl:gap-[18px] text-[14px] leading-[1.4]">
                             <li><a href="forum.html" class="transition-colors hover:text-[#A8CFA9]">Fórum</a></li>
                             <li><span class="transition-colors hover:text-[#A8CFA9]">Registrar local</span></li>
-                            <li><a href="cadastro.html" class="transition-colors hover:text-[#A8CFA9]">Participar</a></li>
-                            <li><a href="perfil.html" class="transition-colors hover:text-[#A8CFA9]">Minha conta</a></li>
+                            <li><a href="cadastro.html" class="transition-colors hover:text-[#A8CFA9]">Participar</a>
+                            </li>
+                            <li><a href="perfil.html" class="transition-colors hover:text-[#A8CFA9]">Minha conta</a>
+                            </li>
                         </ul>
                     </section>
                     <section>
                         <h2 class="text-[18px] leading-[1.4] font-bold">Institucional</h2>
                         <ul class="mt-3 grid gap-3 xl:mt-[18px] xl:gap-[18px] text-[14px] leading-[1.4]">
                             <li><span class="transition-colors hover:text-[#A8CFA9]">Sobre o projeto</span></li>
-                            <li><span class="transition-colors hover:text-[#A8CFA9]">Objetivos</span></li>
-                            <li><span class="transition-colors hover:text-[#A8CFA9]">Metodologia</span></li>
-                            <li><span class="transition-colors hover:text-[#A8CFA9]">Fontes de dados</span></li>
+                            <li><a class="transition-colors hover:text-[#A8CFA9]" href="institucional.html">Objetivos</a></li>
+                            <li><a class="transition-colors hover:text-[#A8CFA9]" href="institucional.html">Metodologia</a></li>
+                            <li><a class="transition-colors hover:text-[#A8CFA9]" href="institucional.html">Fontes de dados</a></li>
                         </ul>
                     </section>
                     <section>
                         <h2 class="text-[18px] leading-[1.4] font-bold">Informações</h2>
                         <ul class="mt-3 grid gap-3 xl:mt-[18px] xl:gap-[18px] text-[14px] leading-[1.4]">
-                            <li><span class="transition-colors hover:text-[#A8CFA9]">Privacidade</span></li>
-                            <li><span class="transition-colors hover:text-[#A8CFA9]">Termos de uso</span></li>
-                            <li><span class="transition-colors hover:text-[#A8CFA9]">Acessibilidade</span></li>
-                            <li><span class="transition-colors hover:text-[#A8CFA9]">Contato</span></li>
+                            <li><a class="transition-colors hover:text-[#A8CFA9]" href="informacoes.html">Privacidade</a></li>
+                            <li><a class="transition-colors hover:text-[#A8CFA9]" href="informacoes.html">Termos de uso</a></li>
+                            <li><a class="transition-colors hover:text-[#A8CFA9]" href="informacoes.html">Acessibilidade</a></li>
+                            <li><a class="transition-colors hover:text-[#A8CFA9]" href="informacoes.html">Contato</a></li>
                         </ul>
                     </section>
                 </div>
             </div>
 
-            <img src="assets/divisor-rodape.svg" width="1200" height="1" alt="" class="mt-10 block h-auto w-full xl:mt-[109px]">
-            <div class="mt-7 flex flex-col items-center gap-3 text-center md:flex-row md:justify-between md:text-left text-[14px] leading-[1.4]">
+            <img src="assets/divisor-rodape.svg" width="1200" height="1" alt=""
+                class="mt-10 block h-auto w-full xl:mt-[109px]">
+            <div
+                class="mt-7 flex flex-col items-center gap-3 text-center md:flex-row md:justify-between md:text-left text-[14px] leading-[1.4]">
                 <p>© 2026 Flora Web</p>
                 <p>Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte</p>
                 <p>Natal, RN</p>
@@ -253,8 +330,8 @@
         </div>
     </footer>
 
+    <script src="assets/js/locais.js"></script>
     <script>
-        const chaveRegistros = 'floraweb.locais-potengi.v1';
         const observacaoExemplo = 'Registro demonstrativo do bairro Potengi, em Natal.';
         const categorias = ['Área verde', 'Plantio', 'Manutenção'];
         const locaisExemplo = [
@@ -290,11 +367,6 @@
             return { nome: '', categoria: '', observacao: '' };
         }
 
-        function carregarRegistros() {
-            const dados = JSON.parse(localStorage.getItem(chaveRegistros) || '[]');
-            if (!Array.isArray(dados)) throw new Error('Formato de registros inválido.');
-            return dados;
-        }
 
         function normalizar(texto) {
             return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -323,7 +395,7 @@
             },
             mounted() {
                 try {
-                    this.registrados = carregarRegistros();
+                    this.registrados = FloraLocais.ler();
                 } catch {
                     this.aviso = 'Não foi possível carregar os registros salvos neste navegador.';
                 }
@@ -335,6 +407,10 @@
                 }
             },
             computed: {
+                resumoResultados() {
+                    const total = this.locaisVisiveis.length;
+                    return total + (total === 1 ? ' registro encontrado' : ' registros encontrados');
+                },
                 locaisVisiveis() {
                     const termo = normalizar(this.busca.trim());
                     return [...locaisExemplo, ...this.registrados].filter(local => {
@@ -435,11 +511,7 @@
                 },
                 salvar() {
                     try {
-                        const registros = carregarRegistros();
-                        const id = Math.max(locaisExemplo.length, ...registros.map(local => local.id)) + 1;
-                        registros.push({ ...this.rascunho, ...(this.pontoEscolhido || {}), id, prioridade: 'A definir', situacao: 'Pendente' });
-                        localStorage.setItem(chaveRegistros, JSON.stringify(registros));
-                        this.registrados = registros;
+                        this.registrados = FloraLocais.adicionar({ ...this.rascunho, ...(this.pontoEscolhido || {}) });
                     } catch {
                         this.erro = 'Não foi possível salvar neste navegador. Seus dados continuam no formulário.';
                         return;
@@ -463,4 +535,5 @@
         document.getElementById('mapa-app').hidden = false;
     </script>
 </body>
+
 </html>

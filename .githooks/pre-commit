@@ -1,0 +1,2 @@
+#!/bin/sh
+exec node scripts/validar-templates.mjs --staged

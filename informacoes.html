@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Informações | Flora Web</title>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap">
+    <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
+</head>
+<body class="min-h-screen bg-[#F6EFDC] font-['Inter',sans-serif] text-[#183F35]">
+    <header class="bg-[#042222] bg-[url(assets/textura-jardim.png)] text-white">
+        <div
+            class="navbar mx-auto min-h-0 max-w-[1216px] flex-wrap items-center justify-between gap-3 px-4 py-3 xl:min-h-[110px] xl:gap-6 xl:py-4 xl:pl-0 xl:pr-12">
+            <a href="index.html" class="shrink-0">
+                <img src="assets/marca.png" width="960" height="185" alt="Floraweb — Início" class="block h-auto max-w-full w-[148px] min-[375px]:w-[164px] sm:w-[210px]">
+            </a>
+            <div class="contents xl:flex xl:items-center xl:gap-14 2xl:gap-20">
+                <nav aria-label="Navegação principal" class="order-last w-full xl:order-none xl:w-auto">
+                    <ul
+                        class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm sm:gap-x-8 xl:gap-9 xl:text-base 2xl:gap-[60px]">
+                        <li><a href="index.html"
+                                class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Início</a>
+                        </li>
+                        <li><a href="especies.html"
+                                class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Explorar</a>
+                        </li>
+                        <li><a href="gestao.html"
+                                class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Arborização</a>
+                        </li>
+                        <li><a href="forum.html"
+                                class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Comunidade</a>
+                        </li>
+                    </ul>
+                </nav>
+                <div class="flex shrink-0 items-center gap-2 sm:gap-5">
+                    <div id="busca-floraweb" class="relative z-30" hidden>
+                        <form role="search" @submit.prevent="aberta = true" @focusout="fecharAoSair"
+                            @keydown.esc="fecharBusca">
+                            <label
+                                class="flex h-[42px] w-24 items-center gap-1 min-[375px]:w-28 sm:w-[214px] sm:gap-2 rounded-lg border border-[#A8CFA9] bg-[#183D23] px-2 sm:px-3 focus-within:ring-2 focus-within:ring-[#A8CFA9]">
+                                <svg class="size-5 shrink-0 text-[#A8CFA9]" viewBox="0 0 20 20" fill="none"
+                                    aria-hidden="true">
+                                    <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.7" />
+                                    <path d="M13 13l5 5" stroke="currentColor" stroke-width="1.7"
+                                        stroke-linecap="round" />
+                                </svg>
+                                <input ref="campo" v-model="termo" type="text" role="searchbox" inputmode="search"
+                                    aria-label="Buscar no Floraweb" aria-controls="resultados-busca"
+                                    placeholder="Buscar" autocomplete="off"
+                                    class="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-sm text-[#E8F3E9] shadow-none outline-none placeholder:text-[#E8F3E9]"
+                                    @focus="aberta = true" @input="aberta = true">
+                            </label>
+                            <div id="resultados-busca" v-if="aberta && termo.trim()"
+                                class="absolute right-0 top-full mt-2 max-h-72 w-56 max-w-[calc(100vw-2rem)] overflow-auto sm:right-auto sm:left-0 sm:w-64 rounded-lg bg-[#FCF8E9] p-2 text-sm text-[#183D23] shadow-lg">
+                                <p class="sr-only" role="status">{{ resultados.length }} resultados</p>
+                                <ul v-if="resultados.length" aria-label="Resultados da busca">
+                                    <li v-for="item in resultados" :key="item[0]">
+                                        <a :href="item[1]"
+                                            class="block rounded px-3 py-2 hover:bg-[#D3EFD5] focus-visible:bg-[#D3EFD5]"
+                                            @click="aberta = false">{{ item[0] }}</a>
+                                    </li>
+                                </ul>
+                                <p v-else class="px-3 py-2">Nenhum resultado encontrado.</p>
+                            </div>
+                        </form>
+                    </div>
+                    <a href="perfil.html" aria-label="Meu perfil"
+                        class="btn btn-circle size-10 border border-[#A8CFA9] bg-[#183D23] p-0 shadow-none transition-colors hover:bg-[#285C35]">
+                        <img src="assets/usuario.svg" width="24" height="24" alt="">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main class="mx-auto max-w-7xl px-5 py-10 sm:px-8 lg:py-12">
+        <p class="text-sm sm:text-base"><a href="index.html" class="hover:underline">Flora Web</a> / Informações</p>
+        <h1 class="mt-8 text-4xl font-bold sm:text-5xl lg:text-[64px] lg:leading-tight">Informações</h1>
+        <p class="mt-4 text-lg lg:text-2xl">Consulte as orientações do projeto ou entre em contato com a equipe.</p>
+        <div class="mt-10 grid items-start gap-6 lg:mt-16 lg:grid-cols-[19rem_1fr] lg:gap-10">
+            <nav aria-label="Informações" class="rounded-2xl bg-[#E8F3E9] p-4">
+                <h2 class="mb-4 px-2 text-2xl font-bold">Nesta página</h2>
+                <ul class="menu grid w-full gap-2 p-0 text-base">
+                    <li><a href="#privacidade" class="rounded-lg px-4 py-3 hover:bg-[#D4E6D7] aria-[current=location]:bg-[#285C35] aria-[current=location]:text-white">Privacidade</a></li>
+                    <li><a href="#termos-de-uso" class="rounded-lg px-4 py-3 hover:bg-[#D4E6D7] aria-[current=location]:bg-[#285C35] aria-[current=location]:text-white">Termos de uso</a></li>
+                    <li><a href="#acessibilidade" class="rounded-lg px-4 py-3 hover:bg-[#D4E6D7] aria-[current=location]:bg-[#285C35] aria-[current=location]:text-white">Acessibilidade</a></li>
+                    <li><a href="#contato" class="rounded-lg px-4 py-3 hover:bg-[#D4E6D7] aria-[current=location]:bg-[#285C35] aria-[current=location]:text-white">Contato</a></li>
+                </ul>
+            </nav>
+            <div>
+                <section data-secao="privacidade" aria-label="Privacidade">
+                    <h2 class="text-3xl font-bold">Privacidade</h2>
+                    <p class="mt-2 mb-5 text-lg">Como cuidar dos seus dados ao participar do Flora Web.</p>
+            <div class="grid gap-4">
+                <section class="card gap-4 rounded-2xl bg-[#FFFDF6] p-6 lg:min-h-36">
+                    <h3 class="text-xl font-bold lg:text-2xl">Registros no navegador</h3>
+                    <p class="text-base leading-relaxed lg:text-xl">Os locais cadastrados na demonstração ficam no navegador usado para o registro. Em computadores compartilhados, outras pessoas podem consultar esses dados.</p>
+                </section>
+                <section class="card gap-4 rounded-2xl bg-[#FFFDF6] p-6 lg:min-h-36">
+                    <h3 class="text-xl font-bold lg:text-2xl">Ao compartilhar um local</h3>
+                    <p class="text-base leading-relaxed lg:text-xl">Descreva a condição do espaço público. Evite incluir nomes, telefones ou informações que identifiquem moradores.</p>
+                </section>
+                <section class="card gap-4 rounded-2xl bg-[#FFFDF6] p-6 lg:min-h-36">
+                    <h3 class="text-xl font-bold lg:text-2xl">Remover registros locais</h3>
+                    <p class="text-base leading-relaxed lg:text-xl">Nas configurações do navegador, procure os dados de sites e selecione o Flora Web. Limpar esses dados também apaga os registros locais.</p>
+                </section>
+            </div>
+                </section>
+                <section data-secao="termos-de-uso" aria-label="Termos de uso">
+                    <h2 class="text-3xl font-bold">Termos de uso</h2>
+                    <p class="mt-2 mb-5 text-lg">Orientações para participar do mapa e do fórum do bairro.</p>
+            <div class="grid gap-4">
+                <section class="card gap-4 rounded-2xl bg-[#FFFDF6] p-6 lg:min-h-36">
+                    <h3 class="text-xl font-bold lg:text-2xl">Contribuições no mapa</h3>
+                    <p class="text-base leading-relaxed lg:text-xl">Ao registrar um ponto, descreva o que observou. Indique se o local precisa de avaliação, plantio ou acompanhamento.</p>
+                </section>
+                <section class="card gap-4 rounded-2xl bg-[#FFFDF6] p-6 lg:min-h-36">
+                    <h3 class="text-xl font-bold lg:text-2xl">Convivência no fórum</h3>
+                    <p class="text-base leading-relaxed lg:text-xl">Respeite os moradores. Ao compartilhar fotos ou textos de terceiros, peça autorização e identifique a autoria.</p>
+                </section>
+                <section class="card gap-4 rounded-2xl bg-[#FFFDF6] p-6 lg:min-h-36">
+                    <h3 class="text-xl font-bold lg:text-2xl">Intervenções no bairro</h3>
+                    <p class="text-base leading-relaxed lg:text-xl">Antes de plantar ou podar em espaços públicos, consulte o órgão municipal responsável.</p>
+                </section>
+            </div>
+                </section>
+                <section data-secao="acessibilidade" aria-label="Acessibilidade">
+                    <h2 class="text-3xl font-bold">Acessibilidade</h2>
+                    <p class="mt-2 mb-5 text-lg">Recursos para navegar, ler e relatar dificuldades.</p>
+            <div class="grid gap-4">
+                <section class="card gap-4 rounded-2xl bg-[#FFFDF6] p-6 lg:min-h-36">
+                    <h3 class="text-xl font-bold lg:text-2xl">Navegação pelo teclado</h3>
+                    <p class="text-base leading-relaxed lg:text-xl">Use Tab para avançar entre controles, Shift + Tab para voltar e Enter para abrir um link.</p>
+                </section>
+                <section class="card gap-4 rounded-2xl bg-[#FFFDF6] p-6 lg:min-h-36">
+                    <h3 class="text-xl font-bold lg:text-2xl">Ampliação de texto</h3>
+                    <p class="text-base leading-relaxed lg:text-xl">Ajuste o zoom pelo menu do navegador. No computador, Ctrl e + ampliam a página e Ctrl e 0 restauram o tamanho original.</p>
+                </section>
+                <section class="card gap-4 rounded-2xl bg-[#FFFDF6] p-6 lg:min-h-36">
+                    <h3 class="text-xl font-bold lg:text-2xl">Encontrou uma barreira?</h3>
+                    <p class="text-base leading-relaxed lg:text-xl">Na página <a class="link" href="#contato">Contato</a>, descreva o dispositivo, a página e a ação que tentou realizar.</p>
+                </section>
+            </div>
+                </section>
+                <section data-secao="contato" aria-label="Contato">
+                    <h2 class="text-3xl font-bold">Contato</h2>
+                    <p class="mt-2 mb-5 text-lg">Envie dúvidas e sugestões à equipe do Flora Web.</p>
+            <form id="form-contato" class="grid gap-4">
+                <div class="card gap-4 rounded-2xl bg-[#FFFDF6] p-6 lg:min-h-36">
+                    <label for="email" class="text-xl font-bold lg:text-2xl">Seu e-mail</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required placeholder="voce@exemplo.com" class="input w-full rounded-lg border-[#A3B7A5] bg-white text-base">
+                </div>
+                <div class="card gap-4 rounded-2xl bg-[#FFFDF6] p-6 lg:min-h-36">
+                    <label for="assunto" class="text-xl font-bold lg:text-2xl">Assunto</label>
+                    <select id="assunto" name="assunto" required class="select w-full rounded-lg border-[#A3B7A5] bg-white text-base">
+                        <option value="" disabled selected>Selecione o assunto da mensagem</option>
+                        <option>Dúvida sobre o projeto</option>
+                        <option>Dados do mapa</option>
+                        <option>Acessibilidade</option>
+                        <option>Sugestão</option>
+                    </select>
+                </div>
+                <div class="card gap-4 rounded-2xl bg-[#FFFDF6] p-6 lg:min-h-36">
+                    <label for="mensagem" class="text-xl font-bold lg:text-2xl">Mensagem</label>
+                    <textarea id="mensagem" name="mensagem" required rows="4" placeholder="Escreva sua dúvida ou sugestão." class="textarea w-full rounded-lg border-[#A3B7A5] bg-white text-base"></textarea>
+                </div>
+                <button class="btn justify-self-start border-0 bg-[#285C35] px-6 text-white hover:bg-[#183D23]" type="submit">Enviar mensagem</button>
+                <p id="retorno" role="status" class="text-sm"></p>
+            </form>
+                </section>
+            </div>
+        </div>
+    </main>
+    <footer id="rodape" class="bg-[url(assets/textura-jardim.png)] bg-[#132E29] px-4 py-8 text-white sm:px-6 sm:py-10">
+        <div class="mx-auto max-w-7xl">
+            <div class="grid gap-8 lg:grid-cols-3">
+                <div>
+                    <a href="index.html" class="flex items-center gap-3 text-3xl font-semibold"><img src="assets/marca.png" width="960" height="185" alt="Floraweb" class="block h-auto max-w-full w-[190px] sm:w-[220px]"></a>
+                    <p class="mt-4 max-w-xs text-sm text-[#E8F3E9]">Arborização e participação comunitária no Potengi,
+                        em Natal.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-5 text-sm sm:grid-cols-4 sm:gap-6 lg:col-span-2">
+                    <div class="grid content-start gap-3">
+                        <h2 class="font-bold">Plataforma</h2><a class="link link-hover" href="index.html">Início</a><a
+                            class="link link-hover" href="mapa.html">Mapa interativo</a><a class="link link-hover"
+                            href="especies.html">Espécies</a><a class="link link-hover" href="gestao.html">Gestão</a>
+                    </div>
+                    <div class="grid content-start gap-3">
+                        <h2 class="font-bold">Comunidade</h2><a class="link link-hover" href="forum.html">Fórum</a><a
+                            class="link link-hover" href="mapa.html">Registrar local</a><a class="link link-hover"
+                            href="index.html#participacao">Participar</a><a class="link link-hover" href="perfil.html">Minha
+                            conta</a>
+                    </div>
+                    <div class="grid content-start gap-3">
+                        <h2 class="font-bold">Institucional</h2><a class="link link-hover" href="sobre.html">Sobre o
+                            projeto</a><a class="link link-hover" href="institucional.html">Objetivos</a><a class="link link-hover" href="institucional.html">Metodologia</a><a class="link link-hover" href="institucional.html">Fontes de dados</a>
+                    </div>
+                    <div class="grid content-start gap-3">
+                        <h2 class="font-bold">Informações</h2><a class="link link-hover" href="informacoes.html">Privacidade</a><a class="link link-hover" href="informacoes.html">Termos de
+                            uso</a><a class="link link-hover" href="informacoes.html">Acessibilidade</a><a class="link link-hover" href="informacoes.html">Contato</a>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-12 border-[#A7ACB4]">
+            <div
+                class="mt-6 flex flex-col gap-3 text-sm sm:flex-row sm:flex-wrap sm:justify-between hover:text-[#A8CFA9]">
+                <p>© 2026 Flora Web</p>
+                <p>Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte</p>
+                <p>Natal, RN</p>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/js/busca.js"></script>
+
+    <script>
+        const secoes = [...document.querySelectorAll('[data-secao]')];
+        const links = document.querySelectorAll('main nav a[href^="#"]');
+
+        function mostrarSecao() {
+            const destino = location.hash.slice(1);
+            const ativa = secoes.find(secao => secao.dataset.secao === destino) || secoes[0];
+            for (const secao of secoes) secao.hidden = secao !== ativa;
+            for (const link of links) {
+                if (link.hash === '#' + ativa.dataset.secao) link.setAttribute('aria-current', 'location');
+                else link.removeAttribute('aria-current');
+            }
+            document.title = ativa.getAttribute('aria-label') + ' | Informações | Flora Web';
+        }
+
+        window.addEventListener('hashchange', mostrarSecao);
+        mostrarSecao();
+
+        document.getElementById('form-contato').addEventListener('submit', function (evento) {
+            evento.preventDefault();
+            document.getElementById('retorno').textContent =
+                'Formulário demonstrativo. O envio estará disponível quando a equipe conectar o canal de contato.';
+        });
+    </script>
+</body>
+</html>

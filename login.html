@@ -1,7 +1,8 @@
-
 <!doctype html>
 <html lang="pt-BR" data-theme="light">
+
 <head>
+  <link rel="icon" href="assets/favicon.ico">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Entrar | Flora Web</title>
@@ -10,15 +11,19 @@
   <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap"
+    rel="stylesheet">
 </head>
+
 <body class="bg-[#FAF4E6] font-['Inter',sans-serif] text-[#183D23]">
   <main id="app" class="grid min-h-screen lg:grid-cols-2">
     <aside aria-labelledby="titulo-apresentacao"
       class="flex items-center bg-[#042222] bg-[url(assets/textura-jardim.png)] bg-repeat px-6 py-8 text-[#F5F6E7] sm:px-10 lg:px-12 lg:py-12">
       <div class="mx-auto w-full max-w-xl">
         <a href="index.html" class="inline-block">
-          <img src="assets/marca.png" width="960" height="185" alt="Floraweb — Início" class="block h-auto max-w-full w-[148px] min-[375px]:w-[164px] sm:w-[210px]">
+          <img src="assets/marca.png" width="960" height="185" alt="Floraweb — Início"
+            class="block h-auto max-w-full w-[148px] min-[375px]:w-[164px] sm:w-[210px]">
         </a>
 
         <p class="mt-7 font-semibold text-[#A8CFA9] lg:mt-10">Bem-vindo ao Floraweb</p>
@@ -82,11 +87,10 @@
       </div>
     </section>
   </main>
+  <script src="assets/js/sessao.js"></script>
   <script>
     const chaveEmail = 'floraweb-email-lembrado';
     const chaveContas = 'floraweb.contas.v1';
-    const chaveSessao = 'floraweb.sessao.v1';
-    const DURACAO_SESSAO_LEMBRADA = 7 * 24 * 60 * 60 * 1000;
 
     function base64ParaBytes(base64) {
       const binario = atob(base64);
@@ -142,21 +146,6 @@
       return diferenca === 0;
     }
 
-    function salvarSessao(email, lembrar) {
-      const agora = Date.now();
-      const sessao = {
-        versao: 2,
-        email,
-        lembrar,
-        criadaEm: agora,
-        expiraEm: lembrar ? agora + DURACAO_SESSAO_LEMBRADA : null
-      };
-
-      localStorage.removeItem(chaveSessao);
-      sessionStorage.removeItem(chaveSessao);
-      const armazenamento = lembrar ? localStorage : sessionStorage;
-      armazenamento.setItem(chaveSessao, JSON.stringify(sessao));
-    }
 
     Vue.createApp({
       data() {
@@ -210,7 +199,7 @@
               localStorage.removeItem(chaveEmail);
             }
 
-            salvarSessao(email, this.lembrar);
+            FloraSessao.salvar(email, this.lembrar);
             window.location.href = 'perfil.html';
           } catch (erro) {
             if (erro && erro.message === 'CRIPTOGRAFIA_INDISPONIVEL') {
@@ -225,5 +214,6 @@
       }
     }).mount('#app');
   </script>
-  </body>
+</body>
+
 </html>
