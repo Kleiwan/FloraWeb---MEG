@@ -132,11 +132,11 @@
         <section id="panorama" aria-label="Panorama do Potengi" class="relative overflow-clip" hidden>
             <span id="diagnostico" class="absolute top-0"></span>
             <div ref="trilho"
-                class="lg:flex lg:transition-transform lg:duration-500 lg:ease-in-out motion-reduce:transition-none"
+                class="grid lg:flex lg:transition-transform lg:duration-500 lg:ease-in-out motion-reduce:transition-none"
                 :class="['lg:translate-x-0', 'lg:-translate-x-full', 'lg:-translate-x-[200%]'][pagina]">
                 <article v-for="(conteudo, painel) in paineis" :key="conteudo.titulo" :inert="pagina !== painel"
-                    class="relative isolate w-full shrink-0 items-center overflow-hidden bg-[url(assets/textura-jardim.png)]"
-                    :class="[coresPaineis[painel], pagina === painel ? 'flex' : 'hidden lg:flex']">
+                    class="relative isolate col-start-1 row-start-1 flex w-full shrink-0 items-center overflow-hidden bg-[url(assets/textura-jardim.png)]"
+                    :class="[coresPaineis[painel], pagina === painel ? 'visible' : 'invisible lg:visible']">
                     <img v-if="painel === 1" src="assets/jardim-potengi.svg" alt=""
                         class="pointer-events-none absolute right-0 bottom-0 -z-10 hidden w-[57%] lg:block">
                     <svg v-if="painel === 1"
@@ -147,7 +147,7 @@
                     <div v-if="painel === 1"
                         class="pointer-events-none absolute inset-0 -z-10 hidden bg-[url(assets/textura-jardim.png)] lg:block">
                     </div>
-                    <div class="mx-auto grid w-full min-w-0 max-w-7xl gap-6 px-4 py-10 sm:gap-8 sm:px-6 sm:py-12 lg:grid-cols-2 lg:items-center lg:px-8 lg:py-18"
+                    <div class="mx-auto grid w-full min-w-0 max-w-7xl gap-6 px-4 pt-10 pb-24 sm:gap-8 sm:px-6 sm:pt-12 sm:pb-28 lg:grid-cols-2 lg:items-center lg:px-8 lg:pt-18 lg:pb-32"
                         :class="painel === 0 ? 'lg:gap-8' : 'lg:gap-16'">
                         <div
                             :class="painel === 0 ? 'text-[#183D23]' : painel === 1 ? 'text-[#183D23] xl:-translate-x-4 lg:pr-8 xl:pr-[6vw] lg:text-[#F5F2EA]' : 'text-[#F5F2EA]'">
@@ -158,7 +158,7 @@
                                 :class="painel === 0 ? 'font-semibold lg:text-5xl' : 'font-bold lg:text-4xl'">{{
                                 conteudo.titulo }}</h2>
                             <p class="mt-3 text-sm sm:text-base" :class="{ 'text-[#5F656D]': painel === 0 }">{{
-                                conteudo.descricao }}</p>
+                                conteudo.descricao }} <a class="underline" href="https://periodicos.uem.br/ojs/index.php/BolGeogr/article/view/58644">Consultar artigo</a></p>
                             <div class="mt-5 grid grid-cols-2 sm:mt-6"
                                 :class="painel === 0 ? 'max-w-lg gap-2 sm:gap-4' : 'gap-2 sm:gap-3'">
                                 <div v-for="(dado, indice) in conteudo.dados" :key="dado[1]"
@@ -172,25 +172,13 @@
                                         dado[1] }}</p>
                                 </div>
                             </div>
-                            <nav aria-label="Navegação do painel"
-                                class="mt-6 grid grid-cols-[1fr_repeat(3,2rem)_1fr] items-center gap-1 sm:flex sm:flex-wrap sm:gap-2">
-                                <button type="button" @click="abrirPainel(painel - 1)" :disabled="painel === 0"
-                                    class="btn h-10 min-h-0 rounded-full border-0 bg-[#285C35] px-2 text-xs text-white shadow-none sm:h-12 sm:px-4 sm:text-sm">Anterior</button>
-                                <button v-for="(_, indice) in paineis" :key="indice" type="button"
-                                    @click="abrirPainel(indice)" :aria-label="'Painel ' + (indice + 1)"
-                                    :aria-current="painel === indice ? 'true' : undefined"
-                                    class="btn btn-circle size-8 min-h-0 border-0 text-xs shadow-none sm:size-10 sm:text-sm lg:size-12"
-                                    :class="painel === indice ? 'bg-[#593A25] text-white' : 'bg-[#F7EDE3] text-[#593A25]'">{{
-                                    indice + 1 }}</button>
-                                <button type="button" @click="abrirPainel(painel + 1)"
-                                    :disabled="painel === paineis.length - 1"
-                                    class="btn h-10 min-h-0 rounded-full border-0 bg-[#285C35] px-2 text-xs text-white shadow-none sm:h-12 sm:px-4 sm:text-sm">Próximo</button>
-                            </nav>
+
                         </div>
                         <img v-if="painel === 0" :src="conteudo.imagem" :alt="conteudo.alt"
                             class="mx-auto w-full max-w-lg object-contain lg:h-128 lg:max-w-none">
                         <img v-else-if="painel === 1" src="assets/cobertura-vegetal.svg" width="500" height="374"
                             alt="Cobertura vegetal em seis bairros de Natal, segundo imagens de satélite de 2013. Ponta Negra: 39,2%. Redinha: 37,7%. Pajuçara: 27,1%. Potengi: 19,9%. Salinas: 16,1%. Alecrim: 8,1%."
+                            alt="Cobertura vegetal por bairro, com imagens de 2012 e 2013. Ponta Negra: 39,2%, barra de referência. Redinha: 37,7%. Pajuçara: 27,1%. Potengi: 19,9%. Salinas: 16,1%. Alecrim: 8,1%."
                             class="mx-auto h-auto w-full max-w-lg lg:mb-10 lg:max-w-none lg:pl-6">
                         <div v-else>
                             <figure
@@ -214,6 +202,22 @@
                         </div>
                     </div>
                 </article>
+            </div>
+            <div class="absolute inset-x-0 bottom-6 mx-auto max-w-7xl px-4 sm:bottom-8 sm:px-6 lg:bottom-14 lg:px-8">
+<nav aria-label="Navegação do panorama"
+                                class="grid grid-cols-[1fr_repeat(3,2rem)_1fr] items-center gap-1 sm:flex sm:flex-wrap sm:gap-2">
+                                <button type="button" @click="abrirPainel(pagina - 1)" :disabled="pagina === 0"
+                                    class="btn h-10 min-h-0 rounded-full border-0 bg-[#285C35] px-2 text-xs text-white shadow-none sm:h-12 sm:px-4 sm:text-sm">Anterior</button>
+                                <button v-for="(_, indice) in paineis" :key="indice" type="button"
+                                    @click="abrirPainel(indice)" :aria-label="'Painel ' + (indice + 1)"
+                                    :aria-current="pagina === indice ? 'true' : undefined"
+                                    class="btn btn-circle size-8 min-h-0 border-0 text-xs shadow-none sm:size-10 sm:text-sm lg:size-12"
+                                    :class="pagina === indice ? 'bg-[#593A25] text-white' : 'bg-[#F7EDE3] text-[#593A25]'">{{
+                                    indice + 1 }}</button>
+                                <button type="button" @click="abrirPainel(pagina + 1)"
+                                    v-if="pagina < paineis.length - 1"
+                                    class="btn h-10 min-h-0 rounded-full border-0 bg-[#285C35] px-2 text-xs text-white shadow-none sm:h-12 sm:px-4 sm:text-sm">Próximo</button>
+                            </nav>
             </div>
         </section>
 
@@ -537,10 +541,10 @@
                 },
                 abrirPainel(indice) {
                     if (indice === this.pagina || indice < 0 || indice >= this.paineis.length) return;
-                    const focoNoPanorama = this.$refs.trilho.contains(document.activeElement);
+                    const focoNoPanorama = document.activeElement?.closest('nav[aria-label="Navegação do panorama"]');
                     this.pagina = indice;
                     if (focoNoPanorama) {
-                        this.$nextTick(() => this.$refs.trilho.querySelector('article:not([inert]) [aria-current="true"]')?.focus({ preventScroll: true }));
+                        this.$nextTick(() => document.querySelector('#panorama nav [aria-current="true"]')?.focus({ preventScroll: true }));
                     }
                 }
             }
