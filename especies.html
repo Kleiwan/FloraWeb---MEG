@@ -16,7 +16,7 @@
     <header class="bg-[#183D23] text-white">
     <div class="navbar mx-auto min-h-0 xl:min-h-[110px] max-w-[1216px] flex-wrap items-center justify-between gap-3 px-4 py-4 xl:gap-6 xl:px-0">
         <a href="index.html" class="shrink-0">
-            <img src="assets/Marca.png" width="166" height="29" alt="Floraweb">
+            <img src="assets/marca.png" width="166" height="29" alt="Floraweb">
         </a>
     <div class="contents xl:flex xl:items-center xl:gap-16">
             <nav aria-label="Navegação principal" class="order-last w-full xl:order-none xl:w-auto">
@@ -50,7 +50,7 @@
             <div class="flex items-center gap-2 sm:gap-4">
                 <button type="button" @click="focarBusca" aria-label="Buscar"
                     class="btn h-[42px] w-10 justify-center sm:w-[214px] sm:justify-start gap-2 rounded-lg border border-[#A8CFA9] bg-[#183D23] px-3 text-sm font-normal text-[#E8F3E9] shadow-none transition-colors hover:bg-[#285C35] hover:text-white">
-                    <img src="assets/Lupa.png" width="20" height="20" alt="">
+                    <img src="assets/lupa.png" width="20" height="20" alt="">
                     <span class="hidden sm:inline">Buscar</span>
                 </button>
                 <a href="perfil.html" aria-label="Meu perfil"
@@ -83,7 +83,7 @@
                 <input id="busca-especie" ref="campoBusca" v-model="busca" type="search" placeholder="Buscar espécie"
                     class="input h-12 w-full sm:h-14 rounded-lg border-[#778D7D] bg-white pr-12 pl-5 text-sm text-[#285C35] placeholder:text-[#285C35]">
 
-                <img src="assets/Lupa.png" width="20" height="20" alt="" class="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2">
+                <img src="assets/lupa.png" width="20" height="20" alt="" class="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2">
             </div>
 
             <div v-for="filtro in filtros" :key="filtro.id" class="relative">
