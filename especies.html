@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Floraweb</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-white font-['Inter',sans-serif] text-[#173D23]">
+    <div id="especies-app" hidden>
+    <header class="bg-[#183D23] text-white">
+    <div class="navbar mx-auto min-h-0 xl:min-h-[110px] max-w-[1216px] flex-wrap items-center justify-between gap-3 px-4 py-4 xl:gap-6 xl:px-0">
+        <a href="index.html" class="shrink-0">
+            <img src="assets/Marca.png" width="166" height="29" alt="Floraweb">
+        </a>
+    <div class="contents xl:flex xl:items-center xl:gap-16">
+            <nav aria-label="Navegação principal" class="order-last w-full xl:order-none xl:w-auto">
+                <ul class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm sm:gap-x-6 xl:gap-14 xl:text-base">
+                    <li>
+                        <a href="index.html"
+                            class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">
+                            Início
+                        </a>
+                    </li>
+                    <li>
+                        <a href="mapa.html"
+                            class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">
+                            Explorar
+                        </a>
+                    </li>
+                    <li>
+                        <a href="gestao.html"
+                            class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">
+                            Arborização
+                        </a>
+                    </li>
+                    <li>
+                        <a href="forum.html"
+                            class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">
+                            Comunidade
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="flex items-center gap-2 sm:gap-4">
+                <button type="button" @click="focarBusca" aria-label="Buscar"
+                    class="btn h-[42px] w-10 justify-center sm:w-[214px] sm:justify-start gap-2 rounded-lg border border-[#A8CFA9] bg-[#183D23] px-3 text-sm font-normal text-[#E8F3E9] shadow-none transition-colors hover:bg-[#285C35] hover:text-white">
+                    <img src="assets/Lupa.png" width="20" height="20" alt="">
+                    <span class="hidden sm:inline">Buscar</span>
+                </button>
+                <a href="perfil.html" aria-label="Meu perfil"
+                    class="btn btn-circle size-10 border border-[#A8CFA9] bg-[#183D23] p-0 shadow-none transition-colors hover:bg-[#285C35]">
+                    <img src="assets/Perfil.png" width="24" height="24" alt="">
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+    <main class="mx-auto max-w-7xl px-4 pt-8 pb-12 sm:px-6 lg:px-10 lg:pt-12 lg:pb-20">
+        <nav aria-label="Localização" class="text-sm font-semibold text-[#777777] sm:text-base">
+            <a href="index.html" class="hover:text-[#285C35]">Início</a> /
+            <span aria-current="page">Espécies</span>
+        </nav>
+        <h1 class="font-['Manrope',sans-serif] text-2xl leading-tight font-semibold text-[#173D23] sm:text-4xl lg:text-5xl">Recomendação de espécies</h1>
+
+        <p class="mt-3 text-sm font-semibold text-[#777777] sm:text-lg">Conheça espécies adequadas à arborização urbana.</p>
+
+        <div class="mt-7 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-[#F7EDE3] px-4 py-3 sm:px-6">
+            <p class="text-lg font-bold text-[#593A25]">Qual árvore plantar?</p>
+            <button type="button" @click="abrirGuia" class="btn w-full rounded border-0 bg-[#285C35] px-7 font-semibold text-[#E8F3E9] shadow-none hover:bg-[#183D23] sm:w-auto">
+                Encontrar espécies
+            </button>
+        </div>
+
+        <div class="mt-5 grid gap-3 sm:mt-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+            <div class="relative">
+                <label for="busca-especie" class="sr-only">Buscar espécie</label>
+                <input id="busca-especie" ref="campoBusca" v-model="busca" type="search" placeholder="Buscar espécie"
+                    class="input h-12 w-full sm:h-14 rounded-lg border-[#778D7D] bg-white pr-12 pl-5 text-sm text-[#285C35] placeholder:text-[#285C35]">
+
+                <img src="assets/Lupa.png" width="20" height="20" alt="" class="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2">
+            </div>
+
+            <div v-for="filtro in filtros" :key="filtro.id" class="relative">
+                <label :for="filtro.id" class="sr-only">{{ filtro.rotulo }}</label>
+                <select :id="filtro.id" v-model="selecionados[filtro.id]"
+                    class="h-12 w-full sm:h-14 appearance-none rounded-lg border border-[#778D7D] bg-white pr-10 pl-5 text-sm text-[#285C35]">
+                    <option value="">{{ filtro.rotulo }}</option>
+                    <option v-for="opcao in filtro.opcoes" :key="opcao" :value="opcao">{{ opcao }}</option>
+                </select>
+                <img src="assets/seta-filtro.svg" alt="" class="pointer-events-none absolute top-1/2 right-5 -translate-y-1/2">
+            </div>
+        </div>
+
+        <p class="mt-6 mb-5 text-xs font-medium" aria-live="polite">
+            Catálogo de espécies · {{ especiesVisiveis.length }} de {{ especies.length }} exemplos
+        </p>
+
+        <div class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-5">
+            <button v-for="especie in especiesVisiveis" :key="especie.id" type="button"
+                @click="abrirFicha(especie)" aria-haspopup="dialog" :aria-label="'Abrir ficha de ' + especie.nome"
+                class="card group flex h-full min-w-0 cursor-pointer items-stretch gap-2 rounded-lg bg-[#F7FAF6] p-2 pb-3 sm:gap-3 sm:p-3 sm:pb-4 text-left transition-colors hover:bg-[#E8F3E9] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#367A46]">
+                <span class="block overflow-hidden rounded-xl">
+                    <img :src="'assets/' + especie.id + '.jpg'" alt="" class="h-28 w-full object-cover sm:h-40 motion-safe:transition-transform motion-safe:duration-200 group-hover:scale-105 group-focus-visible:scale-105">
+                </span>
+                <span class="block break-words text-base font-semibold sm:text-xl" :class="['ipe-amarelo', 'aroeira', 'jatoba'].includes(especie.id) ? 'text-[#593A25]' : 'text-[#173D23]'">{{ especie.nome }}</span>
+                <span class="block break-words text-sm text-[#285C35] sm:text-base">{{ especie.cientifico }}</span>
+                <span class="block break-words text-xs font-medium text-[#754825] sm:text-sm">{{ especie.resumo }}</span>
+            </button>
+        </div>
+        <p v-if="!especiesVisiveis.length" role="status" class="rounded-lg border border-[#CBDACD] p-5 text-[#52665A]">Nenhuma espécie encontrada com esses filtros.</p>
+
+        <dialog ref="dialogo" aria-labelledby="titulo-dialogo" class="modal" @close="limparDialogo">
+            <div class="modal-box w-[calc(100%_-_2rem)] max-h-[90dvh] overflow-y-auto bg-white p-4 sm:w-11/12 sm:p-9" :class="especieAberta ? 'max-w-4xl' : 'max-w-xl'">
+                <template v-if="especieAberta">
+                    <form method="dialog" class="mb-3 flex justify-end">
+                        <button type="submit" aria-label="Fechar ficha" class="btn btn-ghost btn-square">
+                            <img src="assets/fechar.svg" width="24" height="24" alt="">
+                        </button>
+                    </form>
+                    <div class="grid items-center gap-4 md:grid-cols-5 md:gap-8">
+                        <div class="overflow-hidden rounded-2xl bg-[#F7EDE3] md:col-span-2">
+                            <img :src="'assets/' + especieAberta.id + '.jpg'" :alt="especieAberta.nome"
+                                class="h-44 w-full object-cover sm:h-56 md:h-80">
+                        </div>
+                        <div class="md:col-span-3">
+                            <p class="font-semibold text-[#285C35]">Ficha de espécie</p>
+                            <h2 id="titulo-dialogo" class="font-['Manrope',sans-serif] text-2xl font-bold sm:text-4xl">{{ especieAberta.nome }}</h2>
+                            <p class="text-lg font-medium text-[#593A25]">{{ especieAberta.cientifico }}</p>
+                            <dl class="mt-4 grid gap-2 sm:mt-7">
+                                <div class="grid grid-cols-2 gap-2 break-words">
+                                    <dt>Origem</dt>
+                                    <dd class="text-sm font-semibold">{{ especieAberta.origem[0] }}</dd>
+                                </div>
+                                <div v-for="(valor, chave) in especieAberta.ficha" :key="chave" class="grid grid-cols-2 gap-2 break-words">
+                                    <dt>{{ chave }}</dt>
+                                    <dd class="text-sm font-semibold">{{ valor }}</dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </div>
+                    <img src="assets/divisor-ficha.svg" alt="" class="my-5 block max-w-full sm:my-7">
+                    <h3 class="text-2xl font-bold">Sobre a espécie</h3>
+                    <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#5F656D]">{{ especieAberta.descricao }}</p>
+                </template>
+                <template v-else-if="guiaAberto">
+                    <p class="text-sm font-semibold text-[#593A25]">Recomendação de espécies</p>
+                    <h2 id="titulo-dialogo" class="mt-4 font-['Manrope',sans-serif] text-2xl font-semibold sm:text-3xl">Antes de escolher</h2>
+                    <p class="mt-4 text-base text-[#285C35] sm:text-lg">Observe o espaço disponível, a presença de fiação e a incidência de sol. Abra uma ficha do catálogo para consultar a identificação da espécie.</p>
+                    <form method="dialog">
+                        <button type="submit" class="btn mt-5 w-full sm:w-auto rounded-lg border-0 bg-[#285C35] text-[#E8F3E9] shadow-none hover:bg-[#183D23]">Voltar ao catálogo</button>
+                    </form>
+                </template>
+            </div>
+            <form method="dialog" class="modal-backdrop">
+                <button type="submit" aria-label="Fechar janela">Fechar</button>
+            </form>
+        </dialog>
+    </main>
+    </div>
+
+    <footer class="min-h-[420px] bg-[#212121] px-6 pt-[44px] pb-[41px] text-white">
+        <div class="mx-auto max-w-[1200px]">
+            <div class="grid gap-8 lg:grid-cols-[331px_1fr] lg:gap-12 xl:gap-[77px]">
+                <div>
+                    <div class="flex items-center gap-[10px]">
+                        <img src="assets/folha-floraweb.svg" width="50" height="50" alt="">
+                        <p class="font-['Manrope',sans-serif] text-[32px] leading-[1.2] font-semibold [font-feature-settings:'salt'_1]">Floraweb</p>
+                    </div>
+                    <p class="mt-[22px] max-w-[306px] text-[14px] leading-[1.4] text-[#E8F3E9]">
+                        Arborização e participação comunitária no Potengi, em Natal.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-6 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 xl:gap-[65px]">
+                    <section>
+                        <h2 class="text-[18px] leading-[1.4] font-bold">Plataforma</h2>
+                        <ul class="mt-[18px] grid gap-[18px] text-[14px] leading-[1.4]">
+                            <li><a href="index.html" class="transition-colors hover:text-[#A8CFA9]">Início</a></li>
+                            <li><a href="mapa.html" class="transition-colors hover:text-[#A8CFA9]">Mapa interativo</a></li>
+                            <li><a href="especies.html" class="transition-colors hover:text-[#A8CFA9]">Espécies</a></li>
+                            <li><a href="gestao.html" class="transition-colors hover:text-[#A8CFA9]">Gestão</a></li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h2 class="text-[18px] leading-[1.4] font-bold">Comunidade</h2>
+                        <ul class="mt-[18px] grid gap-[18px] text-[14px] leading-[1.4]">
+                            <li><a href="forum.html" class="transition-colors hover:text-[#A8CFA9]">Fórum</a></li>
+                            <li><span class="transition-colors hover:text-[#A8CFA9]">Registrar local</span></li>
+                            <li><a href="cadastro.html" class="transition-colors hover:text-[#A8CFA9]">Participar</a></li>
+                            <li><a href="perfil.html" class="transition-colors hover:text-[#A8CFA9]">Minha conta</a></li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h2 class="text-[18px] leading-[1.4] font-bold">Institucional</h2>
+                        <ul class="mt-[18px] grid gap-[18px] text-[14px] leading-[1.4]">
+                            <li><span class="transition-colors hover:text-[#A8CFA9]">Sobre o projeto</span></li>
+                            <li><span class="transition-colors hover:text-[#A8CFA9]">Objetivos</span></li>
+                            <li><span class="transition-colors hover:text-[#A8CFA9]">Metodologia</span></li>
+                            <li><span class="transition-colors hover:text-[#A8CFA9]">Fontes de dados</span></li>
+                        </ul>
+                    </section>
+                    <section>
+                        <h2 class="text-[18px] leading-[1.4] font-bold">Informações</h2>
+                        <ul class="mt-[18px] grid gap-[18px] text-[14px] leading-[1.4]">
+                            <li><span class="transition-colors hover:text-[#A8CFA9]">Privacidade</span></li>
+                            <li><span class="transition-colors hover:text-[#A8CFA9]">Termos de uso</span></li>
+                            <li><span class="transition-colors hover:text-[#A8CFA9]">Acessibilidade</span></li>
+                            <li><span class="transition-colors hover:text-[#A8CFA9]">Contato</span></li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+
+            <img src="assets/divisor-rodape.svg" width="1200" height="1" alt="" class="mt-14 block max-w-full lg:mt-[109px]">
+            <div class="mt-7 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between text-[14px] leading-[1.4]">
+                <p>© 2026 Flora Web</p>
+                <p>Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte</p>
+                <p>Natal, RN</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        Vue.createApp({
+            data() {
+                return {
+                    busca: '',
+                    especieAberta: null,
+                    guiaAberto: false,
+                    selecionados: { porte: '', origem: '', ambiente: '' },
+                    filtros: [
+                        { id: 'porte', rotulo: 'Porte', opcoes: ['Pequeno', 'Médio', 'Grande', 'Variável'] },
+                        { id: 'origem', rotulo: 'Origem', opcoes: ['Nativa', 'Estrangeira'] },
+                        { id: 'ambiente', rotulo: 'Ambiente', opcoes: ['Áreas abertas', 'Jardins e pomares', 'Praças e parques', 'Canteiros largos', 'Requer identificação'] }
+                    ],
+                    especies: [
+                        {"id": "pitangueira", "nome": "Pitangueira", "cientifico": "Eugenia uniflora", "resumo": "Pequeno a médio · frutífera", "ficha": {"Porte": "Pequeno a médio", "Luminosidade": "Sol / meia-sombra", "Solo": "Bem drenado", "Ambiente": "Áreas abertas, jardins e pomares"}, "porte": ["Pequeno", "Médio"], "origem": ["Nativa"], "ambiente": ["Áreas abertas", "Jardins e pomares"], "descricao": "A pitangueira é uma frutífera nativa do Brasil, conhecida pelos frutos pequenos e sulcados. Seu porte é pequeno a médio, o que ajuda no planejamento de jardins e pomares com espaço para a copa. Pode ser cultivada em sol ou meia-sombra, em solo bem drenado. Antes do plantio, observe a distância de muros, calçadas e redes de serviço."},
+                        {"id": "ipe-amarelo", "nome": "Ipê-amarelo", "cientifico": "Handroanthus sp.", "resumo": "Identificação até o gênero", "ficha": {"Porte": "Varia conforme a espécie", "Luminosidade": "Confirmar a espécie", "Espaço de plantio": "Avaliar a copa adulta antes do plantio."}, "porte": ["Variável"], "origem": ["Nativa"], "ambiente": ["A definir após identificação"], "descricao": "O nome ipê-amarelo é usado para mais de uma espécie de Handroanthus. As flores amarelas são seu destaque visual, mas o tamanho adulto e a forma da copa dependem da espécie escolhida. Como o catálogo identifica apenas o gênero, confirme o nome da muda antes de definir o local. Use essa identificação para avaliar o espaço e a distância da fiação."},
+                        {"id": "oiti", "nome": "Oiti", "cientifico": "Moquilea tomentosa", "resumo": "Copa densa · áreas amplas", "ficha": {"Porte": "Médio a grande", "Luminosidade": "Sol pleno", "Espaço de plantio": "Praças, parques e canteiros largos."}, "porte": ["Médio", "Grande"], "origem": ["Nativa"], "ambiente": ["Áreas abertas", "Praças e parques", "Canteiros largos"], "descricao": "O oiti forma uma copa densa, que oferece sombra em espaços urbanos amplos. A ficha indica sol pleno e sugere praças, parques ou canteiros largos. Em calçadas estreitas, a copa e o espaço destinado às raízes podem disputar área com a circulação. Antes do plantio, reserve espaço para a árvore adulta e verifique a infraestrutura ao redor."},
+                        {"id": "pau-brasil", "nome": "Pau-brasil", "cientifico": "Paubrasilia echinata", "resumo": "Médio a grande porte", "ficha": {"Porte": "Médio a grande", "Luminosidade": "Sol ou meia-sombra", "Espaço de plantio": "Reservar área livre para o crescimento da copa."}, "porte": ["Médio", "Grande"], "origem": ["Nativa"], "ambiente": ["Áreas abertas", "Praças e parques"], "descricao": "O pau-brasil é uma árvore nativa da Mata Atlântica e tem importância na história do país. A ficha indica porte médio a grande e um local com sol ou meia-sombra. Ao escolher onde plantar, considere a largura da copa na fase adulta, além da distância de edificações. Uma área verde com espaço livre facilita esse planejamento."},
+                        {"id": "aroeira", "nome": "Aroeira", "cientifico": "Schinus terebinthifolia", "resumo": "Frutos que atraem aves", "ficha": {"Porte": "Pequeno a médio", "Luminosidade": "Sol pleno", "Espaço de plantio": "Áreas verdes e recuperação de áreas abertas."}, "porte": ["Pequeno", "Médio"], "origem": ["Nativa"], "ambiente": ["Áreas abertas"], "descricao": "A aroeira desta ficha é a pimenteira-rosa, identificada como Schinus terebinthifolia. Seus frutos atraem aves, e o porte pequeno a médio permite considerá-la em áreas verdes abertas. A ficha recomenda sol pleno e cita a recuperação de áreas abertas. Antes de plantar, confira a identificação da muda, pois o nome aroeira também é usado para outras árvores."},
+                        {"id": "cajueiro", "nome": "Cajueiro", "cientifico": "Anacardium occidentale", "resumo": "Frutífera · copa ampla", "ficha": {"Porte": "Variável por cultivar", "Luminosidade": "Sol pleno", "Espaço de plantio": "Área aberta com espaço lateral para a copa."}, "porte": ["Variável"], "origem": ["Nativa"], "ambiente": ["Áreas abertas", "Jardins e pomares"], "descricao": "O cajueiro é uma frutífera de copa ampla, e seu porte varia conforme o cultivar. Em um pomar ou jardim com sol pleno, deixe espaço lateral para os galhos se desenvolverem. Considere também onde os cajus vão cair e se haverá acesso para a colheita. A escolha da muda ajuda a prever quanto espaço a planta vai ocupar na fase adulta."},
+                        {"id": "angico", "nome": "Angico", "cientifico": "Anadenanthera sp.", "resumo": "Identificação até o gênero", "ficha": {"Porte": "Varia conforme a espécie", "Luminosidade": "Confirmar a espécie", "Espaço de plantio": "Dimensionar a área após identificar a espécie."}, "porte": ["Variável"], "origem": ["Nativa"], "ambiente": ["A definir após identificação"], "descricao": "Angico é um nome popular usado para diferentes espécies de Anadenanthera. A ficha apresenta a identificação até o gênero, por isso o porte e a luminosidade adequada precisam ser confirmados para a muda escolhida. Com a espécie identificada, avalie o tamanho da copa adulta e as condições do local. Essas informações ajudam a escolher a distância segura da fiação e das construções."},
+                        {"id": "jatoba", "nome": "Jatobá", "cientifico": "Hymenaea courbaril", "resumo": "Grande porte · áreas amplas", "ficha": {"Porte": "Grande", "Luminosidade": "Luz direta na copa", "Espaço de plantio": "Parques e áreas abertas com espaço amplo."}, "porte": ["Grande"], "origem": ["Nativa"], "ambiente": ["Áreas abertas", "Praças e parques"], "descricao": "O jatobá é uma árvore nativa de grande porte, indicada na ficha para parques e áreas abertas com espaço amplo. A copa deve receber luz direta e ter área livre para se desenvolver. Ao planejar o plantio, considere a distância de edificações, da fiação e de caminhos estreitos. Avalie também o espaço do solo disponível para a árvore adulta."}
+                    ]
+                };
+            },
+            computed: {
+                especiesVisiveis() {
+                    const termo = this.normalizar(this.busca.trim());
+                    return this.especies.filter(especie => {
+                        const nomes = this.normalizar(especie.nome + ' ' + especie.cientifico);
+                        const passaFiltros = this.filtros.every(filtro => {
+                            const opcao = this.selecionados[filtro.id];
+                            return !opcao || especie[filtro.id].includes(opcao);
+                        });
+                        return nomes.includes(termo) && passaFiltros;
+                    });
+                }
+            },
+            methods: {
+                normalizar(texto) {
+                    return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+                },
+                focarBusca() {
+                    this.$refs.campoBusca.focus();
+                },
+                async abrirFicha(especie) {
+                    this.especieAberta = especie;
+                    await this.$nextTick();
+                    this.$refs.dialogo.showModal();
+                },
+                async abrirGuia() {
+                    if (this.$refs.dialogo.open) return;
+                    this.guiaAberto = true;
+                    await this.$nextTick();
+                    this.$refs.dialogo.showModal();
+                },
+                limparDialogo() {
+                    this.especieAberta = null;
+                    this.guiaAberto = false;
+                }
+            }
+        }).mount('#especies-app');
+        document.getElementById('especies-app').hidden = false;
+    </script>
+</body>
+</html>
