@@ -49,18 +49,13 @@
               <div class="relative">
                 <input id="senha" name="senha" type="password" autocomplete="new-password" placeholder="Crie uma senha" minlength="8" required class="input h-12 w-full rounded-lg border-[#657667] bg-[#FFFCF2] pr-16 pl-5 text-sm placeholder:text-[#285C35]">
                 <button type="button" aria-controls="senha" aria-label="Mostrar senha" aria-pressed="false" class="btn btn-ghost btn-square absolute top-1/2 right-2 z-10 size-10 -translate-y-1/2 hover:bg-[#E8F3E9] aria-pressed:bg-[#E8F3E9]">
-                  <img src="assets/olho-senha.svg" width="20" height="20" alt="">
+                  <img src="assets/olho-fechado.svg" width="20" height="20" alt="">
                 </button>
               </div>
             </div>
             <div class="grid gap-2.5">
               <label for="confirmar-senha" class="font-medium">Confirmar senha</label>
-              <div class="relative">
-                <input id="confirmar-senha" name="confirmar-senha" type="password" autocomplete="new-password" placeholder="Repita sua senha" required class="input h-12 w-full rounded-lg border-[#657667] bg-[#FFFCF2] pr-16 pl-5 text-sm placeholder:text-[#285C35]">
-                <button type="button" aria-controls="confirmar-senha" aria-label="Mostrar confirmação de senha" aria-pressed="false" class="btn btn-ghost btn-square absolute top-1/2 right-2 z-10 size-10 -translate-y-1/2 hover:bg-[#E8F3E9] aria-pressed:bg-[#E8F3E9]">
-                  <img src="assets/olho-senha.svg" width="20" height="20" alt="">
-                </button>
-              </div>
+              <input id="confirmar-senha" name="confirmar-senha" type="password" autocomplete="new-password" placeholder="Repita sua senha" required class="input h-12 w-full rounded-lg border-[#657667] bg-[#FFFCF2] px-5 text-sm placeholder:text-[#285C35]">
             </div>
           </div>
 
@@ -76,62 +71,101 @@
       </div>
     </section>
   </main>
+
+  <div id="notificacao-erro" role="alert" aria-live="assertive" class="alert alert-error fixed top-4 right-4 z-50 hidden w-[calc(100%-2rem)] max-w-sm shadow-lg">
+    <span id="mensagem-erro"></span>
+  </div>
+
   <script>
-    
+    const formulario = document.getElementById('form-cadastro');
     const senha = document.getElementById('senha');
     const confirmacao = document.getElementById('confirmar-senha');
     const campoNome = document.getElementById('nome');
     const campoEmail = document.getElementById('email');
     const chaveContas = 'floraweb.contas.v1';
     const chaveSessao = 'floraweb.sessao.v1';
+    const notificacaoErro = document.getElementById('notificacao-erro');
+    const mensagemErro = document.getElementById('mensagem-erro');
+
+    let temporizadorNotificacao;
+
+    function mostrarNotificacaoErro(mensagem) {
+      mensagemErro.textContent = mensagem;
+      notificacaoErro.classList.remove('hidden');
+
+      clearTimeout(temporizadorNotificacao);
+
+      temporizadorNotificacao = setTimeout(() => {
+        notificacaoErro.classList.add('hidden');
+      }, 3500);
+    }
+
     formulario.addEventListener('input', () => {
-    confirmacao.setCustomValidity('');
-    campoEmail.setCustomValidity('');
+      confirmacao.setCustomValidity('');
+      campoEmail.setCustomValidity('');
     });
-    Alteração 
+
+    campoNome.addEventListener('input', () => {
+      const valorOriginal = campoNome.value;
+      const valorPermitido = valorOriginal.replace(/[^\p{L} ]/gu, '');
+
+      if (valorOriginal !== valorPermitido) {
+        campoNome.value = valorPermitido;
+        mostrarNotificacaoErro('O nome deve conter apenas letras e espaços.');
+      }
+    });
 
     formulario.addEventListener('submit', (evento) => {
       evento.preventDefault();
 
+      const nome = campoNome.value.trim();
+
+      if (!nome || !/^[\p{L} ]+$/u.test(nome)) {
+        mostrarNotificacaoErro('Digite um nome válido, utilizando apenas letras e espaços.');
+        campoNome.focus();
+        return;
+      }
+
       if (senha.value !== confirmacao.value) {
         confirmacao.setCustomValidity('As senhas precisam ser iguais.');
-    confirmacao.reportValidity();
-    return;
-  }
+        confirmacao.reportValidity();
+        return;
+      }
 
-  const nome = campoNome.value.trim();
-  const email = campoEmail.value.trim().toLowerCase();
+      const email = campoEmail.value.trim().toLowerCase();
 
-  try {
-    const salvas = JSON.parse(localStorage.getItem(chaveContas) || '[]');
-    const contas = Array.isArray(salvas) ? salvas : [];
+      try {
+        const salvas = JSON.parse(localStorage.getItem(chaveContas) || '[]');
+        const contas = Array.isArray(salvas) ? salvas : [];
 
-    if (contas.some((conta) => conta.email === email)) {
-      campoEmail.setCustomValidity('Este e-mail já está cadastrado. Entre na sua conta.');
-      campoEmail.reportValidity();
-      return;
-    }
+        if (contas.some((conta) => conta.email === email)) {
+          campoEmail.setCustomValidity('Este e-mail já está cadastrado. Entre na sua conta.');
+          campoEmail.reportValidity();
+          return;
+        }
 
-    contas.push({ nome, email });
-    localStorage.setItem(chaveContas, JSON.stringify(contas));
-    sessionStorage.setItem(chaveSessao, email);
-  } catch {
-    campoEmail.setCustomValidity('Não foi possível salvar a conta neste navegador.');
-    campoEmail.reportValidity();
-    return;
-  }
+        contas.push({ nome, email });
+        localStorage.setItem(chaveContas, JSON.stringify(contas));
+        sessionStorage.setItem(chaveSessao, email);
+      } catch {
+        campoEmail.setCustomValidity('Não foi possível salvar a conta neste navegador.');
+        campoEmail.reportValidity();
+        return;
+      }
 
-  window.location.href = 'index.html';
-  });
-
+      window.location.href = 'index.html';
+    });
 
     for (const botao of formulario.querySelectorAll('button[aria-controls]')) {
       const campo = document.getElementById(botao.getAttribute('aria-controls'));
+      const icone = botao.querySelector('img');
 
       botao.addEventListener('click', () => {
         const mostrar = campo.type === 'password';
         campo.type = mostrar ? 'text' : 'password';
+        icone.src = mostrar ? 'assets/olho-aberto.svg' : 'assets/olho-fechado.svg';
         botao.setAttribute('aria-pressed', String(mostrar));
+        botao.setAttribute('aria-label', mostrar ? 'Ocultar senha' : 'Mostrar senha');
       });
     }
   </script>
