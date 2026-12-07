@@ -46,7 +46,7 @@
           <div class="grid gap-5">
             <div class="grid gap-2.5">
               <label for="email" class="font-semibold">E-mail</label>
-              <input id="email" name="email" v-model.trim="email" type="email"
+              <input id="email" name="email" v-model.trim="email" type="email" @input="erro = ''"
                 autocomplete="username" placeholder="Seu e-mail" required
                 class="input h-12 w-full rounded-lg border-[#AFC3AF] bg-[#FCF8E9] px-5 text-sm shadow-none placeholder:text-[#52665A] focus:border-[#285C35] focus:outline-[#285C35]">
             </div>
@@ -64,7 +64,7 @@
               class="checkbox size-5 rounded border-[#AFC3AF] bg-[#E8F3E9] checked:border-[#285C35] checked:bg-[#285C35] checked:text-white">
             <span>Lembrar de mim</span>
           </label>
-
+          <p v-if="erro" role="alert" class="text-sm font-medium text-red700">{{ erro }}</p>
           <div class="grid gap-3 text-center">
             <button type="submit"
               class="btn h-12 w-full justify-center rounded-xl border-0 bg-[#0A4C38] text-lg font-bold text-[#F5F6E7] shadow-none transition-colors hover:bg-[#183D23]">
@@ -83,10 +83,12 @@
   </main>
   <script>
     const chaveEmail = 'floraweb-email-lembrado';
+    const chaveContas = 'floraweb.contas.v1';
+    const chaveSessao = 'floraweb.sessao.v1';
 
     Vue.createApp({
       data() {
-        return { email: '', lembrar: false };
+        return { email: '', lembrar: false, erro: '' };
       },
       mounted() {
         try {
@@ -95,20 +97,43 @@
         } catch {
         }
       },
-      methods: {
+          methods: {
         entrar() {
+          const email = this.email.trim().toLowerCase();
+          let conta = null;
+
+          try {
+            const contas = JSON.parse(localStorage.getItem(chaveContas) || '[]');
+            conta = (Array.isArray(contas) ? contas : []).find((item) => item.email === email);
+          } catch {
+            this.erro = 'Não foi possível ler as contas deste navegador.';
+            return;
+          }
+
+          if (!conta) {
+            this.erro = 'E-mail não cadastrado neste navegador. Crie sua conta primeiro.';
+            return;
+          }
+
           try {
             if (this.lembrar) {
               localStorage.setItem(chaveEmail, this.email);
             } else {
               localStorage.removeItem(chaveEmail);
             }
+
+            localStorage.removeItem(chaveSessao);
+            sessionStorage.removeItem(chaveSessao);
+            (this.lembrar ? localStorage : sessionStorage).setItem(chaveSessao, conta.email);
           } catch {
+            this.erro = 'Não foi possível iniciar a sessão neste navegador.';
+            return;
           }
+
           window.location.href = 'perfil.html';
         }
       }
-    }).mount('#app');
-  </script>
-</body>
+  }).mount('#app');
+    </script>
+  </body>
 </html>
