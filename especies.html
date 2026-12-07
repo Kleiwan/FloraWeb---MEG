@@ -68,14 +68,7 @@
         </nav>
         <h1 class="font-['Manrope',sans-serif] text-2xl leading-tight font-semibold text-[#173D23] sm:text-4xl lg:text-5xl">Recomendação de espécies</h1>
 
-        <p class="mt-3 text-sm font-semibold text-[#777777] sm:text-lg">Conheça espécies adequadas à arborização urbana.</p>
-
-        <div class="mt-7 flex flex-wrap items-center justify-between gap-3 rounded-lg bg-[#F7EDE3] px-4 py-3 sm:px-6">
-            <p class="text-lg font-bold text-[#593A25]">Qual árvore plantar?</p>
-            <button type="button" @click="abrirGuia" class="btn w-full rounded border-0 bg-[#285C35] px-7 font-semibold text-[#E8F3E9] shadow-none hover:bg-[#183D23] sm:w-auto">
-                Encontrar espécies
-            </button>
-        </div>
+        <p class="mt-3 text-sm font-semibold text-[#777777] sm:text-lg">Conheça exemplos de espécies adequadas à arborização do Potengi.</p>
 
         <div class="mt-5 grid gap-3 sm:mt-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
             <div class="relative">
@@ -116,7 +109,7 @@
         <p v-if="!especiesVisiveis.length" role="status" class="rounded-lg border border-[#CBDACD] p-5 text-[#52665A]">Nenhuma espécie encontrada com esses filtros.</p>
 
         <dialog ref="dialogo" aria-labelledby="titulo-dialogo" class="modal" @close="limparDialogo">
-            <div class="modal-box w-[calc(100%_-_2rem)] max-h-[90dvh] overflow-y-auto bg-white p-4 sm:w-11/12 sm:p-9" :class="especieAberta ? 'max-w-4xl' : 'max-w-xl'">
+            <div class="modal-box w-[calc(100%_-_2rem)] max-h-[90dvh] overflow-y-auto bg-white p-4 sm:w-11/12 sm:p-9 max-w-4xl">
                 <template v-if="especieAberta">
                     <form method="dialog" class="mb-3 flex justify-end">
                         <button type="submit" aria-label="Fechar ficha" class="btn btn-ghost btn-square">
@@ -147,14 +140,6 @@
                     <img src="assets/divisor-ficha.svg" alt="" class="my-5 block max-w-full sm:my-7">
                     <h3 class="text-2xl font-bold">Sobre a espécie</h3>
                     <p class="mt-2 max-w-2xl text-sm leading-relaxed text-[#5F656D]">{{ especieAberta.descricao }}</p>
-                </template>
-                <template v-else-if="guiaAberto">
-                    <p class="text-sm font-semibold text-[#593A25]">Recomendação de espécies</p>
-                    <h2 id="titulo-dialogo" class="mt-4 font-['Manrope',sans-serif] text-2xl font-semibold sm:text-3xl">Antes de escolher</h2>
-                    <p class="mt-4 text-base text-[#285C35] sm:text-lg">Observe o espaço disponível, a presença de fiação e a incidência de sol. Abra uma ficha do catálogo para consultar a identificação da espécie.</p>
-                    <form method="dialog">
-                        <button type="submit" class="btn mt-5 w-full sm:w-auto rounded-lg border-0 bg-[#285C35] text-[#E8F3E9] shadow-none hover:bg-[#183D23]">Voltar ao catálogo</button>
-                    </form>
                 </template>
             </div>
             <form method="dialog" class="modal-backdrop">
@@ -231,7 +216,6 @@
                 return {
                     busca: '',
                     especieAberta: null,
-                    guiaAberto: false,
                     selecionados: { porte: '', origem: '', ambiente: '' },
                     filtros: [
                         { id: 'porte', rotulo: 'Porte', opcoes: ['Pequeno', 'Médio', 'Grande', 'Variável'] },
@@ -275,15 +259,8 @@
                     await this.$nextTick();
                     this.$refs.dialogo.showModal();
                 },
-                async abrirGuia() {
-                    if (this.$refs.dialogo.open) return;
-                    this.guiaAberto = true;
-                    await this.$nextTick();
-                    this.$refs.dialogo.showModal();
-                },
                 limparDialogo() {
                     this.especieAberta = null;
-                    this.guiaAberto = false;
                 }
             }
         }).mount('#especies-app');
