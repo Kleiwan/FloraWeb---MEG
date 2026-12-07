@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="pt-BR" data-theme="light">
 <head>
@@ -42,7 +43,7 @@
             </div>
             <div class="grid gap-2.5">
               <label for="email" class="font-medium">E-mail</label>
-              <input id="email" name="email" type="email" autocomplete="email" placeholder="Seu e-mail" required class="input h-12 w-full rounded-lg border-[#657667] bg-[#FFFCF2] px-5 text-sm placeholder:text-[#285C35]">
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="Seu e-mail" pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.com" title="O e-mail deve terminar em .com." required class="input h-12 w-full rounded-lg border-[#657667] bg-[#FFFCF2] px-5 text-sm placeholder:text-[#285C35]">
             </div>
             <div class="grid gap-2.5">
               <label for="senha" class="font-medium">Senha</label>
@@ -72,35 +73,72 @@
     </section>
   </main>
 
-  <div id="notificacao-erro" role="alert" aria-live="assertive" class="alert alert-error fixed top-4 right-4 z-50 hidden w-[calc(100%-2rem)] max-w-sm shadow-lg">
-    <span id="mensagem-erro"></span>
-  </div>
-
   <script>
     const formulario = document.getElementById('form-cadastro');
     const senha = document.getElementById('senha');
     const confirmacao = document.getElementById('confirmar-senha');
     const campoNome = document.getElementById('nome');
     const campoEmail = document.getElementById('email');
+
     const chaveContas = 'floraweb.contas.v1';
     const chaveSessao = 'floraweb.sessao.v1';
-    const notificacaoErro = document.getElementById('notificacao-erro');
-    const mensagemErro = document.getElementById('mensagem-erro');
+    const ITERACOES_SENHA = 600000;
 
-    let temporizadorNotificacao;
+    function bytesParaBase64(bytes) {
+      let binario = '';
+      bytes.forEach((byte) => { binario += String.fromCharCode(byte); });
+      return btoa(binario);
+    }
 
-    function mostrarNotificacaoErro(mensagem) {
-      mensagemErro.textContent = mensagem;
-      notificacaoErro.classList.remove('hidden');
+    async function gerarCredenciaisSenha(senhaTexto) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error('CRIPTOGRAFIA_INDISPONIVEL');
+      }
 
-      clearTimeout(temporizadorNotificacao);
+      const salt = window.crypto.getRandomValues(new Uint8Array(16));
+      const chave = await window.crypto.subtle.importKey(
+        'raw',
+        new TextEncoder().encode(senhaTexto),
+        'PBKDF2',
+        false,
+        ['deriveBits']
+      );
 
-      temporizadorNotificacao = setTimeout(() => {
-        notificacaoErro.classList.add('hidden');
-      }, 3500);
+      const resultado = await window.crypto.subtle.deriveBits(
+        {
+          name: 'PBKDF2',
+          salt,
+          iterations: ITERACOES_SENHA,
+          hash: 'SHA-256'
+        },
+        chave,
+        256
+      );
+
+      return {
+        senhaAlgoritmo: 'PBKDF2-SHA-256',
+        senhaSalt: bytesParaBase64(salt),
+        senhaHash: bytesParaBase64(new Uint8Array(resultado)),
+        senhaIteracoes: ITERACOES_SENHA
+      };
+    }
+
+    function salvarSessao(email) {
+      const sessao = {
+        versao: 2,
+        email,
+        lembrar: false,
+        criadaEm: Date.now(),
+        expiraEm: null
+      };
+
+      localStorage.removeItem(chaveSessao);
+      sessionStorage.removeItem(chaveSessao);
+      sessionStorage.setItem(chaveSessao, JSON.stringify(sessao));
     }
 
     formulario.addEventListener('input', () => {
+      senha.setCustomValidity('');
       confirmacao.setCustomValidity('');
       campoEmail.setCustomValidity('');
     });
@@ -109,26 +147,38 @@
       const valorOriginal = campoNome.value;
       const valorPermitido = valorOriginal.replace(/[^\p{L} ]/gu, '');
 
+      campoNome.setCustomValidity('');
+
       if (valorOriginal !== valorPermitido) {
         campoNome.value = valorPermitido;
-        mostrarNotificacaoErro('O nome deve conter apenas letras e espaços.');
+        campoNome.setCustomValidity('O nome deve conter apenas letras e espaços.');
+        campoNome.reportValidity();
       }
     });
 
-    formulario.addEventListener('submit', (evento) => {
+    formulario.addEventListener('submit', async (evento) => {
       evento.preventDefault();
 
       const nome = campoNome.value.trim();
 
       if (!nome || !/^[\p{L} ]+$/u.test(nome)) {
-        mostrarNotificacaoErro('Digite um nome válido, utilizando apenas letras e espaços.');
+        campoNome.setCustomValidity('Digite um nome válido, utilizando apenas letras e espaços.');
+        campoNome.reportValidity();
         campoNome.focus();
+        return;
+      }
+
+      if (senha.value.length < 8) {
+        senha.setCustomValidity('A senha deve possuir pelo menos 8 caracteres.');
+        senha.reportValidity();
+        senha.focus();
         return;
       }
 
       if (senha.value !== confirmacao.value) {
         confirmacao.setCustomValidity('As senhas precisam ser iguais.');
         confirmacao.reportValidity();
+        confirmacao.focus();
         return;
       }
 
@@ -136,24 +186,48 @@
 
       try {
         const salvas = JSON.parse(localStorage.getItem(chaveContas) || '[]');
-        const contas = Array.isArray(salvas) ? salvas : [];
+        if (!Array.isArray(salvas)) {
+          throw new Error('DADOS_INVALIDOS');
+        }
 
-        if (contas.some((conta) => conta.email === email)) {
+        const existe = salvas.some((conta) =>
+          String(conta.email || '').trim().toLowerCase() === email
+        );
+
+        if (existe) {
           campoEmail.setCustomValidity('Este e-mail já está cadastrado. Entre na sua conta.');
           campoEmail.reportValidity();
           return;
         }
 
-        contas.push({ nome, email });
-        localStorage.setItem(chaveContas, JSON.stringify(contas));
-        sessionStorage.setItem(chaveSessao, email);
-      } catch {
-        campoEmail.setCustomValidity('Não foi possível salvar a conta neste navegador.');
-        campoEmail.reportValidity();
-        return;
-      }
+        const credenciais = await gerarCredenciaisSenha(senha.value);
+        const novaConta = {
+          nome,
+          email,
+          ...credenciais,
+          perfil: {
+            bairro: 'Potengi · Natal, RN'
+          },
+          criadaEm: new Date().toISOString()
+        };
 
-      window.location.href = 'index.html';
+        salvas.push(novaConta);
+        localStorage.setItem(chaveContas, JSON.stringify(salvas));
+
+        try {
+          salvarSessao(email);
+          window.location.href = 'index.html';
+        } catch {
+          window.location.href = 'login.html';
+        }
+      } catch (erro) {
+        if (erro && erro.message === 'CRIPTOGRAFIA_INDISPONIVEL') {
+          campoEmail.setCustomValidity('Abra o FloraWeb por HTTPS ou por localhost para cadastrar com segurança.');
+        } else {
+          campoEmail.setCustomValidity('Não foi possível salvar a conta neste navegador.');
+        }
+        campoEmail.reportValidity();
+      }
     });
 
     for (const botao of formulario.querySelectorAll('button[aria-controls]')) {
