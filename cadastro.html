@@ -77,26 +77,53 @@
     </section>
   </main>
   <script>
-    const formulario = document.getElementById('form-cadastro');
-
+    
     const senha = document.getElementById('senha');
     const confirmacao = document.getElementById('confirmar-senha');
-
+    const campoNome = document.getElementById('nome');
+    const campoEmail = document.getElementById('email');
+    const chaveContas = 'floraweb.contas.v1';
+    const chaveSessao = 'floraweb.sessao.v1';
     formulario.addEventListener('input', () => {
-      confirmacao.setCustomValidity('');
+    confirmacao.setCustomValidity('');
+    campoEmail.setCustomValidity('');
     });
+    Alteração 
 
     formulario.addEventListener('submit', (evento) => {
       evento.preventDefault();
 
       if (senha.value !== confirmacao.value) {
         confirmacao.setCustomValidity('As senhas precisam ser iguais.');
-        confirmacao.reportValidity();
-        return;
-      }
+    confirmacao.reportValidity();
+    return;
+  }
 
-      window.location.href = 'index.html';
-    });
+  const nome = campoNome.value.trim();
+  const email = campoEmail.value.trim().toLowerCase();
+
+  try {
+    const salvas = JSON.parse(localStorage.getItem(chaveContas) || '[]');
+    const contas = Array.isArray(salvas) ? salvas : [];
+
+    if (contas.some((conta) => conta.email === email)) {
+      campoEmail.setCustomValidity('Este e-mail já está cadastrado. Entre na sua conta.');
+      campoEmail.reportValidity();
+      return;
+    }
+
+    contas.push({ nome, email });
+    localStorage.setItem(chaveContas, JSON.stringify(contas));
+    sessionStorage.setItem(chaveSessao, email);
+  } catch {
+    campoEmail.setCustomValidity('Não foi possível salvar a conta neste navegador.');
+    campoEmail.reportValidity();
+    return;
+  }
+
+  window.location.href = 'index.html';
+  });
+
 
     for (const botao of formulario.querySelectorAll('button[aria-controls]')) {
       const campo = document.getElementById(botao.getAttribute('aria-controls'));
