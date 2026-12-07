@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 374" width="500" height="374" role="img" aria-labelledby="titulo descricao">
+  <title id="titulo">Cobertura vegetal por bairro</title>
+  <desc id="descricao">Percentual da área de cada bairro em 2020. As barras são proporcionais a Ponta Negra, com 39,2%.</desc>
+  <path d="M52 1H489Q499 1 499 11V322Q499 373 448 373H11Q1 373 1 363V52Q1 1 52 1Z" fill="#FFFCF2" stroke="#D4DFC7"/>
+  <g font-family="Inter, system-ui, sans-serif" fill="#183D23">
+    <text x="28" y="55" font-family="Manrope, Inter, system-ui, sans-serif" font-size="24" font-weight="700">Cobertura vegetal por bairro</text>
+    <text x="32" y="96" font-size="15" fill="#183D23">Ponta Negra</text>
+    <rect x="137" y="86" width="240" height="9" rx="4" fill="#E8F3E9"/>
+    <rect x="137" y="86" width="240.00" height="9" rx="4" fill="#A8CFA9"/>
+    <text x="467" y="96" text-anchor="end" font-size="15" fill="#183D23">39,2%</text>
+    <text x="32" y="136" font-size="15" fill="#183D23">Redinha</text>
+    <rect x="137" y="126" width="240" height="9" rx="4" fill="#E8F3E9"/>
+    <rect x="137" y="126" width="230.82" height="9" rx="4" fill="#A8CFA9"/>
+    <text x="467" y="136" text-anchor="end" font-size="15" fill="#183D23">37,7%</text>
+    <text x="32" y="176" font-size="15" fill="#183D23">Pajuçara</text>
+    <rect x="137" y="166" width="240" height="9" rx="4" fill="#E8F3E9"/>
+    <rect x="137" y="166" width="165.92" height="9" rx="4" fill="#A8CFA9"/>
+    <text x="467" y="176" text-anchor="end" font-size="15" fill="#183D23">27,1%</text>
+    <rect x="23" y="196" width="454" height="30" rx="6" fill="#28472A"/>
+    <text x="32" y="216" font-size="15" fill="#FFFFFF">Potengi</text>
+    <rect x="137" y="206" width="240" height="9" rx="4" fill="#4A6650"/>
+    <rect x="137" y="206" width="121.84" height="9" rx="4" fill="#B8DB9E"/>
+    <text x="467" y="216" text-anchor="end" font-size="15" fill="#FFFFFF">19,9%</text>
+    <text x="32" y="256" font-size="15" fill="#183D23">Salinas</text>
+    <rect x="137" y="246" width="240" height="9" rx="4" fill="#E8F3E9"/>
+    <rect x="137" y="246" width="98.57" height="9" rx="4" fill="#A8CFA9"/>
+    <text x="467" y="256" text-anchor="end" font-size="15" fill="#183D23">16,1%</text>
+    <text x="32" y="296" font-size="15" fill="#183D23">Alecrim</text>
+    <rect x="137" y="286" width="240" height="9" rx="4" fill="#E8F3E9"/>
+    <rect x="137" y="286" width="49.59" height="9" rx="4" fill="#A8CFA9"/>
+    <text x="467" y="296" text-anchor="end" font-size="15" fill="#183D23">8,1%</text>
+    <text x="28" y="341" font-size="14" fill="#593A25">Percentual da área de cada bairro · 2020</text>
+  </g>
+</svg>
