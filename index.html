@@ -190,7 +190,7 @@
                         <img v-if="painel === 0" :src="conteudo.imagem" :alt="conteudo.alt"
                             class="mx-auto w-full max-w-lg object-contain lg:h-128 lg:max-w-none">
                         <img v-else-if="painel === 1" src="assets/cobertura-vegetal.svg" width="500" height="374"
-                            alt="Cobertura vegetal por bairro em 2020. Ponta Negra: 39,2%, barra de referência. Redinha: 37,7%. Pajuçara: 27,1%. Potengi: 19,9%. Salinas: 16,1%. Alecrim: 8,1%."
+                            alt="Cobertura vegetal em seis bairros de Natal, segundo imagens de satélite de 2013. Ponta Negra: 39,2%. Redinha: 37,7%. Pajuçara: 27,1%. Potengi: 19,9%. Salinas: 16,1%. Alecrim: 8,1%."
                             class="mx-auto h-auto w-full max-w-lg lg:mb-10 lg:max-w-none lg:pl-6">
                         <div v-else>
                             <figure
@@ -493,21 +493,35 @@
                     coresIndicadores: [[], ['bg-[#EDF0DA]', 'bg-[#C6DFBD]'], ['bg-[#EFEBDF]', 'bg-[#EFEBDF]', 'bg-[#EFEBDF]']],
                     paineis: [
                         {
-                            rotulo: 'Panorama territorial', titulo: 'Conheça o bairro Potengi',
-                            descricao: 'Dados históricos do estudo de cobertura vegetal de Natal (Barros et al., 2022, Tabela 5).',
-                            dados: [['58.687', 'Habitantes (base do estudo)'], ['8,0', 'Área do bairro (km²)'], ['158,91', 'Vegetação (ha)'], ['19,9%', 'Cobertura vegetal']],
-                            imagem: 'assets/potengi.png', alt: 'Representação do bairro Potengi'
+                            rotulo: 'Panorama territorial',
+                            titulo: 'Conheça o bairro Potengi',
+                            descricao: 'Localizado na Zona Norte de Natal, o Potengi ocupa aproximadamente 8 km² e tinha cerca de 48 mil moradores em 2022.',
+                            dados: [
+                                ['≈ 48 mil', 'Moradores em 2022'],
+                                ['8,0 km²', 'Área aproximada do bairro']
+                            ],
+                            imagem: 'assets/potengi.png',
+                            alt: 'Representação do bairro Potengi'
                         },
                         {
-                            rotulo: 'Diagnóstico ambiental', titulo: 'Quanto verde existe no Potengi?',
-                            descricao: 'Levantamento de 2020 · Barros, Cestaro e Terto (2022), Tabela 5.',
-                            dados: [['158,91', 'hectares de vegetação'], ['19,9%', 'do bairro com cobertura vegetal']]
+                            rotulo: 'Diagnóstico ambiental',
+                            titulo: 'Quanto verde foi mapeado?',
+                            descricao: 'Em imagens de satélite de 2013, pesquisadores identificaram árvores, arbustos e vegetação rasteira em 19,9% da área do Potengi. O mapeamento foi publicado por Barros, Cestaro e Terto em 2022.',
+                            dados: [
+                                ['158,91 ha', 'Vegetação mapeada em 2013'],
+                                ['19,9%', 'Área do bairro com cobertura vegetal']
+                            ]
                         },
                         {
-                            rotulo: 'Transformando o território', titulo: 'Um bairro com potencial para florescer',
-                            descricao: 'Os indicadores históricos ajudam a interpretar a arborização do Potengi. Fonte: Barros, Cestaro e Terto (2022), Tabela 5.',
-                            dados: [['27,1', 'm² de vegetação por habitante'], ['80,1%', 'da área sem cobertura vegetal'], ['6.946', 'fragmentos vegetais']],
-                            imagem: 'assets/campus-uern-potengi.jpg', alt: 'Campus da UERN no Potengi'
+                            rotulo: 'Espaço urbano',
+                            titulo: 'Espaços livres e áreas verdes',
+                            descricao: 'Segundo o levantamento da Prefeitura de Natal referente a 2022, os espaços livres e as áreas verdes somavam 229,63 hectares no Potengi, o equivalente a 28,73% da área do bairro.',
+                            dados: [
+                                ['229,63 ha', 'Espaços livres e áreas verdes em 2022'],
+                                ['28,73%', 'Parcela do bairro nessa categoria']
+                            ],
+                            imagem: 'assets/campus-uern-potengi.jpg',
+                            alt: 'Campus da UERN no Potengi'
                         }
                     ]
                 };

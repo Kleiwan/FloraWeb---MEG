@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 374" width="500" height="374" role="img" aria-labelledby="titulo descricao">
   <title id="titulo">Cobertura vegetal por bairro</title>
-  <desc id="descricao">Percentual da área de cada bairro em 2020. As barras são proporcionais a Ponta Negra, com 39,2%.</desc>
+  <desc id="descricao">Percentual da área de cada bairro em 2013. As barras são proporcionais a Ponta Negra, com 39,2%.</desc>
   <path d="M52 1H489Q499 1 499 11V322Q499 373 448 373H11Q1 373 1 363V52Q1 1 52 1Z" fill="#FFFCF2" stroke="#D4DFC7"/>
   <g font-family="Inter, system-ui, sans-serif" fill="#183D23">
     <text x="28" y="55" font-family="Manrope, Inter, system-ui, sans-serif" font-size="24" font-weight="700">Cobertura vegetal por bairro</text>
@@ -29,6 +29,6 @@
     <rect x="137" y="286" width="240" height="9" rx="4" fill="#E8F3E9"/>
     <rect x="137" y="286" width="49.59" height="9" rx="4" fill="#A8CFA9"/>
     <text x="467" y="296" text-anchor="end" font-size="15" fill="#183D23">8,1%</text>
-    <text x="28" y="341" font-size="14" fill="#593A25">Percentual da área de cada bairro · 2020</text>
+    <text x="28" y="341" font-size="14" fill="#593A25">Percentual da área de cada bairro · 2013</text>
   </g>
 </svg>
