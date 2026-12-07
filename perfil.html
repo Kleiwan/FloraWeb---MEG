@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="pt-BR" data-theme="light">
 <head>
@@ -67,10 +68,16 @@
                             {{ perfil.nome }}
                         </h2>
                         <p class="text-sm sm:text-[18px] leading-[1.4] font-medium break-words text-[#5F656D]">{{ perfil.bairro }}</p>
+                        <p class="mt-1 text-sm break-all text-[#5F656D]">{{ perfil.email }}</p>
                     </div>
-                    <button type="button" @click="abrirEdicao" aria-haspopup="dialog" class="btn h-[45px] w-full sm:w-[135px] rounded-lg border-0 bg-[#285D37] px-0 text-[16px] leading-normal font-semibold text-white shadow-none hover:bg-[#285D37] hover:text-[#A8CFA9]">
-                        Editar perfil
-                    </button>
+                    <div class="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+                        <button type="button" @click="abrirEdicao" aria-haspopup="dialog" class="btn h-[45px] w-full sm:w-[135px] rounded-lg border-0 bg-[#285D37] px-0 text-[16px] leading-normal font-semibold text-white shadow-none hover:bg-[#285D37] hover:text-[#A8CFA9]">
+                            Editar perfil
+                        </button>
+                        <button type="button" @click="sair" class="btn h-[45px] w-full sm:w-auto rounded-lg border border-[#285D37] bg-transparent px-5 text-[16px] leading-normal font-semibold text-[#285D37] shadow-none hover:bg-[#E8F3E9]">
+                            Sair
+                        </button>
+                    </div>
                 </div>
 
                 <ul aria-label="Resumo de atividades" class="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-x-7 sm:gap-y-2 lg:ml-[57px] text-[#484D55]">
@@ -205,11 +212,53 @@
         </div>
     </footer>
     <script>
-        const chavePerfil = 'floraweb.perfil.v1';
+        const chaveContas = 'floraweb.contas.v1';
+        const chaveSessao = 'floraweb.sessao.v1';
+        const bairroPadrao = 'Potengi · Natal, RN';
+
+        function obterSessaoValida() {
+            const opcoes = [
+                { armazenamento: localStorage, tipo: 'local' },
+                { armazenamento: sessionStorage, tipo: 'sessao' }
+            ];
+
+            for (const opcao of opcoes) {
+                const bruto = opcao.armazenamento.getItem(chaveSessao);
+                if (!bruto) continue;
+
+                let sessao;
+                try {
+                    sessao = JSON.parse(bruto);
+                } catch {
+                    opcao.armazenamento.removeItem(chaveSessao);
+                    continue;
+                }
+
+                if (!sessao || sessao.versao !== 2 || !sessao.email) {
+                    opcao.armazenamento.removeItem(chaveSessao);
+                    continue;
+                }
+
+                if (sessao.lembrar) {
+                    if (opcao.tipo !== 'local' || !sessao.expiraEm || Date.now() > sessao.expiraEm) {
+                        opcao.armazenamento.removeItem(chaveSessao);
+                        continue;
+                    }
+                } else if (opcao.tipo !== 'sessao') {
+                    opcao.armazenamento.removeItem(chaveSessao);
+                    continue;
+                }
+
+                return sessao;
+            }
+
+            return null;
+        }
+
         Vue.createApp({
             data() {
                 return {
-                    perfil: { nome: 'Conta da comunidade', bairro: 'Potengi · Natal, RN' },
+                    perfil: { nome: '', email: '', bairro: bairroPadrao },
                     campos: [
                         { id: 'nome', rotulo: 'Nome de exibição', limite: 60, autocomplete: 'nickname' },
                         { id: 'bairro', rotulo: 'Bairro', limite: 80 }
@@ -217,28 +266,57 @@
                     rascunho: {},
                     revisando: false,
                     aviso: '',
-                    erro: ''
+                    erro: '',
+                    emailAutenticado: ''
                 };
             },
             mounted() {
                 try {
-                    const salvo = JSON.parse(localStorage.getItem(chavePerfil));
-                    if (salvo && this.campos.every(campo => typeof salvo[campo.id] === 'string' && salvo[campo.id].trim())) {
-                        this.perfil = { nome: salvo.nome.trim().slice(0, 60), bairro: salvo.bairro.trim().slice(0, 80) };
+                    const sessao = obterSessaoValida();
+                    if (!sessao) {
+                        window.location.replace('login.html');
+                        return;
                     }
+
+                    const contas = JSON.parse(localStorage.getItem(chaveContas) || '[]');
+                    if (!Array.isArray(contas)) {
+                        throw new Error('CONTAS_INVALIDAS');
+                    }
+
+                    const conta = contas.find((item) =>
+                        String(item.email || '').trim().toLowerCase() === String(sessao.email).trim().toLowerCase()
+                    );
+
+                    if (!conta || !conta.senhaHash || !conta.senhaSalt) {
+                        localStorage.removeItem(chaveSessao);
+                        sessionStorage.removeItem(chaveSessao);
+                        window.location.replace('login.html');
+                        return;
+                    }
+
+                    this.emailAutenticado = conta.email;
+                    this.perfil = {
+                        nome: String(conta.nome || 'Usuário').trim().slice(0, 60),
+                        email: conta.email,
+                        bairro: String(conta.perfil && conta.perfil.bairro || bairroPadrao).trim().slice(0, 80)
+                    };
                 } catch {
-                    this.aviso = 'Não foi possível carregar o perfil salvo neste navegador.';
+                    this.aviso = 'Não foi possível carregar os dados da conta neste navegador.';
+                    window.location.replace('login.html');
                 }
             },
             methods: {
                 async abrirEdicao() {
-                    this.rascunho = { ...this.perfil };
+                    this.rascunho = {
+                        nome: this.perfil.nome,
+                        bairro: this.perfil.bairro
+                    };
                     this.revisando = false;
                     this.aviso = '';
                     this.erro = '';
                     await this.$nextTick();
                     this.$refs.dialogoPerfil.showModal();
-                    document.getElementById("nome").focus();
+                    document.getElementById('nome').focus();
                 },
                 async voltar() {
                     this.revisando = false;
@@ -248,23 +326,59 @@
                 },
                 async confirmar() {
                     if (!this.revisando) {
+                        this.rascunho.nome = String(this.rascunho.nome || '').trim();
+                        this.rascunho.bairro = String(this.rascunho.bairro || '').trim();
+
                         if (!this.rascunho.nome || !this.rascunho.bairro) {
                             this.erro = 'Preencha o nome de exibição e o bairro.';
                             return;
                         }
+
                         this.revisando = true;
                         this.erro = '';
                         await this.$nextTick();
                         this.$refs.tituloRevisao.focus();
                         return;
                     }
+
                     try {
-                        localStorage.setItem(chavePerfil, JSON.stringify(this.rascunho));
-                        this.perfil = { ...this.rascunho };
-                        this.aviso = 'Perfil atualizado neste navegador.';
+                        const contas = JSON.parse(localStorage.getItem(chaveContas) || '[]');
+                        if (!Array.isArray(contas)) throw new Error('CONTAS_INVALIDAS');
+
+                        const indice = contas.findIndex((item) =>
+                            String(item.email || '').trim().toLowerCase() === this.emailAutenticado.toLowerCase()
+                        );
+                        if (indice === -1) throw new Error('CONTA_NAO_ENCONTRADA');
+
+                        const contaAtualizada = {
+                            ...contas[indice],
+                            nome: this.rascunho.nome.slice(0, 60),
+                            perfil: {
+                                ...(contas[indice].perfil || {}),
+                                bairro: this.rascunho.bairro.slice(0, 80)
+                            }
+                        };
+
+                        contas[indice] = contaAtualizada;
+                        localStorage.setItem(chaveContas, JSON.stringify(contas));
+
+                        this.perfil = {
+                            nome: contaAtualizada.nome,
+                            email: contaAtualizada.email,
+                            bairro: contaAtualizada.perfil.bairro
+                        };
+                        this.aviso = 'Perfil atualizado na conta deste navegador.';
                         this.$refs.dialogoPerfil.close();
                     } catch {
-                        this.erro = 'Não foi possível salvar neste navegador.';
+                        this.erro = 'Não foi possível salvar as alterações da conta neste navegador.';
+                    }
+                },
+                sair() {
+                    try {
+                        localStorage.removeItem(chaveSessao);
+                        sessionStorage.removeItem(chaveSessao);
+                    } finally {
+                        window.location.replace('login.html');
                     }
                 }
             }

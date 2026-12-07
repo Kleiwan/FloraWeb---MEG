@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="pt-BR" data-theme="light">
 <head>
@@ -53,7 +54,7 @@
 
             <div class="grid gap-2.5">
               <label for="senha" class="font-semibold">Senha</label>
-              <input id="senha" name="senha" type="password" autocomplete="current-password"
+              <input id="senha" name="senha" v-model="senha" type="password" autocomplete="current-password"
                 placeholder="Sua senha" minlength="8" required
                 class="input h-12 w-full rounded-lg border-[#AFC3AF] bg-[#FCF8E9] px-5 text-sm shadow-none placeholder:text-[#52665A] focus:border-[#285C35] focus:outline-[#285C35]">
             </div>
@@ -66,7 +67,7 @@
           </label>
           <p v-if="erro" role="alert" class="text-sm font-medium text-red700">{{ erro }}</p>
           <div class="grid gap-3 text-center">
-            <button type="submit"
+            <button type="submit" :disabled="carregando"
               class="btn h-12 w-full justify-center rounded-xl border-0 bg-[#0A4C38] text-lg font-bold text-[#F5F6E7] shadow-none transition-colors hover:bg-[#183D23]">
               Entrar
             </button>
@@ -85,55 +86,144 @@
     const chaveEmail = 'floraweb-email-lembrado';
     const chaveContas = 'floraweb.contas.v1';
     const chaveSessao = 'floraweb.sessao.v1';
+    const DURACAO_SESSAO_LEMBRADA = 7 * 24 * 60 * 60 * 1000;
+
+    function base64ParaBytes(base64) {
+      const binario = atob(base64);
+      return Uint8Array.from(binario, (caractere) => caractere.charCodeAt(0));
+    }
+
+    async function verificarSenha(senhaTexto, conta) {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error('CRIPTOGRAFIA_INDISPONIVEL');
+      }
+
+      if (
+        conta.senhaAlgoritmo !== 'PBKDF2-SHA-256' ||
+        !conta.senhaSalt ||
+        !conta.senhaHash
+      ) {
+        return false;
+      }
+
+      const iteracoes = Number(conta.senhaIteracoes);
+      if (!Number.isInteger(iteracoes) || iteracoes < 100000 || iteracoes > 2000000) {
+        return false;
+      }
+
+      const salt = base64ParaBytes(conta.senhaSalt);
+      const hashEsperado = base64ParaBytes(conta.senhaHash);
+      const chave = await window.crypto.subtle.importKey(
+        'raw',
+        new TextEncoder().encode(senhaTexto),
+        'PBKDF2',
+        false,
+        ['deriveBits']
+      );
+
+      const resultado = await window.crypto.subtle.deriveBits(
+        {
+          name: 'PBKDF2',
+          salt,
+          iterations: iteracoes,
+          hash: 'SHA-256'
+        },
+        chave,
+        hashEsperado.length * 8
+      );
+
+      const hashCalculado = new Uint8Array(resultado);
+      if (hashCalculado.length !== hashEsperado.length) return false;
+
+      let diferenca = 0;
+      for (let i = 0; i < hashCalculado.length; i++) {
+        diferenca |= hashCalculado[i] ^ hashEsperado[i];
+      }
+      return diferenca === 0;
+    }
+
+    function salvarSessao(email, lembrar) {
+      const agora = Date.now();
+      const sessao = {
+        versao: 2,
+        email,
+        lembrar,
+        criadaEm: agora,
+        expiraEm: lembrar ? agora + DURACAO_SESSAO_LEMBRADA : null
+      };
+
+      localStorage.removeItem(chaveSessao);
+      sessionStorage.removeItem(chaveSessao);
+      const armazenamento = lembrar ? localStorage : sessionStorage;
+      armazenamento.setItem(chaveSessao, JSON.stringify(sessao));
+    }
 
     Vue.createApp({
       data() {
-        return { email: '', lembrar: false, erro: '' };
+        return { email: '', senha: '', lembrar: false, erro: '', carregando: false };
       },
       mounted() {
         try {
           this.email = localStorage.getItem(chaveEmail) || '';
           this.lembrar = Boolean(this.email);
         } catch {
+          this.email = '';
+          this.lembrar = false;
         }
       },
-          methods: {
-        entrar() {
+      methods: {
+        async entrar() {
+          this.erro = '';
+          this.carregando = true;
           const email = this.email.trim().toLowerCase();
-          let conta = null;
 
           try {
             const contas = JSON.parse(localStorage.getItem(chaveContas) || '[]');
-            conta = (Array.isArray(contas) ? contas : []).find((item) => item.email === email);
-          } catch {
-            this.erro = 'Não foi possível ler as contas deste navegador.';
-            return;
-          }
+            if (!Array.isArray(contas)) {
+              this.erro = 'Os dados das contas estão inválidos neste navegador.';
+              return;
+            }
 
-          if (!conta) {
-            this.erro = 'E-mail não cadastrado neste navegador. Crie sua conta primeiro.';
-            return;
-          }
+            const conta = contas.find((item) =>
+              String(item.email || '').trim().toLowerCase() === email
+            );
 
-          try {
+            if (!conta) {
+              this.erro = 'E-mail ou senha incorretos.';
+              return;
+            }
+
+            if (!conta.senhaHash || !conta.senhaSalt) {
+              this.erro = 'Esta conta foi criada em uma versão antiga que não salvava a senha. Remova o cadastro antigo do armazenamento local e cadastre a conta novamente.';
+              return;
+            }
+
+            const senhaValida = await verificarSenha(this.senha, conta);
+            if (!senhaValida) {
+              this.erro = 'E-mail ou senha incorretos.';
+              return;
+            }
+
             if (this.lembrar) {
-              localStorage.setItem(chaveEmail, this.email);
+              localStorage.setItem(chaveEmail, email);
             } else {
               localStorage.removeItem(chaveEmail);
             }
 
-            localStorage.removeItem(chaveSessao);
-            sessionStorage.removeItem(chaveSessao);
-            (this.lembrar ? localStorage : sessionStorage).setItem(chaveSessao, conta.email);
-          } catch {
-            this.erro = 'Não foi possível iniciar a sessão neste navegador.';
-            return;
+            salvarSessao(email, this.lembrar);
+            window.location.href = 'perfil.html';
+          } catch (erro) {
+            if (erro && erro.message === 'CRIPTOGRAFIA_INDISPONIVEL') {
+              this.erro = 'A autenticação precisa ser aberta por HTTPS ou por localhost.';
+            } else {
+              this.erro = 'Não foi possível ler ou salvar os dados desta conta neste navegador.';
+            }
+          } finally {
+            this.carregando = false;
           }
-
-          window.location.href = 'perfil.html';
         }
       }
-  }).mount('#app');
-    </script>
+    }).mount('#app');
+  </script>
   </body>
 </html>
