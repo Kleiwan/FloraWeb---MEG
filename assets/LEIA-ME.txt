@@ -1,3 +1,0 @@
-Arquivos originais pendentes de download. Os nomes são os esperados pelo HTML.
-Não são usados recortes dos prints como imagens definitivas.
-Exporte os elementos correspondentes do Figma ou execute baixar-assets.ps1 na raiz do projeto.
