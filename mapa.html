@@ -262,7 +262,7 @@
             { id: 1, nome: 'Área verde 01', categoria: 'Área verde', prioridade: 'Baixa', situacao: 'Em avaliação' },
             { id: 2, nome: 'Área verde 02', categoria: 'Área verde', prioridade: 'Baixa', situacao: 'Em avaliação' },
             { id: 3, nome: 'Área verde 03', categoria: 'Área verde', prioridade: 'Média', situacao: 'Em avaliação' },
-            { id: 4, nome: 'Local prioritário 04', categoria: 'Arborização', prioridade: 'Alta', situacao: 'Pendente' },
+            { id: 4, nome: 'Local prioritário 04', categoria: 'Plantio', prioridade: 'Alta', situacao: 'Pendente' },
             { id: 5, nome: 'Local prioritário 05', categoria: 'Plantio', prioridade: 'Alta', situacao: 'Pendente' },
             { id: 6, nome: 'Local prioritário 06', categoria: 'Manutenção', prioridade: 'Média', situacao: 'Pendente' }
         ].map(local => ({ ...local, observacao: observacaoExemplo }));
@@ -341,7 +341,7 @@
                     return [...locaisExemplo, ...this.registrados].filter(local => {
                         if (this.filtro === 'verdes' && local.categoria !== 'Área verde') return false;
                         if (this.filtro === 'prioritarios' && local.categoria === 'Área verde') return false;
-                        return normalizar(local.nome + ' ' + local.categoria + ' ' + local.observacao).includes(termo);
+                        return normalizar(local.nome + ' ' + local.categoria).includes(termo);
                     });
                 }
             },
