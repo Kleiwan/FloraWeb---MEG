@@ -420,13 +420,11 @@
                     </div>
                     <div class="grid content-start gap-3">
                         <h2 class="font-bold">Institucional</h2><a class="link link-hover" href="#sobre">Sobre o
-                            projeto</a><a class="link link-hover"
-                            href="#objetivos">Objetivos</a><span>Metodologia</span><a class="link link-hover"
-                            href="#panorama">Fontes de dados</a>
+                            projeto</a><a class="link link-hover" href="institucional.html">Objetivos</a><a class="link link-hover" href="institucional.html">Metodologia</a><a class="link link-hover" href="institucional.html">Fontes de dados</a>
                     </div>
                     <div class="grid content-start gap-3">
-                        <h2 class="font-bold">Informações</h2><span>Privacidade</span><span>Termos de
-                            uso</span><span>Acessibilidade</span><span>Contato</span>
+                        <h2 class="font-bold">Informações</h2><a class="link link-hover" href="informacoes.html">Privacidade</a><a class="link link-hover" href="informacoes.html">Termos de
+                            uso</a><a class="link link-hover" href="informacoes.html">Acessibilidade</a><a class="link link-hover" href="informacoes.html">Contato</a>
                     </div>
                 </div>
             </div>
@@ -440,52 +438,9 @@
         </div>
     </footer>
 
+    <script src="assets/js/busca.js" data-home></script>
+    <script src="assets/js/locais.js"></script>
     <script>
-        function normalizarBusca(texto) {
-            return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
-        }
-
-        Vue.createApp({
-            data() {
-                return {
-                    termo: '',
-                    aberta: false,
-                    destinos: [
-                        ['Panorama do Potengi', '#panorama', 'bairro habitantes vegetação cobertura verde'],
-                        ['Diagnóstico territorial', '#diagnostico', 'indicadores ambientais áreas verdes'],
-                        ['Sobre o Floraweb', '#sobre', 'projeto objetivos arborização'],
-                        ['Ferramentas do Floraweb', '#ferramentas', 'plataforma serviços'],
-                        ['Prioridades no mapa', '#prioridades', 'plantio áreas verdes manutenção'],
-                        ['Mapa interativo', 'mapa.html', 'registrar local mapeamento'],
-                        ['Recomendação de espécies', 'especies.html', 'árvores nativas porte plantio'],
-                        ['Gestão e manutenção', 'gestao.html', 'registros acompanhamento'],
-                        ['Conversas da comunidade', '#comunidade', 'publicações posts'],
-                        ['Fórum', 'forum.html', 'comunidade discussões'],
-                        ['Meu perfil', 'perfil.html', 'conta'],
-                        ['Crie sua conta', 'cadastro.html', 'cadastro participar']
-                    ]
-                };
-            },
-            computed: {
-                resultados() {
-                    const palavras = normalizarBusca(this.termo).split(/\s+/);
-                    return this.destinos.filter(([titulo, , palavrasChave]) => {
-                        const texto = normalizarBusca(titulo + ' ' + palavrasChave);
-                        return palavras.every(palavra => texto.includes(palavra));
-                    });
-                }
-            },
-            methods: {
-                fecharAoSair(evento) {
-                    if (!evento.currentTarget.contains(evento.relatedTarget)) this.aberta = false;
-                },
-                fecharBusca() {
-                    this.$refs.campo.focus();
-                    this.aberta = false;
-                }
-            }
-        }).mount('#busca-floraweb');
-        document.getElementById('busca-floraweb').hidden = false;
 
         Vue.createApp({
             data() {
@@ -566,19 +521,17 @@
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
             }).addTo(mapa);
 
-            const chave = 'floraweb.locais-potengi.v1';
             const marcadores = L.layerGroup().addTo(mapa);
 
             function atualizarPontos() {
                 let registros;
                 try {
-                    registros = JSON.parse(localStorage.getItem(chave) || '[]');
+                    registros = FloraLocais.ler();
                 } catch {
                     return;
                 }
 
                 marcadores.clearLayers();
-                if (!Array.isArray(registros)) return;
 
                 for (const local of registros) {
                     if (!local || !Number.isFinite(local.lat) || !Number.isFinite(local.lng)) continue;
@@ -600,7 +553,7 @@
             atualizarPontos();
             window.addEventListener('pageshow', atualizarPontos);
             window.addEventListener('storage', (evento) => {
-                if (evento.key === chave || evento.key === null) atualizarPontos();
+                if (evento.key === FloraLocais.chave || evento.key === null) atualizarPontos();
             });
         })();
     </script>

@@ -1,7 +1,8 @@
-
 <!doctype html>
 <html lang="pt-BR" data-theme="light">
+
 <head>
+    <link rel="icon" href="assets/favicon.ico">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Meu perfil | Floraweb</title>
@@ -10,87 +11,118 @@
     <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap"
+        rel="stylesheet">
 </head>
+
 <body class="bg-[#F7FAF6] font-['Inter',sans-serif] text-[#173D23]">
     <header class="bg-[#183D23] text-white">
-        <div class="navbar mx-auto min-h-0 xl:min-h-[110px] max-w-[1216px] flex-wrap items-center justify-between gap-3 px-4 py-4 xl:gap-6 xl:px-0">
+        <div
+            class="navbar mx-auto min-h-0 xl:min-h-[110px] max-w-[1216px] flex-wrap items-center justify-between gap-3 px-4 py-4 xl:gap-6 xl:px-0">
             <a href="index.html" class="shrink-0">
-                <img src="assets/marca.png" width="960" height="185" alt="Floraweb — Início" class="block h-auto max-w-full w-[148px] min-[375px]:w-[164px] sm:w-[210px]">
+                <img src="assets/marca.png" width="960" height="185" alt="Floraweb — Início"
+                    class="block h-auto max-w-full w-[148px] min-[375px]:w-[164px] sm:w-[210px]">
             </a>
             <div class="contents xl:flex xl:items-center xl:gap-16">
                 <nav aria-label="Navegação principal" class="order-last w-full xl:order-none xl:w-auto">
-                    <ul class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm sm:gap-x-6 xl:gap-14 xl:text-base">
-                        <li><a href="index.html" class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Início</a></li>
-                        <li><a href="especies.html" class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Explorar</a></li>
-                        <li><a href="gestao.html" class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Arborização</a></li>
-                        <li><a href="forum.html" class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Comunidade</a></li>
+                    <ul
+                        class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm sm:gap-x-6 xl:gap-14 xl:text-base">
+                        <li><a href="index.html"
+                                class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Início</a>
+                        </li>
+                        <li><a href="especies.html"
+                                class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Explorar</a>
+                        </li>
+                        <li><a href="gestao.html"
+                                class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Arborização</a>
+                        </li>
+                        <li><a href="forum.html"
+                                class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Comunidade</a>
+                        </li>
                     </ul>
                 </nav>
                 <div class="flex items-center gap-2 sm:gap-4">
-                    <a href="especies.html#busca-especie" aria-label="Buscar" class="btn h-[42px] w-10 justify-center sm:w-[214px] sm:justify-start gap-2 rounded-lg border border-[#A8CFA9] bg-[#183D23] px-3 text-sm font-normal text-[#E8F3E9] shadow-none transition-colors hover:bg-[#285C35] hover:text-white">
+                    <a href="especies.html#busca-especie" aria-label="Buscar"
+                        class="btn h-[42px] w-10 justify-center sm:w-[214px] sm:justify-start gap-2 rounded-lg border border-[#A8CFA9] bg-[#183D23] px-3 text-sm font-normal text-[#E8F3E9] shadow-none transition-colors hover:bg-[#285C35] hover:text-white">
                         <img src="assets/lupa.png" width="20" height="20" alt="">
                         <span class="hidden sm:inline">Buscar</span>
                     </a>
-                    <a href="perfil.html" aria-label="Meu perfil" class="btn btn-circle size-10 border border-[#A8CFA9] bg-[#183D23] p-0 shadow-none transition-colors hover:bg-[#285C35]">
+                    <a href="perfil.html" aria-label="Meu perfil"
+                        class="btn btn-circle size-10 border border-[#A8CFA9] bg-[#183D23] p-0 shadow-none transition-colors hover:bg-[#285C35]">
                         <img src="assets/Perfil.png" width="24" height="24" alt="">
                     </a>
                 </div>
             </div>
         </div>
     </header>
-    <main id="perfil-app" v-cloak class="mx-auto max-w-[1200px] px-4 pt-8 pb-10 sm:px-6 sm:pt-10 sm:pb-12 [&[v-cloak]]:hidden lg:min-h-[898px] lg:pt-14 min-[1248px]:px-0">
+    <main id="perfil-app" v-cloak
+        class="mx-auto max-w-[1200px] px-4 pt-8 pb-10 sm:px-6 sm:pt-10 sm:pb-12 [&[v-cloak]]:hidden lg:min-h-[898px] lg:pt-14 min-[1248px]:px-0">
         <div class="pl-px">
             <nav aria-label="Localização" class="text-sm sm:text-[18px] leading-[1.4] font-semibold text-[#777777]">
-                <a href="index.html" class="transition-colors hover:text-[#367A46]">Início</a> / <span aria-current="page">Perfil</span>
+                <a href="index.html" class="transition-colors hover:text-[#367A46]">Início</a> / <span
+                    aria-current="page">Perfil</span>
             </nav>
-            <h1 class="font-['Manrope',sans-serif] text-3xl sm:text-[48px] leading-[1.2] font-semibold [font-feature-settings:'salt'_1]">
+            <h1
+                class="font-['Manrope',sans-serif] text-3xl sm:text-[48px] leading-[1.2] font-semibold [font-feature-settings:'salt'_1]">
                 Meu perfil
             </h1>
         </div>
 
         <section aria-labelledby="conta" class="relative mt-6 sm:mt-8 bg-[#E6F1E7]">
-            <div class="flex h-[84px] items-center justify-end overflow-hidden border-b-4 border-[#A8CFA9] bg-[#183D23] pr-3 sm:pr-6" aria-hidden="true">
-                <img src="assets/ramo-perfil.svg" alt="" class="block max-h-full w-auto max-w-[45%] object-contain sm:max-w-none">
+            <div class="flex h-[84px] items-center justify-end overflow-hidden border-b-4 border-[#A8CFA9] bg-[#183D23] pr-3 sm:pr-6"
+                aria-hidden="true">
+                <img src="assets/ramo-perfil.svg" alt=""
+                    class="block max-h-full w-auto max-w-[45%] object-contain sm:max-w-none">
             </div>
 
-            <div class="avatar absolute top-4 left-5 lg:top-6 lg:left-[71px] grid size-24 sm:size-[120px] place-items-center">
+            <div
+                class="avatar absolute top-4 left-5 lg:top-6 lg:left-[71px] grid size-24 sm:size-[120px] place-items-center">
                 <img src="assets/avatar.svg" width="120" height="120" alt="" class="absolute inset-0 size-full">
                 <span class="relative block size-9 sm:size-[44px]">
                     <img src="assets/icone-perfil.svg" width="44" height="44" alt="">
                 </span>
             </div>
 
-            <div class="flex flex-col justify-between gap-5 px-4 pt-10 pb-6 sm:min-h-64 sm:gap-6 sm:px-5 sm:pt-16 sm:pb-8 lg:pt-[5px] lg:pr-20 lg:pb-[38px] lg:pl-[203px]">
+            <div
+                class="flex flex-col justify-between gap-5 px-4 pt-10 pb-6 sm:min-h-64 sm:gap-6 sm:px-5 sm:pt-16 sm:pb-8 lg:pt-[5px] lg:pr-20 lg:pb-[38px] lg:pl-[203px]">
                 <div class="flex flex-col items-start justify-between gap-3 sm:flex-row sm:flex-wrap">
                     <div class="mt-[5px] min-w-0 max-w-full">
-                        <h2 id="conta" class="font-['Manrope',sans-serif] text-xl sm:text-[24px] leading-[1.2] font-bold break-words [font-feature-settings:'salt'_1]">
+                        <h2 id="conta"
+                            class="font-['Manrope',sans-serif] text-xl sm:text-[24px] leading-[1.2] font-bold break-words [font-feature-settings:'salt'_1]">
                             {{ perfil.nome }}
                         </h2>
-                        <p class="text-sm sm:text-[18px] leading-[1.4] font-medium break-words text-[#5F656D]">{{ perfil.bairro }}</p>
+                        <p class="text-sm sm:text-[18px] leading-[1.4] font-medium break-words text-[#5F656D]">{{
+                            perfil.bairro }}</p>
                         <p class="mt-1 text-sm break-all text-[#5F656D]">{{ perfil.email }}</p>
                     </div>
                     <div class="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
-                        <button type="button" @click="abrirEdicao" aria-haspopup="dialog" class="btn h-[45px] w-full sm:w-[135px] rounded-lg border-0 bg-[#285D37] px-0 text-[16px] leading-normal font-semibold text-white shadow-none hover:bg-[#285D37] hover:text-[#A8CFA9]">
+                        <button type="button" @click="abrirEdicao" aria-haspopup="dialog"
+                            class="btn h-[45px] w-full sm:w-[135px] rounded-lg border-0 bg-[#285D37] px-0 text-[16px] leading-normal font-semibold text-white shadow-none hover:bg-[#285D37] hover:text-[#A8CFA9]">
                             Editar perfil
                         </button>
-                        <button type="button" @click="sair" class="btn h-[45px] w-full sm:w-auto rounded-lg border border-[#285D37] bg-transparent px-5 text-[16px] leading-normal font-semibold text-[#285D37] shadow-none hover:bg-[#E8F3E9]">
+                        <button type="button" @click="sair"
+                            class="btn h-[45px] w-full sm:w-auto rounded-lg border border-[#285D37] bg-transparent px-5 text-[16px] leading-normal font-semibold text-[#285D37] shadow-none hover:bg-[#E8F3E9]">
                             Sair
                         </button>
                     </div>
                 </div>
 
-                <ul aria-label="Resumo de atividades" class="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-x-7 sm:gap-y-2 lg:ml-[57px] text-[#484D55]">
+                <ul aria-label="Resumo de atividades"
+                    class="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-x-7 sm:gap-y-2 lg:ml-[57px] text-[#484D55]">
                     <li class="flex min-w-0 flex-col items-center gap-1 sm:flex-row sm:items-end sm:gap-5">
-                        <span class="font-['Manrope',sans-serif] text-2xl sm:text-[32px] leading-[1.2] font-semibold [font-feature-settings:'salt'_1]">0</span>
+                        <span
+                            class="font-['Manrope',sans-serif] text-2xl sm:text-[32px] leading-[1.2] font-semibold [font-feature-settings:'salt'_1]">0</span>
                         <span class="text-xs sm:text-[18px] leading-[1.4]">Publicações</span>
                     </li>
                     <li class="flex min-w-0 flex-col items-center gap-1 sm:flex-row sm:items-end sm:gap-5">
-                        <span class="font-['Manrope',sans-serif] text-2xl sm:text-[32px] leading-[1.2] font-semibold [font-feature-settings:'salt'_1]">0</span>
+                        <span
+                            class="font-['Manrope',sans-serif] text-2xl sm:text-[32px] leading-[1.2] font-semibold [font-feature-settings:'salt'_1]">0</span>
                         <span class="text-xs sm:text-[18px] leading-[1.4]">Registros</span>
                     </li>
                     <li class="flex min-w-0 flex-col items-center gap-1 sm:flex-row sm:items-end sm:gap-5">
-                        <span class="font-['Manrope',sans-serif] text-2xl sm:text-[32px] leading-[1.2] font-semibold [font-feature-settings:'salt'_1]">0</span>
+                        <span
+                            class="font-['Manrope',sans-serif] text-2xl sm:text-[32px] leading-[1.2] font-semibold [font-feature-settings:'salt'_1]">0</span>
                         <span class="text-xs sm:text-[18px] leading-[1.4]">Favoritos</span>
                     </li>
                 </ul>
@@ -99,7 +131,8 @@
         <section aria-labelledby="atividades" class="mt-8 lg:mt-[49px]">
             <h2 id="atividades" class="text-2xl sm:text-[28px] leading-[normal] font-semibold">Minhas atividades</h2>
 
-            <ul aria-label="Categorias de atividades" class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm sm:mt-[26px] sm:gap-x-12 sm:text-[18px] leading-[normal] font-semibold">
+            <ul aria-label="Categorias de atividades"
+                class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm sm:mt-[26px] sm:gap-x-12 sm:text-[18px] leading-[normal] font-semibold">
                 <li><span class="transition-colors hover:text-[#367A46]">Publicações</span></li>
                 <li><span class="transition-colors hover:text-[#367A46]">Registros</span></li>
                 <li><span class="transition-colors hover:text-[#367A46]">Favoritos</span></li>
@@ -107,22 +140,28 @@
 
             <div class="mt-8 lg:mt-[59px] text-[#52665A]">
                 <p class="text-[18px] leading-[normal]">Você ainda não possui atividades.</p>
-                <p class="mt-[18px] text-[16px] leading-[normal]">Explore o mapa ou participe da comunidade para começar.</p>
+                <p class="mt-[18px] text-[16px] leading-[normal]">Explore o mapa ou participe da comunidade para
+                    começar.</p>
             </div>
             <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:mt-[43px]">
-                <a href="mapa.html" class="btn h-12 w-full sm:w-[156px] rounded-lg border-0 bg-[#285C35] px-[22px] text-[16px] leading-[1.4] font-semibold text-[#E8F3E9] shadow-none">
+                <a href="mapa.html"
+                    class="btn h-12 w-full sm:w-[156px] rounded-lg border-0 bg-[#285C35] px-[22px] text-[16px] leading-[1.4] font-semibold text-[#E8F3E9] shadow-none">
                     Explorar mapa
                 </a>
-                <a href="forum.html" class="btn h-12 w-full sm:w-[133px] rounded-lg border-0 bg-[#F7EDE3] px-[22px] text-[16px] leading-[1.4] font-semibold text-[#593A25] shadow-none">
+                <a href="forum.html"
+                    class="btn h-12 w-full sm:w-[133px] rounded-lg border-0 bg-[#F7EDE3] px-[22px] text-[16px] leading-[1.4] font-semibold text-[#593A25] shadow-none">
                     Abrir fórum
                 </a>
             </div>
         </section>
-        <p v-if="aviso" role="status" class="mt-4 rounded-lg bg-[#E8F3E9] px-4 py-3 text-sm text-[#183D23]">{{ aviso }}</p>
+        <p v-if="aviso" role="status" class="mt-4 rounded-lg bg-[#E8F3E9] px-4 py-3 text-sm text-[#183D23]">{{ aviso }}
+        </p>
         <dialog ref="dialogoPerfil" class="modal" aria-labelledby="titulo-modal-perfil" @close="erro = ''">
-            <div class="modal-box w-11/12 max-w-[552px] max-h-[90dvh] overflow-y-auto rounded-2xl bg-white p-4 sm:p-8 text-[#183D23]">
+            <div
+                class="modal-box w-11/12 max-w-[552px] max-h-[90dvh] overflow-y-auto rounded-2xl bg-white p-4 sm:p-8 text-[#183D23]">
                 <p class="text-sm font-semibold text-[#593A25]">Minha conta</p>
-                <h2 id="titulo-modal-perfil" ref="tituloRevisao" tabindex="-1" class="mt-4 font-['Manrope',sans-serif] text-2xl focus:outline-none sm:text-3xl font-semibold">
+                <h2 id="titulo-modal-perfil" ref="tituloRevisao" tabindex="-1"
+                    class="mt-4 font-['Manrope',sans-serif] text-2xl focus:outline-none sm:text-3xl font-semibold">
                     {{ revisando ? 'Revisão · Editar perfil' : 'Editar perfil' }}
                 </h2>
                 <p class="mt-3 text-[#285C35]">
@@ -130,21 +169,28 @@
                 </p>
 
                 <form class="mt-4 grid gap-4" @submit.prevent="confirmar">
-                    <div v-for="campo in campos" :key="campo.id" class="rounded-lg border border-transparent focus-within:border-[#367A46] bg-[#E8F3E9] px-4 py-3">
-                        <label v-if="!revisando" :for="campo.id" class="block text-sm font-semibold text-[#285C35]">{{ campo.rotulo }}</label>
+                    <div v-for="campo in campos" :key="campo.id"
+                        class="rounded-lg border border-transparent focus-within:border-[#367A46] bg-[#E8F3E9] px-4 py-3">
+                        <label v-if="!revisando" :for="campo.id" class="block text-sm font-semibold text-[#285C35]">{{
+                            campo.rotulo }}</label>
                         <p v-else class="text-sm font-semibold text-[#285C35]">{{ campo.rotulo }}</p>
-                        <input v-if="!revisando" :id="campo.id" v-model.trim="rascunho[campo.id]"
-                            type="text" required :maxlength="campo.limite" :autocomplete="campo.autocomplete" class="mt-1 w-full border-0 bg-transparent focus:outline-none focus:shadow-none">
+                        <input v-if="!revisando" :id="campo.id" v-model.trim="rascunho[campo.id]" type="text" required
+                            :maxlength="campo.limite" :autocomplete="campo.autocomplete"
+                            class="mt-1 w-full border-0 bg-transparent focus:outline-none focus:shadow-none">
                         <p v-else class="mt-1 break-words">{{ rascunho[campo.id] }}</p>
                     </div>
 
                     <p v-if="erro" role="alert" class="text-sm text-red-700">{{ erro }}</p>
                     <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                        <button type="submit" class="btn h-12 rounded-lg border-0 bg-[#285C35] px-5 text-base text-white shadow-none hover:bg-[#183D23]">
+                        <button type="submit"
+                            class="btn h-12 rounded-lg border-0 bg-[#285C35] px-5 text-base text-white shadow-none hover:bg-[#183D23]">
                             {{ revisando ? 'Salvar perfil' : 'Revisar perfil' }}
                         </button>
-                        <button v-if="revisando" type="button" @click="voltar" class="btn h-12 rounded-lg border-0 bg-[#F7EDE3] px-5 text-base text-[#593A25] shadow-none">Voltar e editar</button>
-                        <button type="button" @click="$refs.dialogoPerfil.close()" class="btn h-12 rounded-lg border-0 bg-[#F7EDE3] px-5 text-base text-[#593A25] shadow-none">Fechar</button>
+                        <button v-if="revisando" type="button" @click="voltar"
+                            class="btn h-12 rounded-lg border-0 bg-[#F7EDE3] px-5 text-base text-[#593A25] shadow-none">Voltar
+                            e editar</button>
+                        <button type="button" @click="$refs.dialogoPerfil.close()"
+                            class="btn h-12 rounded-lg border-0 bg-[#F7EDE3] px-5 text-base text-[#593A25] shadow-none">Fechar</button>
                     </div>
                 </form>
             </div>
@@ -156,7 +202,8 @@
             <div class="grid gap-8 xl:grid-cols-[331px_1fr] xl:gap-[77px]">
                 <div>
                     <div class="flex items-center gap-[10px]">
-                        <img src="assets/marca.png" width="960" height="185" alt="Floraweb" class="block h-auto max-w-full w-[190px] sm:w-[220px]">
+                        <img src="assets/marca.png" width="960" height="185" alt="Floraweb"
+                            class="block h-auto max-w-full w-[190px] sm:w-[220px]">
                     </div>
                     <p class="mt-[22px] max-w-[306px] text-[14px] leading-[1.4] text-[#E8F3E9]">
                         Arborização e participação comunitária no Potengi, em Natal.
@@ -168,7 +215,8 @@
                         <h2 class="text-[18px] leading-[1.4] font-bold">Plataforma</h2>
                         <ul class="mt-[18px] grid gap-[18px] text-[14px] leading-[1.4]">
                             <li><a href="index.html" class="transition-colors hover:text-[#A8CFA9]">Início</a></li>
-                            <li><a href="mapa.html" class="transition-colors hover:text-[#A8CFA9]">Mapa interativo</a></li>
+                            <li><a href="mapa.html" class="transition-colors hover:text-[#A8CFA9]">Mapa interativo</a>
+                            </li>
                             <li><a href="especies.html" class="transition-colors hover:text-[#A8CFA9]">Espécies</a></li>
                             <li><a href="gestao.html" class="transition-colors hover:text-[#A8CFA9]">Gestão</a></li>
                         </ul>
@@ -177,82 +225,49 @@
                         <h2 class="text-[18px] leading-[1.4] font-bold">Comunidade</h2>
                         <ul class="mt-[18px] grid gap-[18px] text-[14px] leading-[1.4]">
                             <li><a href="forum.html" class="transition-colors hover:text-[#A8CFA9]">Fórum</a></li>
-                            <li><a href="mapa.html" class="transition-colors hover:text-[#A8CFA9]">Registrar local</a></li>
-                            <li><a href="cadastro.html" class="transition-colors hover:text-[#A8CFA9]">Participar</a></li>
-                            <li><a href="perfil.html" class="transition-colors hover:text-[#A8CFA9]">Minha conta</a></li>
+                            <li><a href="mapa.html" class="transition-colors hover:text-[#A8CFA9]">Registrar local</a>
+                            </li>
+                            <li><a href="cadastro.html" class="transition-colors hover:text-[#A8CFA9]">Participar</a>
+                            </li>
+                            <li><a href="perfil.html" class="transition-colors hover:text-[#A8CFA9]">Minha conta</a>
+                            </li>
                         </ul>
                     </section>
                     <section>
                         <h2 class="text-[18px] leading-[1.4] font-bold">Institucional</h2>
                         <ul class="mt-[18px] grid gap-[18px] text-[14px] leading-[1.4]">
                             <li><span class="transition-colors hover:text-[#A8CFA9]">Sobre o projeto</span></li>
-                            <li><span class="transition-colors hover:text-[#A8CFA9]">Objetivos</span></li>
-                            <li><span class="transition-colors hover:text-[#A8CFA9]">Metodologia</span></li>
-                            <li><span class="transition-colors hover:text-[#A8CFA9]">Fontes de dados</span></li>
+                            <li><a class="transition-colors hover:text-[#A8CFA9]" href="institucional.html">Objetivos</a></li>
+                            <li><a class="transition-colors hover:text-[#A8CFA9]" href="institucional.html">Metodologia</a></li>
+                            <li><a class="transition-colors hover:text-[#A8CFA9]" href="institucional.html">Fontes de dados</a></li>
                         </ul>
                     </section>
                     <section>
                         <h2 class="text-[18px] leading-[1.4] font-bold">Informações</h2>
                         <ul class="mt-[18px] grid gap-[18px] text-[14px] leading-[1.4]">
-                            <li><span class="transition-colors hover:text-[#A8CFA9]">Privacidade</span></li>
-                            <li><span class="transition-colors hover:text-[#A8CFA9]">Termos de uso</span></li>
-                            <li><span class="transition-colors hover:text-[#A8CFA9]">Acessibilidade</span></li>
-                            <li><span class="transition-colors hover:text-[#A8CFA9]">Contato</span></li>
+                            <li><a class="transition-colors hover:text-[#A8CFA9]" href="informacoes.html">Privacidade</a></li>
+                            <li><a class="transition-colors hover:text-[#A8CFA9]" href="informacoes.html">Termos de uso</a></li>
+                            <li><a class="transition-colors hover:text-[#A8CFA9]" href="informacoes.html">Acessibilidade</a></li>
+                            <li><a class="transition-colors hover:text-[#A8CFA9]" href="informacoes.html">Contato</a></li>
                         </ul>
                     </section>
                 </div>
             </div>
-            <img src="assets/divisor-rodape.svg" width="1200" height="1" alt="" class="mt-14 block max-w-full lg:mt-[109px]">
-            <div class="mt-7 flex flex-col gap-3 text-center text-[14px] md:flex-row md:flex-wrap md:items-center md:justify-between md:text-left leading-[1.4]">
+            <img src="assets/divisor-rodape.svg" width="1200" height="1" alt=""
+                class="mt-14 block max-w-full lg:mt-[109px]">
+            <div
+                class="mt-7 flex flex-col gap-3 text-center text-[14px] md:flex-row md:flex-wrap md:items-center md:justify-between md:text-left leading-[1.4]">
                 <p>© 2026 Flora Web</p>
                 <p>Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte</p>
                 <p>Natal, RN</p>
             </div>
         </div>
     </footer>
+    <script src="assets/js/sessao.js"></script>
     <script>
         const chaveContas = 'floraweb.contas.v1';
-        const chaveSessao = 'floraweb.sessao.v1';
         const bairroPadrao = 'Potengi · Natal, RN';
 
-        function obterSessaoValida() {
-            const opcoes = [
-                { armazenamento: localStorage, tipo: 'local' },
-                { armazenamento: sessionStorage, tipo: 'sessao' }
-            ];
-
-            for (const opcao of opcoes) {
-                const bruto = opcao.armazenamento.getItem(chaveSessao);
-                if (!bruto) continue;
-
-                let sessao;
-                try {
-                    sessao = JSON.parse(bruto);
-                } catch {
-                    opcao.armazenamento.removeItem(chaveSessao);
-                    continue;
-                }
-
-                if (!sessao || sessao.versao !== 2 || !sessao.email) {
-                    opcao.armazenamento.removeItem(chaveSessao);
-                    continue;
-                }
-
-                if (sessao.lembrar) {
-                    if (opcao.tipo !== 'local' || !sessao.expiraEm || Date.now() > sessao.expiraEm) {
-                        opcao.armazenamento.removeItem(chaveSessao);
-                        continue;
-                    }
-                } else if (opcao.tipo !== 'sessao') {
-                    opcao.armazenamento.removeItem(chaveSessao);
-                    continue;
-                }
-
-                return sessao;
-            }
-
-            return null;
-        }
 
         Vue.createApp({
             data() {
@@ -271,7 +286,7 @@
             },
             mounted() {
                 try {
-                    const sessao = obterSessaoValida();
+                    const sessao = FloraSessao.obter();
                     if (!sessao) {
                         window.location.replace('login.html');
                         return;
@@ -287,8 +302,7 @@
                     );
 
                     if (!conta || !conta.senhaHash || !conta.senhaSalt) {
-                        localStorage.removeItem(chaveSessao);
-                        sessionStorage.removeItem(chaveSessao);
+                        FloraSessao.encerrar();
                         window.location.replace('login.html');
                         return;
                     }
@@ -374,8 +388,7 @@
                 },
                 sair() {
                     try {
-                        localStorage.removeItem(chaveSessao);
-                        sessionStorage.removeItem(chaveSessao);
+                        FloraSessao.encerrar();
                     } finally {
                         window.location.replace('login.html');
                     }
@@ -384,4 +397,5 @@
         }).mount('#perfil-app');
     </script>
 </body>
+
 </html>

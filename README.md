@@ -70,3 +70,8 @@ Essas interações são representadas como relacionamentos N:N com atributos pr�
 ### 6. Decisões de modelagem
 
 O mapa interativo, o diagnóstico territorial e o perfil não constituem entidades independentes, pois utilizam informações das entidades existentes. O modelo possui nove entidades e doze relacionamentos e permanece exclusivamente na etapa conceitual.
+
+
+## Validação dos templates Vue
+
+Na raiz do projeto, execute `node scripts/validar-templates.mjs` para verificar a sintaxe das interpolações `{{ ... }}`. Para executar a checagem automaticamente antes de cada commit, configure o clone uma vez com `git config core.hooksPath .githooks`. O hook verifica o conteúdo preparado para o commit.
