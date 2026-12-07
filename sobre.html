@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sobre nós | Flora Web</title>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            background-image: url(data:image/png;base64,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)
+        }
+    </style>
+    <style>
+        [v-cloak] {
+            display: none
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: Manrope, sans-serif
+        }
+
+        .rotulo {
+            color: #397351;
+            font-weight: 600;
+            font-size: .875em
+        }
+
+        .titulo {
+            font-size: clamp(26px, 2.8vw, 40px);
+            line-height: 1.18;
+            font-weight: 600;
+            margin: .58em 0
+        }
+
+        .card {
+            box-shadow: none
+        }
+    </style>
+</head>
+
+<body class="bg-[#F6F1DF] font-['Inter',sans-serif] text-[#103F33]">
+    <header class="bg-[#042222] bg-[url(assets/textura-jardim.png)] text-white">
+        <div
+            class="navbar mx-auto min-h-0 max-w-[1216px] flex-wrap items-center justify-between gap-3 px-4 py-3 xl:min-h-[110px] xl:gap-6 xl:py-4 xl:pl-0 xl:pr-12">
+            <a href="index.html" class="shrink-0">
+                <img src="assets/marca.png" width="166" height="29" alt="Floraweb"
+                    class="block h-auto w-28 object-contain object-left min-[375px]:w-36 sm:w-[166px]">
+            </a>
+            <div class="contents xl:flex xl:items-center xl:gap-14 2xl:gap-20">
+                <nav aria-label="Navegação principal" class="order-last w-full xl:order-none xl:w-auto">
+                    <ul
+                        class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm sm:gap-x-8 xl:gap-9 xl:text-base 2xl:gap-[60px]">
+                        <li><a href="index.html"
+                                class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Início</a>
+                        </li>
+                        <li><a href="especies.html"
+                                class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Explorar</a>
+                        </li>
+                        <li><a href="gestao.html"
+                                class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Arborização</a>
+                        </li>
+                        <li><a href="forum.html"
+                                class="relative inline-block py-2 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:scale-x-0 after:bg-[#A8CFA9] after:transition-transform hover:text-[#A8CFA9] hover:after:scale-x-100 focus-visible:text-[#A8CFA9] focus-visible:after:scale-x-100">Comunidade</a>
+                        </li>
+                    </ul>
+                </nav>
+                <div class="flex shrink-0 items-center gap-2 sm:gap-5">
+                    <div id="busca-floraweb" class="relative z-30" hidden>
+                        <form role="search" @submit.prevent="aberta = true" @focusout="fecharAoSair"
+                            @keydown.esc="fecharBusca">
+                            <label
+                                class="flex h-[42px] w-24 items-center gap-1 min-[375px]:w-28 sm:w-[214px] sm:gap-2 rounded-lg border border-[#A8CFA9] bg-[#183D23] px-2 sm:px-3 focus-within:ring-2 focus-within:ring-[#A8CFA9]">
+                                <svg class="size-5 shrink-0 text-[#A8CFA9]" viewBox="0 0 20 20" fill="none"
+                                    aria-hidden="true">
+                                    <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.7" />
+                                    <path d="M13 13l5 5" stroke="currentColor" stroke-width="1.7"
+                                        stroke-linecap="round" />
+                                </svg>
+                                <input ref="campo" v-model="termo" type="text" role="searchbox" inputmode="search"
+                                    aria-label="Buscar no Floraweb" aria-controls="resultados-busca"
+                                    placeholder="Buscar" autocomplete="off"
+                                    class="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-sm text-[#E8F3E9] shadow-none outline-none placeholder:text-[#E8F3E9]"
+                                    @focus="aberta = true" @input="aberta = true">
+                            </label>
+                            <div id="resultados-busca" v-if="aberta && termo.trim()"
+                                class="absolute right-0 top-full mt-2 max-h-72 w-56 max-w-[calc(100vw-2rem)] overflow-auto sm:right-auto sm:left-0 sm:w-64 rounded-lg bg-[#FCF8E9] p-2 text-sm text-[#183D23] shadow-lg">
+                                <p class="sr-only" role="status">{{ resultados.length }} resultados</p>
+                                <ul v-if="resultados.length" aria-label="Resultados da busca">
+                                    <li v-for="item in resultados" :key="item[0]">
+                                        <a :href="item[1]"
+                                            class="block rounded px-3 py-2 hover:bg-[#D3EFD5] focus-visible:bg-[#D3EFD5]"
+                                            @click="aberta = false">{{ item[0] }}</a>
+                                    </li>
+                                </ul>
+                                <p v-else class="px-3 py-2">Nenhum resultado encontrado.</p>
+                            </div>
+                        </form>
+                    </div>
+                    <a href="perfil.html" aria-label="Meu perfil"
+                        class="btn btn-circle size-10 border border-[#A8CFA9] bg-[#183D23] p-0 shadow-none transition-colors hover:bg-[#285C35]">
+                        <img src="assets/usuario.svg" width="24" height="24" alt="">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main id="sobre"
+        class="mx-auto w-[90%] max-w-[1226px] py-10 text-base leading-[1.22] md:w-[85.2%] md:py-[5vw] md:text-[clamp(14px,1.27vw,18px)]">
+        <section>
+            <p class="rotulo">Sobre o Flora Web</p>
+            <h1 class="my-[.52em] text-[clamp(36px,3.94vw,57px)] leading-[1.08] font-semibold">Tecnologia que cria
+                raízes.</h1>
+            <div class="grid items-start gap-6 md:grid-cols-[1.34fr_1fr] md:gap-[5%]">
+                <div class="space-y-3.5">
+                    <p>O Flora Web é um projeto acadêmico desenvolvido no IFRN que busca aproximar a tecnologia das
+                        questões ambientais presentes no espaço urbano. Nosso ponto de partida é o bairro Potengi, na
+                        Zona Norte de Natal, onde a arborização pode contribuir para a qualidade de vida e a relação da
+                        comunidade com os espaços públicos.</p>
+                    <p>A plataforma reúne informações territoriais, recomendações de espécies, registros de locais e
+                        acompanhamento de manutenção em um ambiente acessível. Mais do que apresentar dados, queremos
+                        incentivar a participação das pessoas na construção de um bairro mais sustentável.</p>
+                </div>
+                <aside class="card gap-[1em] rounded-2xl bg-[#285C35] p-[1.65em] text-[#FFFCF3]">
+                    <p class="text-[.75em] font-bold text-[#AFD0B1]">NOSSO PROPÓSITO</p>
+                    <h2 class="text-[2em] leading-[1.3] font-semibold">Conhecer para<br> transformar.</h2>
+                    <p>Educação, informação ambiental e participação comunitária.</p>
+                </aside>
+            </div>
+        </section>
+        <section class="mt-[2.2em]">
+            <p class="rotulo">O que nos move</p>
+            <h2 class="titulo">Três princípios, um propósito.</h2>
+            <div class="grid items-start gap-[1.35em] md:grid-cols-3">
+                <article v-for="([titulo, texto], i) in principios" :key="titulo"
+                    class="card gap-[.8em] rounded-xl bg-[#FFFDF4] px-[1.1em] py-[1.3em]">
+                    <span class="text-[.875em] font-bold text-[#347B45]">0{{ i+1 }}</span>
+                    <h3 class="text-[1.3em] font-bold">{{ titulo }}</h3>
+                    <p>{{ texto }}</p>
+                </article>
+            </div>
+        </section>
+        <section class="mt-[2.2em]">
+            <p class="rotulo">Da ideia à prática</p>
+            <h2 class="titulo">Como o projeto funciona</h2>
+            <p class="max-w-[53em]">Nossa proposta combina diagnóstico, planejamento e participação. Cada recurso da
+                plataforma faz parte desse percurso.</p>
+            <div class="mt-[1em] grid gap-[1.35em] sm:grid-cols-2 lg:grid-cols-4">
+                <article v-for="([titulo, texto], i) in etapas" :key="titulo"
+                    class="card gap-[.55em] rounded-xl bg-[#F7EDE2] px-[1.1em] py-[1.45em]">
+                    <span class="text-[1.6em] font-semibold text-[#935B32]">0{{ i+1 }}</span>
+                    <h3 class="font-bold">{{ titulo }}</h3>
+                    <p class="text-[.875em]">{{ texto }}</p>
+                </article>
+            </div>
+        </section>
+        <section class="mt-[2.2em]" aria-labelledby="equipe">
+            <p class="rotulo">Nossa equipe</p>
+            <h2 id="equipe" class="my-[.34em] text-[clamp(30px,3.25vw,47px)] font-semibold">Quem faz o Flora Web
+                acontecer</h2>
+            <p class="max-w-[49em]">Conheça as dez pessoas que colaboram para transformar esta ideia em um projeto de
+                tecnologia e sustentabilidade.</p>
+            <div class="mt-[2.1em] overflow-hidden">
+                <div class="flex transition-transform duration-500 ease-in-out motion-reduce:transition-none"
+                    :style="{transform: 'translateX(-' + pagina * 100 + '%)'}">
+                    <div v-for="grupo in 2" :key="grupo" :inert="grupo !== pagina + 1"
+                        class="grid w-full shrink-0 grid-cols-2 items-start gap-[1.3em] sm:grid-cols-3 lg:grid-cols-5">
+                        <article v-for="p in equipe.slice((grupo-1)*5, grupo*5)" :key="p.nome"
+                            class="card rounded-xl bg-[#FFFDF4] p-[.45em]">
+                            <div class="group relative grid aspect-[5/6] place-items-center overflow-hidden rounded-lg bg-[#E8F3E9]"
+                                tabindex="0" :aria-label="'Contatos de ' + p.nome"
+                                @click.self="$event.currentTarget.focus()">
+                                <img v-if="p.foto" :src="p.foto" :alt="p.nome"
+                                    class="pointer-events-none size-full object-cover">
+                                <span v-else
+                                    class="pointer-events-none text-[.8em] pointer-events-none text-[#397351]">Foto</span>
+                                <div
+                                    class="invisible absolute inset-0 flex translate-y-full items-center justify-center gap-2 bg-black/75 transition-[translate,visibility] duration-300 group-hover:visible group-hover:translate-y-0 group-focus-within:visible group-focus-within:translate-y-0 motion-reduce:transition-none text-white">
+                                    <component v-for="canal in canais" :key="canal.id" :is="p[canal.id] ? 'a' : 'span'"
+                                        :href="p[canal.id] || undefined"
+                                        :aria-label="canal.nome + (p[canal.id] ? '' : ' indisponível')"
+                                        :title="p[canal.id] ? canal.nome : canal.nome + ' ainda não informado'"
+                                        class="grid size-9 place-items-center rounded-full border transition-colors hover:bg-white hover:text-[#103F33] focus-visible:bg-white focus-visible:text-[#103F33]">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                            stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                            <template v-if="canal.id === 'email'">
+                                                <rect x="2" y="4" width="20" height="16" rx="3" />
+                                                <path d="m3 6 9 7 9-7" />
+                                            </template>
+                                            <template v-else>
+                                                <rect x="2" y="2" width="20" height="20" rx="6" />
+                                                <circle cx="12" cy="12" r="4.5" />
+                                                <circle cx="18" cy="6" r=".7" />
+                                            </template>
+                                        </svg>
+                                    </component>
+                                </div>
+                            </div>
+                            <div class="px-[.42em] pt-[.8em] pb-[.55em]">
+                                <p class="font-bold">{{ p.nome }}</p>
+                                <p class="my-1 text-[.78em]">Equipe Flora Web</p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-[4em] flex items-center justify-between">
+                <div class="flex items-center gap-2"><span v-for="n in 2" :key="n" class="h-1.5 rounded-full"
+                        :class="pagina === n-1 ? 'w-7 bg-[#347B45]' : 'w-1.5 bg-[#A8CFA9]'"></span><span
+                        class="text-[.78em]" aria-live="polite">10 integrantes · 2 grupos<span class="sr-only"> · Grupo
+                            {{ pagina+1 }}</span></span></div>
+                <div class="flex gap-2"><button v-for="(seta,i) in ['←','→']" :key="seta"
+                        class="btn btn-circle border-0 text-xl shadow-none"
+                        :class="i ? 'bg-[#347B45] text-white' : 'bg-[#E8F3E9] text-[#103F33]'"
+                        :aria-label="i ? 'Próximo grupo' : 'Grupo anterior'" @click="pagina = 1-pagina">{{ seta
+                        }}</button></div>
+            </div>
+        </section>
+        <section class="mt-[2.2em]">
+            <p class="rotulo">Transparência e colaboração</p>
+            <h2 class="titulo">Acompanhe nosso trabalho.</h2>
+            <p class="max-w-[52em]">Conheça as decisões de design, acompanhe o desenvolvimento da plataforma e
+                compartilhe sugestões com a equipe.</p>
+            <div class="mt-[1em] grid max-w-[62.6em] gap-[1.1em] sm:grid-cols-2">
+                <component v-for="item in links" :is="item.url ? 'a' : 'div'" :href="item.url" :key="item.titulo"
+                    class="card gap-1.5 rounded-lg bg-[#FFFDF4] p-[1.3em] transition-colors hover:bg-[#285C35] hover:text-white focus-visible:bg-[#285C35] focus-visible:text-white">
+                    <strong>{{ item.titulo }} ↗</strong><small>{{ item.texto }}</small>
+                </component>
+            </div>
+            <p class="mt-[1.4em] text-[.78em]">E-mail e Instagram demonstrativos; substituir pelos canais oficiais. O
+                endereço do repositório ainda não foi informado.</p>
+        </section>
+        <footer class="mt-[2.2em] rounded-2xl bg-[#285C35] p-[2em] text-[#FFFDF4]">
+            <h2 class="titulo !mt-0 !mb-[.4em]">O futuro verde começa com a gente.</h2>
+            <p>O Flora Web é um convite para conhecer, cuidar e transformar o lugar onde vivemos.</p>
+        </footer>
+    </main>
+    <footer id="rodape" class="bg-[url(assets/textura-jardim.png)] bg-[#132E29] px-4 py-8 text-white sm:px-6 sm:py-10">
+        <div class="mx-auto max-w-7xl">
+            <div class="grid gap-8 lg:grid-cols-3">
+                <div>
+                    <a href="index.html" class="flex items-center gap-3 text-3xl font-semibold"><img
+                            src="assets/folha-footer.svg" width="50" height="50" alt="">Floraweb</a>
+                    <p class="mt-4 max-w-xs text-sm text-[#E8F3E9]">Arborização e participação comunitária no Potengi,
+                        em Natal.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-5 text-sm sm:grid-cols-4 sm:gap-6 lg:col-span-2">
+                    <div class="grid content-start gap-3">
+                        <h2 class="font-bold">Plataforma</h2><a class="link link-hover" href="index.html">Início</a><a
+                            class="link link-hover" href="mapa.html">Mapa interativo</a><a class="link link-hover"
+                            href="especies.html">Espécies</a><a class="link link-hover" href="gestao.html">Gestão</a>
+                    </div>
+                    <div class="grid content-start gap-3">
+                        <h2 class="font-bold">Comunidade</h2><a class="link link-hover" href="forum.html">Fórum</a><a
+                            class="link link-hover" href="mapa.html">Registrar local</a><a class="link link-hover"
+                            href="#participacao">Participar</a><a class="link link-hover" href="perfil.html">Minha
+                            conta</a>
+                    </div>
+                    <div class="grid content-start gap-3">
+                        <h2 class="font-bold">Institucional</h2><a class="link link-hover" href="#sobre">Sobre o
+                            projeto</a><a class="link link-hover"
+                            href="#objetivos">Objetivos</a><span>Metodologia</span><a class="link link-hover"
+                            href="#panorama">Fontes de dados</a>
+                    </div>
+                    <div class="grid content-start gap-3">
+                        <h2 class="font-bold">Informações</h2><span>Privacidade</span><span>Termos de
+                            uso</span><span>Acessibilidade</span><span>Contato</span>
+                    </div>
+                </div>
+            </div>
+            <hr class="mt-12 border-[#A7ACB4]">
+            <div
+                class="mt-6 flex flex-col gap-3 text-sm sm:flex-row sm:flex-wrap sm:justify-between hover:text-[#A8CFA9]">
+                <p>© 2026 Flora Web</p>
+                <p>Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Norte</p>
+                <p>Natal, RN</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        Vue.createApp({
+            data() {
+                return {
+                    pagina: 0,
+                    principios: [
+                        ['Conhecimento', 'Organizar informações ambientais para tornar o território mais compreensível.'],
+                        ['Sustentabilidade', 'Incentivar escolhas responsáveis de arborização com as áreas verdes.'],
+                        ['Comunidade', 'Dar espaço à colaboração, ao diálogo e à participação dos moradores.']
+                    ],
+                    etapas: [
+                        ['Mapear', 'Identificar locais e compreender o bairro.'],
+                        ['Planejar', 'Consultar informações e espécies adequadas.'],
+                        ['Acompanhar', 'Registrar necessidades e acompanhar ações.'],
+                        ['Colaborar', 'Trocar experiências e fortalecer a comunidade.']
+                    ],
+                    equipe: Array.from({ length: 10 }, (_, i) => ({
+                        nome: 'Integrante ' + String(i + 1).padStart(2, '0'),
+                        foto: '', email: '', instagram: ''
+                    })),
+                    canais: [{ id: 'email', nome: 'E-mail' }, { id: 'instagram', nome: 'Instagram' }],
+                    links: [
+                        { titulo: 'Ver projeto no Figma', texto: 'Protótipos, identidade visual e interfaces', url: 'https://www.figma.com/design/EJC1SsoQME4Mm1FW9p6zEG/Flora-Web---MEG' },
+                        { titulo: 'Acessar GitHub', texto: 'Código-fonte · link a definir' },
+                        { titulo: 'Enviar e-mail', texto: 'contato@floraweb.example' },
+                        { titulo: 'Acompanhar Instagram', texto: '@floraweb.projeto · exemplo fictício' }
+                    ]
+                };
+            }
+        }).mount('#sobre');
+    </script>
+</body>
+
+</html>
