@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Login | Floraweb</title>
+  <title>login</title>
   <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
   <script src="https://cdn.jsdelivr.net/npm/vue@3.5.13/dist/vue.global.prod.js"></script>
@@ -11,61 +11,76 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
 </head>
-<body class="font-['Inter',sans-serif] text-[#183D23]">
+<body class="bg-[#FAF4E6] font-['Inter',sans-serif] text-[#183D23]">
   <main id="app" class="grid min-h-screen lg:grid-cols-2">
-    <aside aria-labelledby="titulo-apresentacao" class="flex items-center bg-[#042222] bg-[url(assets/textura-jardim.png)] px-6 py-8 text-[#F5F6E7] lg:px-12 lg:py-12">
+    <aside aria-labelledby="titulo-apresentacao"
+      class="flex items-center bg-[#042222] bg-[url(assets/textura-jardim.png)] bg-repeat px-6 py-8 text-[#F5F6E7] sm:px-10 lg:px-12 lg:py-12">
       <div class="mx-auto w-full max-w-xl">
         <a href="index.html" class="inline-block">
           <img src="assets/Marca.png" width="166" height="29" alt="Floraweb — Início">
         </a>
+
         <p class="mt-7 font-semibold text-[#A8CFA9] lg:mt-10">Bem-vindo ao Floraweb</p>
-        <h2 id="titulo-apresentacao" class="mt-2 font-['Manrope',sans-serif] text-3xl leading-tight font-bold sm:text-4xl xl:text-5xl">
+        <h2 id="titulo-apresentacao"
+          class="mt-2 font-['Manrope',sans-serif] text-3xl leading-tight font-bold sm:text-4xl xl:text-5xl">
           Continue acompanhando o verde do bairro
         </h2>
         <p class="mt-4 max-w-md text-[#E8F3E9] sm:text-lg">
           Acesse sua conta e continue ajudando a mapear o bairro Potengi.
         </p>
-        <img src="assets/cadastro-potengi.png" alt="Ilustração de casas e árvores no Potengi" class="mt-6 hidden h-auto w-full sm:block lg:mt-8">
+
+        <img src="assets/cadastro-potengi.png" alt="Ilustração de casas e árvores no Potengi"
+          class="mt-6 hidden h-auto w-full sm:block lg:mt-8">
         <p class="mt-5 text-sm text-[#A8CFA9]">Potengi, Natal — RN</p>
       </div>
     </aside>
-
-    <section aria-labelledby="titulo-login" class="flex items-center bg-[#FAF4E6] bg-[url(assets/textura-jardim.png)] px-6 py-10 lg:px-12">
+    <section aria-labelledby="titulo-login"
+      class="flex items-center bg-[#FAF4E6] bg-[url(assets/textura-jardim.png)] bg-repeat px-6 py-10 sm:px-10 lg:px-12">
       <div class="mx-auto w-full max-w-lg">
-        <h1 id="titulo-login" class="font-['Manrope',sans-serif] text-4xl leading-tight font-bold sm:text-5xl">Bem-vindo de volta</h1>
+        <h1 id="titulo-login"
+          class="font-['Manrope',sans-serif] text-4xl leading-tight font-bold text-[#183D23] sm:text-5xl">
+          Bem-vindo de volta
+        </h1>
 
-        <form id="form-login" @submit.prevent="entrar" method="post" class="mt-6 grid gap-6">
+        <form id="form-login" @submit.prevent="entrar" method="post" class="mt-8 grid gap-6">
           <div class="grid gap-5">
             <div class="grid gap-2.5">
-              <label for="email" class="font-medium">E-mail</label>
-              <input id="email" name="email" v-model.trim="email" type="email" autocomplete="username" placeholder="Seu e-mail" required
-                class="input h-12 w-full rounded-lg border-[#657667] bg-[#FFFCF2] px-5 text-sm placeholder:text-[#285C35]">
+              <label for="email" class="font-semibold">E-mail</label>
+              <input id="email" name="email" v-model.trim="email" type="email"
+                autocomplete="username" placeholder="Seu e-mail" required
+                class="input h-12 w-full rounded-lg border-[#AFC3AF] bg-[#FCF8E9] px-5 text-sm shadow-none placeholder:text-[#52665A] focus:border-[#285C35] focus:outline-[#285C35]">
             </div>
 
             <div class="grid gap-2.5">
-              <label for="senha" class="font-medium">Senha</label>
-              <input id="senha" name="senha" type="password" autocomplete="current-password" placeholder="Sua senha" minlength="8" required
-                class="input h-12 w-full rounded-lg border-[#657667] bg-[#FFFCF2] px-5 text-sm placeholder:text-[#285C35]">
+              <label for="senha" class="font-semibold">Senha</label>
+              <input id="senha" name="senha" type="password" autocomplete="current-password"
+                placeholder="Sua senha" minlength="8" required
+                class="input h-12 w-full rounded-lg border-[#AFC3AF] bg-[#FCF8E9] px-5 text-sm shadow-none placeholder:text-[#52665A] focus:border-[#285C35] focus:outline-[#285C35]">
             </div>
           </div>
 
-          <div class="text-sm">
-            <label class="flex cursor-pointer items-center gap-3">
-              <input id="lembrar" name="lembrar" v-model="lembrar" type="checkbox" class="checkbox size-5 rounded border-[#A8CFA9] bg-[#E6F1E7] checked:border-[#285C35] checked:bg-[#285C35] checked:text-white">
-              <span>Lembrar de mim</span>
-            </label>
-          </div>
-
+          <label class="flex w-fit cursor-pointer items-center gap-3 text-sm">
+            <input id="lembrar" name="lembrar" v-model="lembrar" type="checkbox"
+              class="checkbox size-5 rounded border-[#AFC3AF] bg-[#E8F3E9] checked:border-[#285C35] checked:bg-[#285C35] checked:text-white">
+            <span>Lembrar de mim</span>
+          </label>
 
           <div class="grid gap-3 text-center">
-            <button type="submit" class="btn h-12 w-full rounded-2xl border-0 bg-[#285C35] text-lg font-bold text-[#E8F3E9] shadow-none hover:bg-[#183D23]">Entrar</button>
-            <p class="text-sm">Não tem conta? <a href="cadastro.html" class="font-semibold text-[#285C35] hover:underline">Cadastre-se</a></p>
+            <button type="submit"
+              class="btn h-12 w-full justify-center rounded-xl border-0 bg-[#0A4C38] text-lg font-bold text-[#F5F6E7] shadow-none transition-colors hover:bg-[#183D23]">
+              Entrar
+            </button>
+            <p class="text-sm">
+              Não tem conta?
+              <a href="cadastro.html" class="font-semibold text-[#285C35] hover:text-[#367A46] hover:underline">
+                Cadastre-se
+              </a>
+            </p>
           </div>
         </form>
       </div>
     </section>
   </main>
-
   <script>
     const chaveEmail = 'floraweb-email-lembrado';
 
@@ -78,7 +93,6 @@
           this.email = localStorage.getItem(chaveEmail) || '';
           this.lembrar = Boolean(this.email);
         } catch {
-          // O e-mail é opcional no armazenamento do navegador.
         }
       },
       methods: {
