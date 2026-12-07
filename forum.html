@@ -58,7 +58,6 @@
         </div>
     </header>
     <div id="forum-app">
-    
 
     <main class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-10 lg:py-16 [&[v-cloak]]:hidden" v-cloak>
         <div class="grid items-end gap-5 xl:grid-cols-4 lg:gap-7">
@@ -158,7 +157,7 @@
                 </section>
             </aside>
         </div>
-        <dialog ref="modalPublicacao" class="modal" aria-labelledby="titulo-modal-publicacao">
+        <dialog ref="modalPublicacao" class="modal" aria-labelledby="titulo-modal-publicacao" @close="erroPublicacao = ''">
         <div class="modal-box bg-[#FCF8E9] text-[#183D23]">
             <h2 id="titulo-modal-publicacao" class="text-xl font-bold">Nova publicação</h2>
             <form @submit.prevent="publicar" class="mt-4 grid gap-4">
@@ -182,6 +181,7 @@
                 <p v-if="erroPublicacao" role="alert" class="text-sm">{{ erroPublicacao }}</p>
             </form>
         </div>
+        <form method="dialog" class="modal-backdrop"><button aria-label="Fechar janela">Fechar</button></form>
     </dialog>
     </main>
     </div>
@@ -309,7 +309,8 @@
                     const { titulo, categoria, texto } = this.rascunho;
                     if (!titulo || !texto || !this.categoriasPublicacao.includes(categoria)) return;
 
-                    const publicacao = { id: crypto.randomUUID(), titulo, categoria, texto, local: true };
+                    const id = window.crypto?.randomUUID ? crypto.randomUUID() : 'local-' + Date.now();
+                    const publicacao = { id, titulo, categoria, texto, local: true };
                     try {
                         const locais = JSON.parse(localStorage.getItem('floraweb.forum.publicacoes.v1') || '[]');
                         localStorage.setItem('floraweb.forum.publicacoes.v1', JSON.stringify([publicacao, ...locais]));
