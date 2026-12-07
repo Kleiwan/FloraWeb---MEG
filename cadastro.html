@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cadastro</title>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+</head>
+<body class="font-['Inter',sans-serif] text-[#183D23]">
+  <main class="grid min-h-screen lg:grid-cols-2">
+    <aside aria-labelledby="titulo-apresentacao" class="flex items-center bg-[#042222] bg-[url(assets/textura-jardim.png)] px-6 py-8 text-[#F5F6E7] lg:px-12 lg:py-12">
+      <div class="mx-auto w-full max-w-xl">
+        <a href="index.html" class="inline-block">
+          <img src="assets/Marca.png" width="166" height="29" alt="Floraweb — Início">
+        </a>
+        <p class="mt-7 font-semibold text-[#A8CFA9] lg:mt-10">Arborização no Potengi</p>
+        <h2 id="titulo-apresentacao" class="mt-2 font-['Manrope',sans-serif] text-3xl leading-tight font-bold sm:text-4xl xl:text-5xl">
+          Mapeie, cuide e transforme seu bairro.
+        </h2>
+        <p class="mt-4 max-w-md text-[#E8F3E9] sm:text-lg">
+          Ninguém conhece as ruas do bairro melhor do que quem passa por elas todos os dias. Entre para o Floraweb e ajude a mudar a paisagem do Potengi.
+        </p>
+        <img src="assets/cadastro-potengi.png" alt="Ilustração de casas e árvores no Potengi" class="mt-6 hidden h-auto w-full sm:block lg:mt-8">
+        <p class="mt-5 text-sm text-[#A8CFA9]">Potengi, Natal — RN</p>
+      </div>
+    </aside>
+
+    <section aria-labelledby="titulo-cadastro" class="flex items-center bg-[#FAF4E6] bg-[url(assets/textura-jardim.png)] px-6 py-10 lg:px-12">
+      <div class="mx-auto w-full max-w-lg">
+        <h1 id="titulo-cadastro" class="font-['Manrope',sans-serif] text-4xl font-bold sm:text-5xl">Crie sua conta</h1>
+        <p class="mt-3 text-[#52665A]">Preencha seus dados para começar.</p>
+
+        <form id="form-cadastro" method="post" class="mt-6 grid gap-6">
+          <div class="grid gap-5">
+            <div class="grid gap-2.5">
+              <label for="nome" class="font-medium">Nome completo</label>
+              <input id="nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome" required class="input h-12 w-full rounded-lg border-[#657667] bg-[#FFFCF2] px-5 text-sm placeholder:text-[#285C35]">
+            </div>
+            <div class="grid gap-2.5">
+              <label for="email" class="font-medium">E-mail</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="Seu e-mail" required class="input h-12 w-full rounded-lg border-[#657667] bg-[#FFFCF2] px-5 text-sm placeholder:text-[#285C35]">
+            </div>
+            <div class="grid gap-2.5">
+              <label for="senha" class="font-medium">Senha</label>
+              <div class="relative">
+                <input id="senha" name="senha" type="password" autocomplete="new-password" placeholder="Crie uma senha" minlength="8" required class="input h-12 w-full rounded-lg border-[#657667] bg-[#FFFCF2] pr-16 pl-5 text-sm placeholder:text-[#285C35]">
+                <button type="button" aria-controls="senha" aria-label="Mostrar senha" aria-pressed="false" class="btn btn-ghost btn-square absolute top-1/2 right-2 z-10 size-10 -translate-y-1/2 hover:bg-[#E8F3E9] aria-pressed:bg-[#E8F3E9]">
+                  <img src="assets/olho-senha.svg" width="20" height="20" alt="">
+                </button>
+              </div>
+            </div>
+            <div class="grid gap-2.5">
+              <label for="confirmar-senha" class="font-medium">Confirmar senha</label>
+              <div class="relative">
+                <input id="confirmar-senha" name="confirmar-senha" type="password" autocomplete="new-password" placeholder="Repita sua senha" required class="input h-12 w-full rounded-lg border-[#657667] bg-[#FFFCF2] pr-16 pl-5 text-sm placeholder:text-[#285C35]">
+                <button type="button" aria-controls="confirmar-senha" aria-label="Mostrar confirmação de senha" aria-pressed="false" class="btn btn-ghost btn-square absolute top-1/2 right-2 z-10 size-10 -translate-y-1/2 hover:bg-[#E8F3E9] aria-pressed:bg-[#E8F3E9]">
+                  <img src="assets/olho-senha.svg" width="20" height="20" alt="">
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <label class="flex w-fit cursor-pointer items-center gap-3 text-sm">
+            <input name="termos" type="checkbox" required class="checkbox size-5 rounded border-[#A8CFA9] bg-[#E6F1E7] checked:border-[#285C35] checked:bg-[#285C35] checked:text-white">
+            <span>Aceito os termos de uso</span>
+          </label>
+          <div class="grid gap-3 text-center">
+            <button type="submit" class="btn flex h-12 w-full items-center justify-center rounded-2xl border-0 bg-[#285C35] text-center text-lg font-bold text-[#E8F3E9] shadow-none hover:bg-[#183D23]">Criar conta</button>
+            <p class="text-sm">Já tem conta? <a href="login.html" class="font-semibold text-[#285C35] transition-colors hover:text-[#367A46] hover:underline">Entre</a></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <script>
+    const formulario = document.getElementById('form-cadastro');
+
+    const senha = document.getElementById('senha');
+    const confirmacao = document.getElementById('confirmar-senha');
+
+    formulario.addEventListener('input', () => {
+      confirmacao.setCustomValidity('');
+    });
+
+    formulario.addEventListener('submit', (evento) => {
+      evento.preventDefault();
+
+      if (senha.value !== confirmacao.value) {
+        confirmacao.setCustomValidity('As senhas precisam ser iguais.');
+        confirmacao.reportValidity();
+        return;
+      }
+
+      window.location.href = 'index.html';
+    });
+
+    for (const botao of formulario.querySelectorAll('button[aria-controls]')) {
+      const campo = document.getElementById(botao.getAttribute('aria-controls'));
+
+      botao.addEventListener('click', () => {
+        const mostrar = campo.type === 'password';
+        campo.type = mostrar ? 'text' : 'password';
+        botao.setAttribute('aria-pressed', String(mostrar));
+      });
+    }
+  </script>
+</body>
+</html>
