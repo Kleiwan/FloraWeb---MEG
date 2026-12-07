@@ -1,0 +1,14 @@
+{
+  "name": "floraweb-banco",
+  "private": true,
+  "scripts": {
+    "db:validar": "prisma validate --schema ./schema.prisma",
+    "db:gerar": "prisma generate --schema ./schema.prisma"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.0"
+  },
+  "devDependencies": {
+    "prisma": "6.19.0"
+  }
+}
