@@ -7,6 +7,8 @@
     <link href="https://cdn.jsdelivr.net/npm/daisyui@5.8.3" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
     <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
@@ -104,10 +106,13 @@
             <p v-if="aviso" role="status" class="mt-3 rounded-lg bg-[#E8F3E9] p-3 text-sm text-[#183D23]">{{ aviso }}</p>
         </section>
 
-        <figure aria-label="Mapa ilustrativo do bairro Potengi" class="order-1 min-w-0 relative bg-[#E8F3E9] lg:order-none lg:col-span-5">
-            <img src="assets/mapa-potengi.svg" width="912" height="790" alt="Mapa esquemático do Potengi com seis pontos demonstrativos numerados." class="block h-auto w-full">
-            <figcaption class="px-4 py-2 text-xs font-semibold text-[#183D23] lg:absolute lg:right-3 lg:bottom-8 lg:left-5 lg:p-0 sm:text-sm">
-                Mapa ilustrativo · registros demonstrativos
+        <figure aria-label="Mapa interativo do bairro Potengi" class="order-1 min-w-0 relative bg-[#E8F3E9] lg:order-none lg:col-span-5">
+            <div ref="mapaGeografico" role="application" aria-label="Mapa do Potengi. Arraste para mover, use + e - para ampliar ou reduzir." :hidden="mapaIndisponivel" class="relative z-0 h-[320px] w-full sm:h-[420px] lg:h-[700px]"></div>
+            <img v-if="mapaIndisponivel" src="assets/mapa-potengi.svg" width="912" height="790" alt="Mapa esquemático do Potengi com seis pontos demonstrativos numerados." class="block h-auto w-full">
+            <figcaption class="px-4 py-2 text-xs font-semibold text-[#183D23] sm:text-sm" aria-live="polite">
+                <template v-if="pontoEscolhido">Ponto marcado: {{ pontoEscolhido.lat }}, {{ pontoEscolhido.lng }}. Use "Registrar novo local" para salvar com esta posição.</template>
+                <template v-else-if="mapaIndisponivel">Mapa ilustrativo · não foi possível carregar o mapa geográfico</template>
+                <template v-else>Clique no mapa para marcar a posição de um novo registro. Os registros demonstrativos ainda não têm coordenadas.</template>
             </figcaption>
         </figure>
 
@@ -136,6 +141,12 @@
                             <textarea id="observacao-local" v-model.trim="rascunho.observacao" required maxlength="500" rows="3"
                                 placeholder="Descreva o que precisa de atenção" class="textarea w-full border-[#A8CFA9] bg-white"></textarea>
                         </div>
+                        <p class="text-sm text-[#52665A]">
+                            <template v-if="pontoEscolhido">Posição no mapa: {{ pontoEscolhido.lat }}, {{ pontoEscolhido.lng }}
+                                <button type="button" @click="limparPonto" class="font-semibold text-[#285C35] underline">Remover ponto</button>
+                            </template>
+                            <template v-else>Sem posição no mapa (opcional). Para marcar, feche esta janela, clique no mapa e abra o registro de novo.</template>
+                        </p>
                         <p v-if="erro" role="alert" class="text-sm font-medium text-red-700">{{ erro }}</p>
                         <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                             <button type="submit" class="btn rounded-lg border-0 bg-[#285C35] text-white shadow-none hover:bg-[#183D23]">Revisar registro</button>
@@ -151,6 +162,7 @@
                         <div class="rounded-lg bg-[#E8F3E9] p-3"><dt class="font-semibold">Local</dt><dd>{{ rascunho.nome }}</dd></div>
                         <div class="rounded-lg bg-[#E8F3E9] p-3"><dt class="font-semibold">Categoria</dt><dd>{{ rascunho.categoria }}</dd></div>
                         <div class="rounded-lg bg-[#E8F3E9] p-3"><dt class="font-semibold">Observação</dt><dd class="whitespace-pre-wrap">{{ rascunho.observacao }}</dd></div>
+                        <div v-if="pontoEscolhido" class="rounded-lg bg-[#E8F3E9] p-3"><dt class="font-semibold">Posição no mapa</dt><dd>{{ pontoEscolhido.lat }}, {{ pontoEscolhido.lng }}</dd></div>
                     </dl>
                     <p v-if="erro" role="alert" class="mt-4 text-sm font-medium text-red-700">{{ erro }}</p>
                     <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -166,6 +178,7 @@
                         <div class="rounded-lg bg-[#E8F3E9] p-3"><dt class="font-semibold">Categoria</dt><dd>{{ localAberto.categoria }}</dd></div>
                         <div class="rounded-lg bg-[#E8F3E9] p-3"><dt class="font-semibold">Prioridade</dt><dd>{{ localAberto.prioridade }}</dd></div>
                         <div class="rounded-lg bg-[#E8F3E9] p-3"><dt class="font-semibold">Situação</dt><dd>{{ localAberto.situacao }}</dd></div>
+                        <div v-if="temCoordenadas(localAberto)" class="rounded-lg bg-[#E8F3E9] p-3"><dt class="font-semibold">Posição no mapa</dt><dd>{{ localAberto.lat }}, {{ localAberto.lng }}</dd></div>
                     </dl>
                     <form method="dialog">
                         <button type="submit" class="btn mt-5 w-full rounded-lg sm:w-auto border-0 bg-[#F7EDE3] text-[#593A25] shadow-none hover:bg-[#E1BC9B]">Fechar</button>
@@ -254,6 +267,26 @@
             { id: 6, nome: 'Local prioritário 06', categoria: 'Manutenção', prioridade: 'Média', situacao: 'Pendente' }
         ].map(local => ({ ...local, observacao: observacaoExemplo }));
 
+        const CENTRO_POTENGI = [-5.758207, -35.2365634];
+        const ZOOM_INICIAL = 15;
+        let mapa = null;
+        let camadaPinos = null;
+        let marcadorEscolhido = null;
+
+        function temCoordenadas(local) {
+            return Number.isFinite(local.lat) && Number.isFinite(local.lng) && Math.abs(local.lat) <= 90 && Math.abs(local.lng) <= 180;
+        }
+
+        function iconeDoLocal(local) {
+            const cor = local.categoria === 'Área verde' ? '#285C35' : '#593A25';
+            return L.divIcon({
+                className: '',
+                iconSize: [32, 32],
+                iconAnchor: [16, 16],
+                html: '<span style="display:grid;place-items:center;width:32px;height:32px;border-radius:9999px;background:' + cor + ';color:#fff;font:600 14px Inter,sans-serif;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)">' + String(Number(local.id)) + '</span>'
+            });
+        }
+
         function novoRascunho() {
             return { nome: '', categoria: '', observacao: '' };
         }
@@ -283,6 +316,8 @@
                     tela: '',
                     rascunho: novoRascunho(),
                     localAberto: null,
+                    pontoEscolhido: null,
+                    mapaIndisponivel: false,
                     erro: '',
                     aviso: ''
                 };
@@ -292,6 +327,12 @@
                     this.registrados = carregarRegistros();
                 } catch {
                     this.aviso = 'Não foi possível carregar os registros salvos neste navegador.';
+                }
+                this.iniciarMapa();
+            },
+            watch: {
+                locaisVisiveis() {
+                    this.desenharPinos();
                 }
             },
             computed: {
@@ -308,6 +349,60 @@
                 focarBusca() {
                     this.$refs.campoBusca.focus();
                 },
+                temCoordenadas,
+                iniciarMapa() {
+                    if (!window.L) {
+                        this.mapaIndisponivel = true;
+                        return;
+                    }
+                    const elemento = this.$refs.mapaGeografico;
+                    mapa = L.map(elemento).setView(CENTRO_POTENGI, ZOOM_INICIAL);
+                    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        maxZoom: 19,
+                        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                    }).addTo(mapa);
+                    camadaPinos = L.layerGroup().addTo(mapa);
+                    mapa.on('click', (evento) => this.escolherPonto(evento.latlng.lat, evento.latlng.lng));
+                    new ResizeObserver(() => mapa.invalidateSize()).observe(elemento);
+                    this.desenharPinos();
+                },
+                desenharPinos() {
+                    if (!mapa) return;
+                    camadaPinos.clearLayers();
+                    for (const local of this.locaisVisiveis) {
+                        if (!temCoordenadas(local)) continue;
+                        L.marker([local.lat, local.lng], { icon: iconeDoLocal(local), title: local.nome })
+                            .on('click', () => this.abrirDetalhes(local))
+                            .addTo(camadaPinos);
+                    }
+                },
+                escolherPonto(lat, lng) {
+                    this.pontoEscolhido = { lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)) };
+                    if (marcadorEscolhido) {
+                        marcadorEscolhido.setLatLng([lat, lng]);
+                        return;
+                    }
+                    marcadorEscolhido = L.marker([lat, lng], {
+                        draggable: true,
+                        title: 'Ponto marcado (arraste para ajustar)',
+                        icon: L.divIcon({
+                            className: '',
+                            iconSize: [24, 24],
+                            iconAnchor: [12, 12],
+                            html: '<span style="display:block;width:24px;height:24px;border-radius:9999px;border:3px solid #183D23;background:rgba(168,207,169,.85)"></span>'
+                        })
+                    }).addTo(mapa).on('dragend', (evento) => {
+                        const posicao = evento.target.getLatLng();
+                        this.pontoEscolhido = { lat: Number(posicao.lat.toFixed(6)), lng: Number(posicao.lng.toFixed(6)) };
+                    });
+                },
+                limparPonto() {
+                    this.pontoEscolhido = null;
+                    if (marcadorEscolhido) {
+                        marcadorEscolhido.remove();
+                        marcadorEscolhido = null;
+                    }
+                },
                 async abrirCadastro() {
                     this.aviso = '';
                     this.rascunho = novoRascunho();
@@ -316,6 +411,7 @@
                     this.$refs.dialogo.showModal();
                 },
                 async abrirDetalhes(local) {
+                    if (mapa && temCoordenadas(local)) mapa.flyTo([local.lat, local.lng], Math.max(mapa.getZoom(), 16));
                     this.localAberto = local;
                     this.tela = 'detalhes';
                     await this.$nextTick();
@@ -342,7 +438,7 @@
                     try {
                         const registros = carregarRegistros();
                         const id = Math.max(locaisExemplo.length, ...registros.map(local => local.id)) + 1;
-                        registros.push({ ...this.rascunho, id, prioridade: 'A definir', situacao: 'Pendente' });
+                        registros.push({ ...this.rascunho, ...(this.pontoEscolhido || {}), id, prioridade: 'A definir', situacao: 'Pendente' });
                         localStorage.setItem(chaveRegistros, JSON.stringify(registros));
                         this.registrados = registros;
                     } catch {
@@ -351,6 +447,7 @@
                     }
                     this.busca = '';
                     this.filtro = 'todos';
+                    this.limparPonto();
                     this.aviso = 'Registro salvo neste navegador e adicionado à lista.';
                     this.fecharModal();
                 },
