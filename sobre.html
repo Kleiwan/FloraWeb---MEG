@@ -269,11 +269,16 @@
                     </div>
                     <div class="grid content-start gap-3">
                         <h2 class="font-bold">Institucional</h2><a class="link link-hover" href="#sobre">Sobre o
-                            projeto</a><a class="link link-hover" href="institucional.html">Objetivos</a><a class="link link-hover" href="institucional.html">Metodologia</a><a class="link link-hover" href="institucional.html">Fontes de dados</a>
+                            projeto</a><a class="link link-hover" href="institucional.html">Objetivos</a><a
+                            class="link link-hover" href="institucional.html">Metodologia</a><a class="link link-hover"
+                            href="institucional.html">Fontes de dados</a>
                     </div>
                     <div class="grid content-start gap-3">
-                        <h2 class="font-bold">Informações</h2><a class="link link-hover" href="informacoes.html">Privacidade</a><a class="link link-hover" href="informacoes.html">Termos de
-                            uso</a><a class="link link-hover" href="informacoes.html">Acessibilidade</a><a class="link link-hover" href="informacoes.html">Contato</a>
+                        <h2 class="font-bold">Informações</h2><a class="link link-hover"
+                            href="informacoes.html">Privacidade</a><a class="link link-hover"
+                            href="informacoes.html">Termos de
+                            uso</a><a class="link link-hover" href="informacoes.html">Acessibilidade</a><a
+                            class="link link-hover" href="informacoes.html">Contato</a>
                     </div>
                 </div>
             </div>
@@ -303,10 +308,19 @@
                         ['Acompanhar', 'Registrar necessidades e acompanhar ações.'],
                         ['Colaborar', 'Trocar experiências e fortalecer a comunidade.']
                     ],
-                    equipe: Array.from({ length: 10 }, (_, i) => ({
-                        nome: 'Integrante ' + String(i + 1).padStart(2, '0'),
-                        foto: '', email: '', instagram: ''
-                    })),
+                    // Foto: assets/equipe/nome.webp | E-mail: mailto:nome@exemplo.com | Instagram: https://www.instagram.com/usuario/
+                    equipe: [
+                        { nome: 'Fábio Heitor', foto: 'assets/equipe/fabio.png', email: 'mailto:pires.h@escolar.ifrn.edu.br', instagram: 'https://www.instagram.com/fabioheitorp_/' },
+                        { nome: 'Alanna Vitória', foto: 'assets/equipe/alanna.png', email: '', instagram: '' },
+                        { nome: 'Kleiwan Paulo', foto: 'assets/equipe/kleiwan.png', email: '', instagram: '' },
+                        { nome: 'Sara Raquel', foto: 'assets/equipe/kleiwan.png', email: '', instagram: '' },
+                        { nome: 'Lucas Barbosa', foto: 'assets/equipe/lucas.png', email: '', instagram: '' },
+                        { nome: 'Luyse Soares', foto: 'assets/equipe/lucas.png', email: '', instagram: '' },
+                        { nome: 'Allef Braz', foto: 'assets/equipe/henzo.png', email: '', instagram: '' },
+                        { nome: 'Fernanda Castro', foto: 'assets/equipe/fabio.png', email: '', instagram: '' },
+                        { nome: 'Henzo Nunes', foto: 'assets/equipe/henzo.png', email: '', instagram: '' },
+                        { nome: 'Pedro Júlio', foto: 'assets/equipe/pedro.png', email: '', instagram: '' }
+                    ],
                     canais: [{ id: 'email', nome: 'E-mail' }, { id: 'instagram', nome: 'Instagram' }],
                     links: [
                         { titulo: 'Ver projeto no Figma', texto: 'Protótipos, identidade visual e interfaces', url: 'https://www.figma.com/design/EJC1SsoQME4Mm1FW9p6zEG/Flora-Web---MEG' },
