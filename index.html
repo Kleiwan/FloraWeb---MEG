@@ -315,11 +315,15 @@
                 <div class="mt-6 grid gap-5 sm:mt-8 lg:grid-cols-2 lg:gap-7">
                     <div id="lista-prioridades" class="flex flex-col gap-3">
                         <p v-if="aviso" role="status">{{ aviso }}</p>
-                        <div v-for="local in itens" :key="local.id" class="card flex-1 rounded-lg bg-[#E8F3E9] p-5 text-[#183D23]">
-                            <h3 class="text-xl font-bold">{{ local.nome }}</h3><p>{{ local.categoria }} · {{ local.prioridade }}</p><p>{{ local.andamento }}</p>
-                        </div>
+                        <button v-for="local in itens" :key="local.id" type="button"
+                            :disabled="!pontosPrioritarios.has(local.id)"
+                            @click="pontosPrioritarios.get(local.id)()"
+                            class="rounded-lg bg-[#E8F3E9] px-4 py-3 text-left text-[#183D23] enabled:cursor-pointer enabled:hover:bg-white focus-visible:outline-2">
+                            <span class="block break-words text-base font-semibold leading-tight">{{ local.nome }}</span>
+                            <span class="mt-1 block text-sm leading-snug">{{ local.categoria }} · {{ local.prioridade }} · {{ local.andamento }}</span>
+                        </button>
                         <a href="mapa.html"
-                            class="btn h-12 w-full shrink-0 lg:h-16 border-0 bg-[#285C35] text-white shadow-none hover:bg-[#183D23]">Acessar
+                            class="btn h-12 w-full shrink-0 border-0 bg-[#285C35] text-white shadow-none hover:bg-[#183D23]">Acessar
                             mapa</a>
                     </div>
                     <div id="mapa-prioridades" aria-label="Mapa de prioridades do bairro Potengi, em Natal"
@@ -477,16 +481,24 @@
         document.getElementById('panorama').hidden = false;
     </script>
     <script>
-        const locaisHome = FloraLocais.ler();
+        const pontosPrioritarios = Vue.reactive(new Map());
+        const locaisHome = FloraLocais.ler().then(locais => locais.filter(local =>
+            local && Number.isFinite(local.lat) && Number.isFinite(local.lng)
+            && Math.abs(local.lat) <= 90 && Math.abs(local.lng) <= 180
+        ));
+        const prioridadesHome = locaisHome.then(locais => {
+            const ordem = ['Alta', 'Média', 'Baixa', 'A definir'];
+            return locais.slice()
+                .sort((a, b) => ordem.indexOf(a.prioridade) - ordem.indexOf(b.prioridade))
+                .slice(0, 5);
+        });
+
         for (const [id, fonte, vazio] of [
-            ['#lista-prioridades', locaisHome.then(locais => {
-                const ordem = ['Alta', 'Média', 'Baixa', 'A definir'];
-                return locais.slice().sort((a,b) => ordem.indexOf(a.prioridade) - ordem.indexOf(b.prioridade)).slice(0,3);
-            }), 'Nenhum local publicado.'],
+            ['#lista-prioridades', prioridadesHome, 'Nenhum local publicado.'],
             ['#conversas', FloraDados.recentes(), 'Nenhuma publicação ainda.']
         ]) {
             Vue.createApp({
-                data: () => ({ itens: [], aviso: 'Carregando…' }),
+                data: () => ({ itens: [], aviso: 'Carregando…', pontosPrioritarios }),
                 async mounted() {
                     try { this.itens = await fonte; this.aviso = this.itens.length ? '' : vazio; }
                     catch (e) { this.aviso = e.message; }
@@ -509,11 +521,12 @@
             }).addTo(mapa);
 
             const marcadores = L.layerGroup().addTo(mapa);
+            const ehMapaPrioridades = elemento.id === 'mapa-prioridades';
 
             async function atualizarPontos() {
                 let registros;
                 try {
-                    registros = await locaisHome;
+                    registros = await (ehMapaPrioridades ? prioridadesHome : locaisHome);
                 } catch {
                     return;
                 }
@@ -521,19 +534,23 @@
                 marcadores.clearLayers();
 
                 for (const local of registros) {
-                    if (!local || !Number.isFinite(local.lat) || !Number.isFinite(local.lng)) continue;
-                    if (Math.abs(local.lat) > 90 || Math.abs(local.lng) > 180) continue;
-
                     const descricao = document.createElement('span');
                     descricao.textContent = `${local.nome} · ${local.categoria}`;
 
-                    L.circleMarker([local.lat, local.lng], {
+                    const marcador = L.circleMarker([local.lat, local.lng], {
                         radius: 9,
                         color: '#FFFFFF',
                         weight: 2,
                         fillColor: local.categoria === 'Área verde' ? '#285C35' : '#593A25',
                         fillOpacity: 1
                     }).bindPopup(descricao).addTo(marcadores);
+                    if (ehMapaPrioridades) {
+                        pontosPrioritarios.set(local.id, () => {
+                            mapa.setView(marcador.getLatLng(), 17);
+                            marcador.openPopup();
+                            elemento.scrollIntoView({ block: 'nearest' });
+                        });
+                    }
                 }
             }
 
