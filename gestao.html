@@ -71,8 +71,9 @@
                     <p class="mt-1 text-sm text-[#52665A]">Registros do bairro Potengi</p>
                 </div>
                 <button type="button" @click="abrir('registro')"
-                    class="btn h-12 w-full border-0 sm:h-14 bg-[#285C35] text-white shadow-none hover:bg-[#183D23] sm:w-64">
-                    <span aria-hidden="true">+</span> Novo registro
+                    class="btn inline-flex h-12 w-fit items-center justify-center gap-2 self-center border-0 bg-[#285C35] px-5 text-white shadow-none hover:bg-[#183D23]">
+                    <span aria-hidden="true" class="inline-grid size-4 place-items-center text-base leading-none">+</span>
+                    Novo registro
                 </button>
             </div>
 
@@ -117,10 +118,23 @@
                                 <td>{{ local.prioridade }}</td>
                                 <td>{{ local.situacao }}</td>
                                 <td class="rounded-r-md">
-                                    <button type="button" class="cursor-pointer text-sm font-semibold hover:underline"
-                                        :aria-label="'Ver detalhes de ' + local.nome" @click.stop="verDetalhes(local)">
-                                        Ver detalhes
-                                    </button>
+                                    <div class="flex items-center gap-2">
+                                        <button type="button" class="cursor-pointer text-sm font-semibold hover:underline"
+                                            :aria-label="'Ver detalhes de ' + local.nome" @click.stop="verDetalhes(local)">
+                                            Ver detalhes
+                                        </button>
+                                        <button v-if="ehDono(local)" type="button"
+                                            :aria-label="'Editar registro: ' + local.nome" title="Editar registro"
+                                            @click.stop="editarRegistro(local)"
+                                            class="grid size-9 shrink-0 place-items-center rounded-full border border-transparent opacity-75 transition hover:border-[#CBDACD] hover:bg-[#E6F1E7] hover:opacity-100 focus-visible:border-[#285C35] focus-visible:opacity-100">
+                                            <svg class="size-4 text-[#173D23]" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                                stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M3 21l1.2-4.6L16.8 3.8a1.9 1.9 0 0 1 2.7 0l.7.7a1.9 1.9 0 0 1 0 2.7L7.6 19.8 3 21z" />
+                                                <path d="M14.5 6.1l3.4 3.4M4.2 16.4l3.4 3.4" />
+                                            </svg>
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
                             <tr v-if="!registrosFiltrados.length" class="bg-[#E8F3E9]">
@@ -173,6 +187,57 @@
                             </tbody>
                         </table>
                     </section>
+                </template>
+
+                <template v-else-if="modal === 'editar' && selecionado">
+                    <form class="grid gap-4" @submit.prevent="confirmarEdicao">
+                        <p class="text-sm text-[#52665A]">Atualize os dados de gestão do registro <strong>{{ selecionado.nome }}</strong>.</p>
+                        <div class="grid gap-1 rounded-lg bg-[#E8F3E9] p-3">
+                            <label for="editar-categoria" class="text-sm font-semibold">Categoria</label>
+                            <select id="editar-categoria" v-model="rascunho.categoria" required
+                                class="select w-full border-[#A8CFA9] bg-white focus:outline-[#367A46]">
+                                <option disabled value="">Selecione a categoria</option>
+                                <option v-for="categoria in categorias" :key="categoria">{{ categoria }}</option>
+                            </select>
+                        </div>
+                        <div class="grid gap-1 rounded-lg bg-[#E8F3E9] p-3">
+                            <label for="editar-prioridade" class="text-sm font-semibold">Prioridade</label>
+                            <select id="editar-prioridade" v-model="rascunho.prioridade" required
+                                class="select w-full border-[#A8CFA9] bg-white focus:outline-[#367A46]">
+                                <option v-for="prioridade in prioridades" :key="prioridade">{{ prioridade }}</option>
+                            </select>
+                        </div>
+                        <div class="grid gap-1 rounded-lg bg-[#E8F3E9] p-3">
+                            <label for="editar-situacao" class="text-sm font-semibold">Situação</label>
+                            <select id="editar-situacao" v-model="rascunho.situacao" required
+                                class="select w-full border-[#A8CFA9] bg-white focus:outline-[#367A46]">
+                                <option v-for="situacao in situacoes" :key="situacao">{{ situacao }}</option>
+                            </select>
+                        </div>
+                        <p v-if="erro" role="alert" class="text-sm text-red-700">{{ erro }}</p>
+                        <div class="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-between">
+                            <button type="button" @click="pedirExclusao" :disabled="salvando"
+                                class="btn border border-[#B3261E] bg-white text-[#B3261E] shadow-none hover:bg-[#B3261E] hover:text-white">Excluir registro</button>
+                            <div class="flex flex-wrap justify-end gap-2">
+                                <button type="button" @click="$refs.janela.close()" :disabled="salvando"
+                                    class="btn border-0 bg-[#F7EDE3] text-[#593A25] shadow-none">Cancelar</button>
+                                <button type="submit" :disabled="salvando || !rascunho.categoria || !rascunho.prioridade || !rascunho.situacao"
+                                    class="btn border-0 bg-[#285C35] text-white shadow-none hover:bg-[#183D23]">{{ salvando ? 'Salvando…' : 'Salvar alterações' }}</button>
+                            </div>
+                        </div>
+                    </form>
+                </template>
+
+                <template v-else-if="modal === 'excluir' && selecionado">
+                    <p class="text-[#52665A]">Tem certeza de que deseja excluir o registro <strong>{{ selecionado.nome }}</strong>?</p>
+                    <p class="mt-2 text-sm text-[#B3261E]">Essa ação não poderá ser desfeita.</p>
+                    <p v-if="erro" role="alert" class="mt-3 text-sm text-red-700">{{ erro }}</p>
+                    <div class="mt-5 flex flex-wrap justify-end gap-2">
+                        <button type="button" @click="modal = 'editar'; erro = ''" :disabled="salvando"
+                            class="btn border-0 bg-[#F7EDE3] text-[#593A25] shadow-none">Cancelar</button>
+                        <button type="button" @click="confirmarExclusao" :disabled="salvando"
+                            class="btn border-0 bg-[#B3261E] text-white shadow-none hover:bg-[#8F1E18]">{{ salvando ? 'Excluindo…' : 'Confirmar exclusão' }}</button>
+                    </div>
                 </template>
 
                 <template v-else-if="modal === 'buscar'">
@@ -229,10 +294,16 @@
                     </div>
                 </form>
 
-                <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                    <button v-if="modal === 'detalhes' && veioDaBusca" type="button"
-                        @click="modal = 'buscar'; selecionado = null"
+                <div v-if="modal === 'detalhes'" class="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                    <button v-if="ehDono(selecionado)" type="button" @click="editarRegistro(selecionado)"
+                        class="btn border-0 bg-[#285C35] text-white shadow-none hover:bg-[#183D23]">Editar registro</button>
+                    <button v-if="veioDaBusca" type="button" @click="modal = 'buscar'; selecionado = null"
                         class="btn border-0 bg-[#E8F3E9] text-[#183D23] shadow-none">Voltar à busca</button>
+                    <form method="dialog"><button
+                            class="btn w-full sm:w-auto border-0 bg-[#F7EDE3] text-[#593A25] shadow-none hover:bg-[#E1BC9B]">Fechar</button>
+                    </form>
+                </div>
+                <div v-else-if="modal !== 'editar' && modal !== 'excluir'" class="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                     <form method="dialog"><button
                             class="btn w-full sm:w-auto border-0 bg-[#F7EDE3] text-[#593A25] shadow-none hover:bg-[#E1BC9B]">Fechar</button>
                     </form>
@@ -291,6 +362,8 @@
     <script src="assets/js/locais.js"></script>
     <script>
         const categorias = ['Área verde', 'Plantio', 'Manutenção'];
+        const prioridades = ['A definir', 'Baixa', 'Média', 'Alta'];
+        const situacoes = ['Pendente', 'Em avaliação', 'Em andamento', 'Concluído'];
 
 
         function normalizar(texto) {
@@ -311,14 +384,19 @@
                     filtros: [{ nome: 'Todos', valor: '' }, { nome: 'Em avaliação', valor: 'Em avaliação' },
                     ...resumo.slice(1).map(card => ({ nome: card.nome, valor: card.situacao }))],
                     tipos: [{ nome: 'Todos', valor: '' }, { nome: 'Áreas verdes', valor: 'verdes' }, { nome: 'Locais prioritários', valor: 'prioritarios' }],
-                    categorias,
-                    salvos: [], filtro: '', busca: '', tipoBusca: '', modal: '',
+                    categorias, prioridades, situacoes,
+                    salvos: [], meusIds: [], filtro: '', busca: '', tipoBusca: '', modal: '',
                     selecionado: null, veioDaBusca: false, rascunho: {}, aviso: 'Carregando registros…', salvando: false, erro: ''
                 };
             },
             async mounted() {
                 try {
                     this.salvos = await FloraLocais.ler();
+                    try {
+                        this.meusIds = await FloraLocais.meusIds();
+                    } catch (e) {
+                        this.meusIds = [];
+                    }
                     this.aviso = '';
                 } catch (e) { this.aviso = e.message;
                 }
@@ -341,6 +419,8 @@
                 tituloModal() {
                     if (this.modal === 'buscar') return 'Buscar local';
                     if (this.modal === 'revisao') return 'Revisão · Registrar local';
+                    if (this.modal === 'editar') return 'Editar registro';
+                    if (this.modal === 'excluir') return 'Excluir registro?';
                     if (this.modal === 'detalhes') return this.selecionado.nome;
                     return 'Registrar local';
                 },
@@ -355,6 +435,66 @@
                 }
             },
             methods: {
+                ehDono(local) {
+                    return Boolean(local && this.meusIds.includes(String(local.id)));
+                },
+                editarRegistro(local) {
+                    if (!this.ehDono(local)) return;
+                    this.selecionado = local;
+                    this.rascunho = {
+                        categoria: local.categoria,
+                        prioridade: local.prioridade || 'A definir',
+                        situacao: local.situacao || 'Pendente'
+                    };
+                    this.erro = '';
+                    this.modal = 'editar';
+                    this.$nextTick(() => {
+                        if (!this.$refs.janela.open) this.$refs.janela.showModal();
+                    });
+                },
+                async confirmarEdicao() {
+                    if (this.salvando || !this.selecionado || !this.ehDono(this.selecionado)) return;
+                    if (!categorias.includes(this.rascunho.categoria) || !prioridades.includes(this.rascunho.prioridade) || !situacoes.includes(this.rascunho.situacao)) {
+                        this.erro = 'Selecione uma categoria, prioridade e situação válidas.';
+                        return;
+                    }
+                    this.salvando = true;
+                    this.erro = '';
+                    try {
+                        const atualizado = await FloraLocais.atualizarGestao(this.selecionado.id, this.rascunho);
+                        this.salvos = this.salvos.map(local => local.id === atualizado.id ? atualizado : local);
+                        this.selecionado = atualizado;
+                        this.aviso = 'Registro atualizado com sucesso.';
+                        this.$refs.janela.close();
+                    } catch (e) {
+                        this.erro = e.message;
+                    } finally {
+                        this.salvando = false;
+                    }
+                },
+                pedirExclusao() {
+                    if (!this.ehDono(this.selecionado)) return;
+                    this.erro = '';
+                    this.modal = 'excluir';
+                },
+                async confirmarExclusao() {
+                    if (this.salvando || !this.selecionado || !this.ehDono(this.selecionado)) return;
+                    this.salvando = true;
+                    this.erro = '';
+                    const id = this.selecionado.id;
+                    try {
+                        await FloraLocais.excluir(id);
+                        this.salvos = this.salvos.filter(local => local.id !== id);
+                        this.meusIds = this.meusIds.filter(meuId => meuId !== String(id));
+                        this.aviso = 'Registro excluído com sucesso.';
+                        this.selecionado = null;
+                        this.$refs.janela.close();
+                    } catch (e) {
+                        this.erro = e.message;
+                    } finally {
+                        this.salvando = false;
+                    }
+                },
                 contar(situacao) {
                     return this.registros.filter(local => !situacao || local.situacao === situacao).length;
                 },
@@ -389,7 +529,9 @@
                     }
                     this.salvando = true;
                     try {
-                        this.salvos.unshift(await FloraLocais.adicionar({ ...this.rascunho }));
+                        const novo = await FloraLocais.adicionar({ ...this.rascunho });
+                        this.salvos.unshift(novo);
+                        this.meusIds.push(String(novo.id));
                     } catch (e) {
                         this.erro = e.message;
                         return;

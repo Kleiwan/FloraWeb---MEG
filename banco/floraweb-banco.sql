@@ -73,6 +73,17 @@ alter table public.registros_mapa
   add column andamento text not null default 'Pendente'
     check (andamento in ('Pendente','Em avaliação','Em andamento','Concluído'));
 grant select (prioridade, andamento) on public.registros_mapa to anon, authenticated;
+grant update (nome, categoria, observacao, latitude, longitude, prioridade, andamento), delete
+  on public.registros_mapa to authenticated;
+
+create policy "Editar registros próprios" on public.registros_mapa
+  for update to authenticated
+  using (autor_id = (select auth.uid()))
+  with check (autor_id = (select auth.uid()));
+
+create policy "Excluir registros próprios" on public.registros_mapa
+  for delete to authenticated
+  using (autor_id = (select auth.uid()));
 
 create table public.publicacoes (
   id bigint generated always as identity primary key,
