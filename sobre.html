@@ -217,12 +217,14 @@
             <div class="mt-5 flex flex-wrap items-center justify-between gap-3 lg:mt-[4em]">
                 <div class="flex items-center gap-2"><span v-for="n in totalGrupos" :key="n" class="h-1.5 rounded-full"
                         :class="pagina === n-1 ? 'w-7 bg-[#347B45]' : 'w-1.5 bg-[#A8CFA9]'"></span><span
-                        class="text-[.78em]" aria-live="polite">{{ equipe.length }} integrantes · {{ pagina + 1 }}/{{ totalGrupos }}<span class="sr-only"> · Grupo
+                        class="text-[.78em]" aria-live="polite">{{ equipe.length }} integrantes · {{ pagina + 1 }}/{{
+                        totalGrupos }}<span class="sr-only"> · Grupo
                             {{ pagina+1 }}</span></span></div>
                 <div class="flex gap-2"><button v-for="(seta,i) in ['←','→']" :key="seta"
                         class="btn btn-circle border-0 text-xl shadow-none"
                         :class="i ? 'bg-[#347B45] text-white' : 'bg-[#E8F3E9] text-[#103F33]'"
-                        :aria-label="i ? 'Próximo grupo' : 'Grupo anterior'" @click="pagina = (pagina + (i ? 1 : -1) + totalGrupos) % totalGrupos">{{ seta
+                        :aria-label="i ? 'Próximo grupo' : 'Grupo anterior'"
+                        @click="pagina = (pagina + (i ? 1 : -1) + totalGrupos) % totalGrupos">{{ seta
                         }}</button></div>
             </div>
         </section>
@@ -234,7 +236,7 @@
             <div class="mt-[1em] grid max-w-[62.6em] gap-[1.1em] sm:grid-cols-2">
                 <component v-for="item in links" :is="item.url ? 'a' : 'div'" :href="item.url" :key="item.titulo"
                     class="card gap-1.5 rounded-lg bg-[#FFFDF4] p-[1.3em] transition-colors hover:bg-[#285C35] hover:text-white focus-visible:bg-[#285C35] focus-visible:text-white">
-                    <strong>{{ item.titulo }} ↗</strong><small>{{ item.texto }}</small>
+                    <strong>{{ item.titulo }} </strong><small>{{ item.texto }}</small>
                 </component>
             </div>
             <p class="mt-[1.4em] text-[.78em]">E-mail e Instagram demonstrativos.</p>
@@ -263,11 +265,13 @@
                     <div class="grid content-start gap-3">
                         <h2 class="font-bold">Comunidade</h2><a class="link link-hover" href="forum.html">Fórum</a><a
                             class="link link-hover" href="mapa.html">Registrar local</a><a class="link link-hover"
-                            href="index.html#participacao">Participar</a><a class="link link-hover" href="perfil.html">Minha
+                            href="index.html#participacao">Participar</a><a class="link link-hover"
+                            href="perfil.html">Minha
                             conta</a>
                     </div>
                     <div class="grid content-start gap-3">
-                        <h2 class="font-bold">Institucional</h2><a class="link link-hover" href="index.html#sobre">Sobre o
+                        <h2 class="font-bold">Institucional</h2><a class="link link-hover" href="index.html#sobre">Sobre
+                            o
                             projeto</a><a class="link link-hover" href="institucional.html">Objetivos</a><a
                             class="link link-hover" href="institucional.html">Metodologia</a><a class="link link-hover"
                             href="institucional.html">Fontes de dados</a>
