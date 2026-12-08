@@ -140,8 +140,19 @@
 
                         <div v-else class="grid gap-5">
                             <article v-for="publicacao in publicacoesVisiveis" :key="publicacao.id"
-                                class="card gap-4 rounded-xl border border-[#CBDACD] bg-white px-4 py-4 sm:gap-5 sm:px-7">
-                                <div class="flex items-center gap-4 pt-2">
+                                class="card relative gap-4 rounded-xl border border-[#CBDACD] bg-white px-4 py-4 sm:gap-5 sm:px-7">
+                                <button v-if="ehDono(publicacao)" type="button"
+                                    :aria-label="'Editar publicação: ' + publicacao.titulo" title="Editar publicação"
+                                    @click="editarPublicacao(publicacao)"
+                                    class="absolute top-3 right-3 grid size-9 place-items-center rounded-full border border-transparent opacity-70 transition hover:border-[#CBDACD] hover:bg-[#E6F1E7] hover:opacity-100 focus-visible:border-[#285C35] focus-visible:opacity-100 sm:top-4 sm:right-4">
+                                    <svg class="size-4 text-[#173D23]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M3 21l1.2-4.6L16.8 3.8a1.9 1.9 0 0 1 2.7 0l.7.7a1.9 1.9 0 0 1 0 2.7L7.6 19.8 3 21z" />
+                                        <path d="M14.5 6.1l3.4 3.4M4.2 16.4l3.4 3.4" />
+                                    </svg>
+                                </button>
+                                <div class="flex items-center gap-4 pt-2 pr-10">
                                     <span
                                         class="relative grid size-12 sm:size-16 shrink-0 place-items-center font-bold text-[#285C35]">
                                         <img src="assets/avatar-forum.svg" width="64" height="64" alt=""
@@ -191,11 +202,16 @@
                         <p v-for="item in publicacaoAberta.comentarios" :key="item.id"><strong>{{ item.autorNome }}</strong> · {{ item.texto }}</p>
                         <form @submit.prevent="interagir('comentarios')" class="grid gap-2">
                             <label>Seu comentário<textarea class="textarea w-full" required maxlength="1000" v-model.trim="comentario"></textarea></label>
-                            <button class="btn w-fit" :disabled="enviando">Comentar</button>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <button class="btn w-fit" :disabled="enviando">Comentar</button>
+                                <button type="button" @click="voltar"
+                                    class="btn w-fit rounded-lg border-0 bg-[#285C35] text-white shadow-none hover:bg-[#183D23]">Voltar
+                                    ao fórum</button>
+                                <button v-if="ehDono(publicacaoAberta)" type="button" @click="pedirExclusao"
+                                    :disabled="enviando"
+                                    class="btn w-fit rounded-lg border border-[#B3261E] bg-white text-[#B3261E] shadow-none hover:bg-[#B3261E] hover:text-white">Excluir</button>
+                            </div>
                         </form>
-                        <button type="button" @click="voltar"
-                            class="btn w-fit rounded-lg border-0 bg-[#285C35] text-white shadow-none hover:bg-[#183D23]">Voltar
-                            ao fórum</button>
                     </article>
                 </section>
                 <aside aria-label="Sobre a comunidade e categorias" class="grid gap-5 sm:grid-cols-2 xl:grid-cols-1">
@@ -220,10 +236,10 @@
                 </aside>
             </div>
             <dialog ref="modalPublicacao" class="modal" aria-labelledby="titulo-modal-publicacao"
-                @close="erroPublicacao = ''">
+                @close="fecharModalPublicacao">
                 <div class="modal-box bg-[#FCF8E9] text-[#183D23]">
-                    <h2 id="titulo-modal-publicacao" class="text-xl font-bold">Nova publicação</h2>
-                    <form @submit.prevent="publicar" class="mt-4 grid gap-4">
+                    <h2 id="titulo-modal-publicacao" class="text-xl font-bold">{{ editandoId ? 'Editar publicação' : 'Nova publicação' }}</h2>
+                    <form @submit.prevent="salvarPublicacao" class="mt-4 grid gap-4">
                         <label class="grid gap-1">Título
                             <input v-model.trim="rascunho.titulo" class="input w-full" maxlength="120" required
                                 autofocus>
@@ -242,10 +258,25 @@
                         <div class="flex flex-wrap justify-end gap-2">
                             <button type="button" class="btn" @click="$refs.modalPublicacao.close()">Cancelar</button>
                             <button type="submit" class="btn border-0 bg-[#285C35] text-white"
-                                :disabled="!rascunho.titulo || !rascunho.categoria || !rascunho.texto">Publicar</button>
+                                :disabled="enviando || !rascunho.titulo || !rascunho.categoria || !rascunho.texto">{{ editandoId ? 'Salvar' : 'Publicar' }}</button>
                         </div>
                         <p v-if="erroPublicacao" role="alert" class="text-sm">{{ erroPublicacao }}</p>
                     </form>
+                </div>
+                <form method="dialog" class="modal-backdrop"><button aria-label="Fechar janela">Fechar</button></form>
+            </dialog>
+            <dialog ref="modalExcluir" class="modal" aria-labelledby="titulo-modal-excluir"
+                @close="erroExclusao = ''">
+                <div class="modal-box bg-[#FCF8E9] text-[#173D23]">
+                    <h2 id="titulo-modal-excluir" class="text-xl font-bold">Excluir publicação?</h2>
+                    <p class="mt-3 text-sm">Esta ação remove a publicação, os comentários e as curtidas e não pode ser desfeita.</p>
+                    <div class="mt-5 flex flex-wrap justify-end gap-2">
+                        <button type="button" class="btn" :disabled="enviando"
+                            @click="$refs.modalExcluir.close()">Cancelar</button>
+                        <button type="button" class="btn border-0 bg-[#B3261E] text-white" :disabled="enviando"
+                            @click="confirmarExclusao">Excluir</button>
+                    </div>
+                    <p v-if="erroExclusao" role="alert" class="mt-3 text-sm">{{ erroExclusao }}</p>
                 </div>
                 <form method="dialog" class="modal-backdrop"><button aria-label="Fechar janela">Fechar</button></form>
             </dialog>
@@ -300,6 +331,9 @@
                     rascunho: { titulo: '', categoria: '', texto: '' },
                     categoriasPublicacao: ['Dúvidas', 'Arborização'],
                     erroPublicacao: '',
+                    erroExclusao: '',
+                    editandoId: null,
+                    usuarioId: null,
                     abas: ['Todos', 'Dúvidas', 'Arborização'],
                     categoriaAtiva: 'Todos',
                     busca: '',
@@ -310,6 +344,8 @@
             },
             async mounted() {
                 try {
+                    const { data } = await (await Flora.cliente()).auth.getSession();
+                    this.usuarioId = data.session?.user.id ?? null;
                     this.publicacoes = await FloraDados.publicacoes();
                     const id = new URLSearchParams(location.search).get('post');
                     const post = this.publicacoes.find(p => p.id === id);
@@ -336,9 +372,66 @@
                     this.busca = '';
                     this.publicacaoAberta = null;
                 },
+                ehDono(publicacao) {
+                    return Boolean(this.usuarioId && publicacao && publicacao.autorId === this.usuarioId);
+                },
                 async novaPublicacao() {
-                    try { if (await Flora.permitirEscrita()) this.$refs.modalPublicacao.showModal(); }
+                    try {
+                        if (!(await Flora.permitirEscrita())) return;
+                        this.editandoId = null;
+                        this.rascunho = { titulo: '', categoria: '', texto: '' };
+                        this.$refs.modalPublicacao.showModal();
+                    }
                     catch (e) { this.aviso = e.message; }
+                },
+                editarPublicacao(publicacao) {
+                    if (!this.ehDono(publicacao)) return;
+                    this.editandoId = publicacao.id;
+                    this.rascunho = { titulo: publicacao.titulo, categoria: publicacao.categoria, texto: publicacao.texto };
+                    this.erroPublicacao = '';
+                    this.$refs.modalPublicacao.showModal();
+                },
+                fecharModalPublicacao() {
+                    this.erroPublicacao = '';
+                    this.editandoId = null;
+                    this.rascunho = { titulo: '', categoria: '', texto: '' };
+                },
+                salvarPublicacao() {
+                    return this.editandoId ? this.salvarEdicao() : this.publicar();
+                },
+                async salvarEdicao() {
+                    if (this.enviando) return;
+                    const post = this.publicacoes.find(item => item.id === this.editandoId);
+                    if (!this.ehDono(post)) { this.erroPublicacao = 'Você só pode editar as suas próprias publicações.'; return; }
+                    this.enviando = true;
+                    try {
+                        const atualizado = await FloraDados.editar(post.id, this.rascunho);
+                        Object.assign(post, atualizado);
+                        this.aviso = '';
+                    } catch (e) { this.erroPublicacao = e.message; return; }
+                    finally { this.enviando = false; }
+                    this.$refs.modalPublicacao.close();
+                },
+                pedirExclusao() {
+                    if (!this.ehDono(this.publicacaoAberta)) return;
+                    this.erroExclusao = '';
+                    this.$refs.modalExcluir.showModal();
+                },
+                async confirmarExclusao() {
+                    if (this.enviando) return;
+                    const post = this.publicacaoAberta;
+                    if (!this.ehDono(post)) { this.erroExclusao = 'Você só pode excluir as suas próprias publicações.'; return; }
+                    this.enviando = true;
+                    try {
+                        await FloraDados.excluir(post.id);
+                        this.publicacoes = this.publicacoes.filter(item => item.id !== post.id);
+                        this.publicacaoAberta = null;
+                        this.idPublicacaoAnterior = null;
+                        this.aviso = '';
+                    } catch (e) { this.erroExclusao = e.message; return; }
+                    finally { this.enviando = false; }
+                    this.$refs.modalExcluir.close();
+                    history.replaceState(null, '', location.pathname);
                 },
                 async interagir(acao) {
                     if (this.enviando) return;

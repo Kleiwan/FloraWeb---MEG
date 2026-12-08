@@ -129,4 +129,10 @@ create policy descurtir on public.curtidas for delete to authenticated using (au
 create index on public.publicacoes (autor_id);
 create index on public.comentarios (publicacao_id, id);
 create index on public.publicacoes (criado_em desc, id desc);
+-- Editar e excluir publicações (somente o autor)
+grant update (titulo, texto, categoria), delete on public.publicacoes to authenticated;
+create policy editar_proprias on public.publicacoes for update to authenticated
+  using (autor_id = (select auth.uid())) with check (autor_id = (select auth.uid()));
+create policy excluir_proprias on public.publicacoes for delete to authenticated
+  using (autor_id = (select auth.uid()));
 commit;
