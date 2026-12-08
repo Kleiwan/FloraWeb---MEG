@@ -14,8 +14,9 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap"
         rel="stylesheet">
-<script src="/vendor/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
     <script src="assets/js/sessao.js"></script>
+    <script src="assets/js/dados.js"></script>
 </head>
 
 <body class="bg-white font-['Inter',sans-serif] text-[#173D23]">
@@ -309,7 +310,7 @@
             },
             async mounted() {
                 try {
-                    this.publicacoes = await Flora.api('publicacoes');
+                    this.publicacoes = await FloraDados.publicacoes();
                     const id = new URLSearchParams(location.search).get('post');
                     const post = this.publicacoes.find(p => p.id === id);
                     if (post) await this.abrirPublicacao(post);
@@ -345,9 +346,10 @@
                     const post = this.publicacaoAberta;
                     try {
                         const comentar = acao === 'comentarios';
-                        await Flora.api('publicacoes/'+post.id+'/'+acao, comentar ? 'POST' : post.curtidas?.length ? 'DELETE' : 'PUT', comentar ? {texto:this.comentario} : undefined);
+                        if (comentar) await FloraDados.comentar(post.id, this.comentario);
+                        else await FloraDados.curtir(post.id, !post.curtidas.length);
                         if (comentar) this.comentario = '';
-                        this.publicacoes = await Flora.api('publicacoes');
+                        this.publicacoes = await FloraDados.publicacoes();
                         if (this.publicacaoAberta?.id === post.id) this.publicacaoAberta = this.publicacoes.find(item => item.id === post.id);
                         this.aviso = '';
                     } catch (e) { this.aviso = e.message; }
@@ -357,7 +359,7 @@
                     if (this.enviando) return;
                     this.enviando = true;
                     try {
-                        const post = await Flora.api('publicacoes','POST',this.rascunho);
+                        const post = await FloraDados.publicar(this.rascunho);
                         this.publicacoes.unshift(post);
                         this.aviso = '';
                     } catch (e) { this.erroPublicacao = e.message; return; }

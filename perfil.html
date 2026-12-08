@@ -263,8 +263,9 @@
             </div>
         </div>
     </footer>
-    <script src="/vendor/supabase.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
     <script src="assets/js/sessao.js"></script>
+    <script src="assets/js/dados.js"></script>
     <script>
         const bairroPadrao = 'Potengi · Natal, RN';
 
@@ -285,7 +286,7 @@
                 };
             },
             async mounted() {
-                try { this.perfil = await Flora.api('perfil'); }
+                try { this.perfil = await FloraDados.perfil(); }
                 catch (e) { if (e.status === 401) Flora.login(); else this.aviso = e.message; }
             },
             methods: {
@@ -325,7 +326,7 @@
                     }
 
                     try {
-                        Object.assign(this.perfil, await Flora.api('perfil','PATCH',this.rascunho));
+                        Object.assign(this.perfil, await FloraDados.editarPerfil(this.rascunho));
                         this.aviso = 'Perfil atualizado.';
                         this.$refs.dialogoPerfil.close();
                     } catch (e) {
