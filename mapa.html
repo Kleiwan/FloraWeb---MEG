@@ -139,14 +139,14 @@
                 </figcaption>
             </figure>
 
-            <dialog ref="dialogo" class="modal" aria-labelledby="titulo-dialogo" @close="limparModal">
+            <dialog ref="dialogo" class="modal" aria-labelledby="titulo-dialogo" @close="limparModal" @cancel="salvando && $event.preventDefault()">
                 <div
                     class="modal-box w-[calc(100%_-_2rem)] max-w-xl max-h-[90dvh] overflow-y-auto rounded-2xl bg-white p-4 text-[#183D23] sm:w-11/12 sm:p-9">
                     <p class="text-sm font-semibold text-[#593A25]">Mapa interativo</p>
 
                     <template v-if="tela === 'cadastro'">
                         <h2 id="titulo-dialogo"
-                            class="mt-4 font-['Manrope',sans-serif] text-2xl font-semibold sm:text-3xl">Registrar local
+                            class="mt-4 font-['Manrope',sans-serif] text-2xl font-semibold sm:text-3xl">{{ localAberto ? 'Editar local' : 'Registrar local' }}
                         </h2>
                         <p class="mt-3 text-[#285C35]">Descreva o ponto que você identificou no Potengi.</p>
                         <form class="mt-5 grid gap-4" @submit.prevent="revisar">
@@ -173,13 +173,11 @@
                                     class="textarea w-full border-[#A8CFA9] bg-white"></textarea>
                             </div>
                             <p class="text-sm text-[#52665A]">
-                                <template v-if="pontoEscolhido">Posição no mapa: {{ pontoEscolhido.lat }}, {{
-                                    pontoEscolhido.lng }}
-                                    <button type="button" @click="limparPonto"
-                                        class="font-semibold text-[#285C35] underline">Remover ponto</button>
-                                </template>
-                                <template v-else>Sem posição no mapa (opcional). Para marcar, feche esta janela, clique
-                                    no mapa e abra o registro de novo.</template>
+                                <label v-if="localAberto && pontoEscolhido" class="mb-2 block">
+                                    <input type="checkbox" v-model="usarMarcacao"> Usar o ponto que marquei no mapa
+                                </label>
+                                <span v-if="posicaoRegistro">Posição: {{ posicaoRegistro.lat }}, {{ posicaoRegistro.lng }}</span>
+                                <span v-else>Feche a janela e marque uma posição no mapa antes de continuar.</span>
                             </p>
                             <p v-if="erro" role="alert" class="text-sm font-medium text-red-700">{{ erro }}</p>
                             <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -210,9 +208,9 @@
                                 <dt class="font-semibold">Observação</dt>
                                 <dd class="whitespace-pre-wrap">{{ rascunho.observacao }}</dd>
                             </div>
-                            <div v-if="pontoEscolhido" class="rounded-lg bg-[#E8F3E9] p-3">
+                            <div v-if="posicaoRegistro" class="rounded-lg bg-[#E8F3E9] p-3">
                                 <dt class="font-semibold">Posição no mapa</dt>
-                                <dd>{{ pontoEscolhido.lat }}, {{ pontoEscolhido.lng }}</dd>
+                                <dd>{{ posicaoRegistro.lat }}, {{ posicaoRegistro.lng }}</dd>
                             </div>
                         </dl>
                         <p v-if="erro" role="alert" class="mt-4 text-sm font-medium text-red-700">{{ erro }}</p>
@@ -220,7 +218,7 @@
                             <button type="button" @click="salvar" :disabled="salvando"
                                 class="btn rounded-lg border-0 bg-[#285C35] text-white shadow-none hover:bg-[#183D23]">Salvar
                                 registro</button>
-                            <button type="button" @click="editar"
+                            <button type="button" :disabled="salvando" @click="editar"
                                 class="btn rounded-lg border-0 bg-[#F7EDE3] text-[#593A25] shadow-none hover:bg-[#E1BC9B]">Voltar
                                 e editar</button>
                         </div>
@@ -249,13 +247,26 @@
                                 <dd>{{ localAberto.lat }}, {{ localAberto.lng }}</dd>
                             </div>
                         </dl>
-                        <form method="dialog">
+                        <div v-if="meusIds.includes(localAberto.id)" class="mt-5 grid gap-2">
+                            <template v-if="tela === 'excluir'">
+                                <p>Excluir “{{ localAberto.nome }}” do mapa definitivamente?</p>
+                                <button class="btn btn-error" :disabled="salvando" @click="excluirLocal">Confirmar exclusão</button>
+                                <button class="btn" :disabled="salvando" @click="tela = 'detalhes'">Cancelar</button>
+                            </template>
+                            <template v-else>
+                                <button class="btn" @click="editarLocal">Editar registro</button>
+                                <button class="btn" @click="tela = 'excluir'">Excluir registro</button>
+                                <p class="text-sm">Para mudar a posição, marque o novo ponto no mapa antes de abrir a edição.</p>
+                            </template>
+                            <p v-if="erro" role="alert">{{ erro }}</p>
+                        </div>
+                        <form @submit="salvando && $event.preventDefault()" method="dialog">
                             <button type="submit"
                                 class="btn mt-5 w-full rounded-lg sm:w-auto border-0 bg-[#F7EDE3] text-[#593A25] shadow-none hover:bg-[#E1BC9B]">Fechar</button>
                         </form>
                     </template>
                 </div>
-                <form method="dialog" class="modal-backdrop">
+                <form @submit="salvando && $event.preventDefault()" method="dialog" class="modal-backdrop">
                     <button type="submit" aria-label="Fechar janela">Fechar</button>
                 </form>
             </dialog>
@@ -354,6 +365,8 @@
                     ],
                     categorias,
                     registrados: [],
+                    meusIds: [],
+                    usarMarcacao: false,
                     tela: '',
                     rascunho: novoRascunho(),
                     localAberto: null,
@@ -366,6 +379,7 @@
             async mounted() {
                 try {
                     this.registrados = await FloraLocais.ler();
+                    this.meusIds = await FloraLocais.meusIds();
                     this.aviso = '';
                 } catch (e) { this.aviso = e.message;
                 }
@@ -377,6 +391,10 @@
                 }
             },
             computed: {
+                posicaoRegistro() {
+                    if (!this.localAberto || this.usarMarcacao) return this.pontoEscolhido;
+                    return temCoordenadas(this.localAberto) ? this.localAberto : null;
+                },
                 resumoResultados() {
                     const total = this.locaisVisiveis.length;
                     return total + (total === 1 ? ' registro encontrado' : ' registros encontrados');
@@ -449,6 +467,11 @@
                     }
                 },
                 async abrirCadastro() {
+                    if (!this.pontoEscolhido) {
+                        this.aviso = 'Clique no mapa para escolher onde registrar o local.';
+                        this.$refs.mapaGeografico.scrollIntoView({ block: 'center' });
+                        return;
+                    }
                     try { if (!await Flora.permitirEscrita()) return; }
                     catch (e) { this.aviso = e.message; return; }
                     this.aviso = '';
@@ -464,7 +487,29 @@
                     await this.$nextTick();
                     this.$refs.dialogo.showModal();
                 },
+                async editarLocal() {
+                    const { nome, categoria, observacao } = this.localAberto;
+                    this.rascunho = { nome, categoria, observacao };
+                    this.usarMarcacao = !temCoordenadas(this.localAberto);
+                    await this.editar();
+                },
+                async excluirLocal() {
+                    if (this.salvando) return;
+                    const id = this.localAberto.id;
+                    this.salvando = true;
+                    try {
+                        await FloraLocais.excluir(id);
+                        this.registrados = this.registrados.filter(local => local.id !== id);
+                        this.aviso = 'Registro excluído.';
+                        this.fecharModal();
+                    } catch (e) { this.erro = e.message; }
+                    finally { this.salvando = false; }
+                },
                 async revisar() {
+                    if (!this.posicaoRegistro) {
+                        this.erro = 'Selecione um ponto no mapa para continuar.';
+                        return;
+                    }
                     const { nome, categoria, observacao } = this.rascunho;
                     if (!nome || !categorias.includes(categoria) || !observacao) {
                         this.erro = 'Preencha o local, a categoria e a observação.';
@@ -482,10 +527,20 @@
                     document.getElementById('nome-local').focus();
                 },
                 async salvar() {
-                    if (this.salvando) return;
+                    if (this.salvando || !this.posicaoRegistro) return;
                     this.salvando = true;
                     try {
-                        this.registrados.unshift(await FloraLocais.adicionar({ ...this.rascunho, ...(this.pontoEscolhido || {}) }));
+                        const { lat, lng } = this.posicaoRegistro;
+                        const dados = { ...this.rascunho, lat, lng };
+                        if (this.localAberto) {
+                            const atualizado = await FloraLocais.atualizar(this.localAberto.id, dados);
+                            this.registrados = this.registrados.map(local => local.id === atualizado.id ? atualizado : local);
+                        } else {
+                            const novo = await FloraLocais.adicionar(dados);
+                            this.registrados.unshift(novo);
+                            this.meusIds.push(novo.id);
+                        }
+                        mapa?.setView([lat, lng], 17);
                     } catch (e) {
                         this.erro = e.message;
                         return;
@@ -495,7 +550,7 @@
                     this.busca = '';
                     this.filtro = 'todos';
                     this.limparPonto();
-                    this.aviso = 'Registro salvo no Flora Web e adicionado à lista.';
+                    this.aviso = 'Registro salvo no mapa.';
                     this.fecharModal();
                 },
                 fecharModal() {
