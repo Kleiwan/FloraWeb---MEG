@@ -217,7 +217,7 @@
                         </dl>
                         <p v-if="erro" role="alert" class="mt-4 text-sm font-medium text-red-700">{{ erro }}</p>
                         <div class="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                            <button type="button" @click="salvar"
+                            <button type="button" @click="salvar" :disabled="salvando"
                                 class="btn rounded-lg border-0 bg-[#285C35] text-white shadow-none hover:bg-[#183D23]">Salvar
                                 registro</button>
                             <button type="button" @click="editar"
@@ -379,7 +379,7 @@
                     localAberto: null,
                     pontoEscolhido: null,
                     mapaIndisponivel: false,
-                    erro: '',
+                    salvando: false, erro: '',
                     aviso: 'Carregando registros…'
                 };
             },
@@ -502,10 +502,15 @@
                     document.getElementById('nome-local').focus();
                 },
                 async salvar() {
+                    if (this.salvando) return;
+                    this.salvando = true;
                     try {
                         this.registrados.unshift(await FloraLocais.adicionar({ ...this.rascunho, ...(this.pontoEscolhido || {}) }));
-                    } catch (e) { this.erro = e.message;
+                    } catch (e) {
+                        this.erro = e.message;
                         return;
+                    } finally {
+                        this.salvando = false;
                     }
                     this.busca = '';
                     this.filtro = 'todos';
