@@ -221,7 +221,7 @@
                     </div>
                     <p v-if="erro" role="alert" class="text-sm text-red-700">{{ erro }}</p>
                     <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                        <button type="submit"
+                        <button type="submit" :disabled="salvando"
                             class="btn border-0 bg-[#285C35] text-white shadow-none hover:bg-[#183D23]">{{ modal ===
                             'revisao' ? 'Salvar registro' : 'Revisar registro' }}</button>
                         <button v-if="modal === 'revisao'" type="button" @click="modal = 'registro'"
@@ -266,7 +266,7 @@
                     tipos: [{ nome: 'Todos', valor: '' }, { nome: 'Áreas verdes', valor: 'verdes' }, { nome: 'Locais prioritários', valor: 'prioritarios' }],
                     categorias,
                     salvos: [], filtro: '', busca: '', tipoBusca: '', modal: '',
-                    selecionado: null, veioDaBusca: false, rascunho: {}, aviso: 'Carregando registros…', erro: ''
+                    selecionado: null, veioDaBusca: false, rascunho: {}, aviso: 'Carregando registros…', salvando: false, erro: ''
                 };
             },
             async mounted() {
@@ -330,6 +330,7 @@
                     this.abrir('detalhes');
                 },
                 async confirmarRegistro() {
+                    if (this.salvando) return;
                     if (!this.rascunho.nome || !categorias.includes(this.rascunho.categoria) || !this.rascunho.observacao) {
                         this.erro = 'Preencha o local, a categoria e a observação.';
                         return;
@@ -339,10 +340,14 @@
                         this.modal = 'revisao';
                         return;
                     }
+                    this.salvando = true;
                     try {
                         this.salvos.unshift(await FloraLocais.adicionar({ ...this.rascunho }));
-                    } catch (e) { this.erro = e.message;
+                    } catch (e) {
+                        this.erro = e.message;
                         return;
+                    } finally {
+                        this.salvando = false;
                     }
                     this.filtro = '';
                     this.aviso = 'Registro salvo no Flora Web.';
