@@ -1,5 +1,5 @@
 const FloraDados = (() => {
-    const camposPost = 'id::text,titulo,texto,categoria,autorNome:autor_nome,criadoEm:criado_em';
+    const camposPost = 'id::text,titulo,texto,categoria,autorId:autor_id,autorNome:autor_nome,criadoEm:criado_em';
 
     async function perfil() {
         const usuario = await Flora.usuario();
@@ -74,6 +74,32 @@ const FloraDados = (() => {
         return { ...post, comentarios: [], curtidas: [], _count: { curtidas: 0 } };
     }
 
+    async function editar(id, { titulo, texto, categoria }) {
+        const usuario = await Flora.usuario();
+        const banco = await Flora.cliente();
+
+        const { data, error } = await banco.from('publicacoes')
+            .update({ titulo, texto, categoria })
+            .eq('id', id).eq('autor_id', usuario.id)
+            .select(camposPost);
+
+        if (error) throw error;
+        if (!data.length) throw Error('Você só pode editar as suas próprias publicações.');
+        return data[0];
+    }
+
+    async function excluir(id) {
+        const usuario = await Flora.usuario();
+        const banco = await Flora.cliente();
+
+        const { data, error } = await banco.from('publicacoes').delete()
+            .eq('id', id).eq('autor_id', usuario.id)
+            .select('id');
+
+        if (error) throw error;
+        if (!data.length) throw Error('Você só pode excluir as suas próprias publicações.');
+    }
+
     async function comentar(id, texto) {
         await Flora.usuario();
         const banco = await Flora.cliente();
@@ -93,5 +119,5 @@ const FloraDados = (() => {
         await Flora.dados(banco.from('curtidas').delete()
             .eq('publicacao_id', id).eq('autor_id', usuario.id));
     }
-    return { perfil, editarPerfil, recentes, publicacoes, publicar, comentar, curtir };
+    return { perfil, editarPerfil, recentes, publicacoes, publicar, editar, excluir, comentar, curtir };
 })();
