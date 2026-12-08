@@ -14,6 +14,8 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap"
         rel="stylesheet">
+<script src="/vendor/supabase.js"></script>
+    <script src="assets/js/sessao.js"></script>
 </head>
 
 <body class="bg-white font-['Inter',sans-serif] text-[#173D23]">
@@ -118,7 +120,7 @@
                             class="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2">
                     </div>
                 </div>
-                <button type="button" @click="$refs.modalPublicacao.showModal()"
+                <button type="button" @click="novaPublicacao"
                     class="btn h-11 w-full justify-center gap-1 rounded-lg border-0 bg-[#285C35] text-center font-semibold text-white shadow-none transition-colors hover:bg-[#183D23]">
                     <span aria-hidden="true">+</span>
                     Nova publicação
@@ -127,8 +129,9 @@
 
             <div class="mt-5 grid items-start gap-5 xl:mt-7 xl:grid-cols-4 xl:gap-7">
                 <section aria-label="Publicações" class="min-w-0 xl:col-span-3">
+                    <p v-if="aviso" role="status">{{ aviso }}</p>
                     <template v-if="!publicacaoAberta">
-                        <p v-if="publicacoesVisiveis.length === 0" role="status"
+                        <p v-if="!aviso && publicacoesVisiveis.length === 0" role="status"
                             class="rounded-xl border border-[#CBDACD] p-6 text-[#52665A]">
                             {{ busca.trim() ? 'Nenhuma publicação encontrada.' : 'Nenhuma publicação nesta categoria.'
                             }}
@@ -145,8 +148,7 @@
                                         <span class="relative">FW</span>
                                     </span>
                                     <div>
-                                        <p class="font-semibold text-[#5F656D]">{{ publicacao.local ? 'Publicação local'
-                                            : 'Equipe Flora Web' }}</p>
+                                        <p class="font-semibold text-[#5F656D]">{{ publicacao.autorNome }}</p>
                                         <p class="text-xs text-[#5F656D]">{{ publicacao.categoria }}</p>
                                     </div>
                                 </div>
@@ -158,7 +160,7 @@
                                     <button type="button" :aria-label="'Abrir publicação: ' + publicacao.titulo"
                                         :ref="'abrir-' + publicacao.id" @click="abrirPublicacao(publicacao)"
                                         class="flex w-full items-center justify-between pt-3 text-left text-sm font-semibold text-[#48614E] hover:text-[#285C35] hover:underline">
-                                        Nenhuma resposta
+                                        {{ publicacao.comentarios.length }} comentário(s) · Abrir
                                     </button>
                                 </div>
                             </article>
@@ -173,13 +175,23 @@
                         <dl class="grid gap-3 sm:grid-cols-2">
                             <div class="rounded-lg bg-[#E6F1E7] p-4">
                                 <dt class="text-sm font-semibold">Autoria</dt>
-                                <dd>{{ publicacaoAberta.local ? 'Publicação local' : 'Equipe Flora Web' }}</dd>
+                                <dd>{{ publicacaoAberta.autorNome }}</dd>
                             </div>
                             <div class="rounded-lg bg-[#E6F1E7] p-4">
                                 <dt class="text-sm font-semibold">Categoria</dt>
                                 <dd>{{ publicacaoAberta.categoria }}</dd>
                             </div>
                         </dl>
+                        <button type="button" @click="interagir('curtida')" :disabled="enviando" class="btn w-fit">
+                            {{ publicacaoAberta.curtidas?.length ? 'Descurtir' : 'Curtir' }} ({{ publicacaoAberta._count.curtidas }})
+                        </button>
+                        <h3 class="font-semibold">Comentários</h3>
+                        <p v-if="!publicacaoAberta.comentarios.length">Ainda não há comentários.</p>
+                        <p v-for="item in publicacaoAberta.comentarios" :key="item.id"><strong>{{ item.autorNome }}</strong> · {{ item.texto }}</p>
+                        <form @submit.prevent="interagir('comentarios')" class="grid gap-2">
+                            <label>Seu comentário<textarea class="textarea w-full" required maxlength="1000" v-model.trim="comentario"></textarea></label>
+                            <button class="btn w-fit" :disabled="enviando">Comentar</button>
+                        </form>
                         <button type="button" @click="voltar"
                             class="btn w-fit rounded-lg border-0 bg-[#285C35] text-white shadow-none hover:bg-[#183D23]">Voltar
                             ao fórum</button>
@@ -292,27 +304,17 @@
                     busca: '',
                     publicacaoAberta: null,
                     idPublicacaoAnterior: null,
-                    publicacoes: [
-                        { id: 1, categoria: 'Dúvidas', titulo: 'Por que plantar árvores?', texto: 'Árvores oferecem sombra, ajudam a reduzir o calor e acolhem a biodiversidade.' },
-                        { id: 2, categoria: 'Arborização', titulo: 'A árvore certa no lugar certo', texto: 'Antes de plantar, observe o espaço, a fiação e as condições do solo.' },
-                        { id: 3, categoria: 'Arborização', titulo: 'Transforme seu bairro', texto: 'Identifique áreas que precisam de atenção e compartilhe ideias com a comunidade.' }
-                    ]
+                    publicacoes: [], comentario: '', aviso: 'Carregando publicações…', enviando: false
                 };
             },
-            mounted() {
+            async mounted() {
                 try {
-                    const locais = JSON.parse(localStorage.getItem('floraweb.forum.publicacoes.v1') || '[]');
-                    if (Array.isArray(locais)) {
-                        this.publicacoes.unshift(...locais.map(publicacao => ({
-                            ...publicacao,
-                            categoria: this.categoriasPublicacao.includes(publicacao.categoria)
-                                ? publicacao.categoria
-                                : 'Arborização'
-                        })));
-                    }
-                } catch {
-                    this.erroPublicacao = 'Não foi possível recuperar as publicações locais.';
-                }
+                    this.publicacoes = await Flora.api('publicacoes');
+                    const id = new URLSearchParams(location.search).get('post');
+                    const post = this.publicacoes.find(p => p.id === id);
+                    if (post) await this.abrirPublicacao(post);
+                    this.aviso = id && !post ? 'Publicação não encontrada.' : '';
+                } catch (e) { this.aviso = e.message; }
             },
             computed: {
                 publicacoesVisiveis() {
@@ -333,27 +335,40 @@
                     this.busca = '';
                     this.publicacaoAberta = null;
                 },
-                publicar() {
-                    const { titulo, categoria, texto } = this.rascunho;
-                    if (!titulo || !texto || !this.categoriasPublicacao.includes(categoria)) return;
-
-                    const id = window.crypto?.randomUUID ? crypto.randomUUID() : 'local-' + Date.now();
-                    const publicacao = { id, titulo, categoria, texto, local: true };
+                async novaPublicacao() {
+                    try { if (await Flora.permitirEscrita()) this.$refs.modalPublicacao.showModal(); }
+                    catch (e) { this.aviso = e.message; }
+                },
+                async interagir(acao) {
+                    if (this.enviando) return;
+                    this.enviando = true;
+                    const post = this.publicacaoAberta;
                     try {
-                        const locais = JSON.parse(localStorage.getItem('floraweb.forum.publicacoes.v1') || '[]');
-                        localStorage.setItem('floraweb.forum.publicacoes.v1', JSON.stringify([publicacao, ...locais]));
-                    } catch {
-                        this.erroPublicacao = 'Não foi possível salvar neste navegador.';
-                        return;
-                    }
-
-                    this.publicacoes.unshift(publicacao);
+                        const comentar = acao === 'comentarios';
+                        await Flora.api('publicacoes/'+post.id+'/'+acao, comentar ? 'POST' : post.curtidas?.length ? 'DELETE' : 'PUT', comentar ? {texto:this.comentario} : undefined);
+                        if (comentar) this.comentario = '';
+                        this.publicacoes = await Flora.api('publicacoes');
+                        if (this.publicacaoAberta?.id === post.id) this.publicacaoAberta = this.publicacoes.find(item => item.id === post.id);
+                        this.aviso = '';
+                    } catch (e) { this.aviso = e.message; }
+                    finally { this.enviando = false; }
+                },
+                async publicar() {
+                    if (this.enviando) return;
+                    this.enviando = true;
+                    try {
+                        const post = await Flora.api('publicacoes','POST',this.rascunho);
+                        this.publicacoes.unshift(post);
+                        this.aviso = '';
+                    } catch (e) { this.erroPublicacao = e.message; return; }
+                    finally { this.enviando = false; }
                     this.rascunho = { titulo: '', categoria: '', texto: '' };
                     this.erroPublicacao = '';
                     this.selecionarCategoria('Todos');
                     this.$refs.modalPublicacao.close();
                 },
                 async abrirPublicacao(publicacao) {
+                    this.comentario = '';
                     this.idPublicacaoAnterior = publicacao.id;
                     this.publicacaoAberta = publicacao;
                     await this.$nextTick();
