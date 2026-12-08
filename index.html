@@ -16,6 +16,8 @@
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
     <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/vendor/supabase.js"></script>
+    <script src="assets/js/sessao.js"></script>
 </head>
 
 <body class="bg-[#EDF1DF] font-['Inter',sans-serif] text-[#183D23]">
@@ -266,8 +268,7 @@
                     <article class="card overflow-hidden rounded-lg bg-[#285C35] text-white">
                         <div id="mapa-ferramenta" aria-label="Mapa interativo do bairro Potengi"
                             class="relative z-0 h-44 w-full lg:h-60">
-                            <img src="assets/mapa-ferramenta.png" alt="Ilustração de um mapa com pontos de localização"
-                                class="h-full w-full object-cover">
+                            <p class="p-4">Carregando mapa…</p>
                         </div>
 
                         <h3 class="text-lg font-semibold">
@@ -311,24 +312,10 @@
                 <h2 class="mt-2 font-['Manrope',sans-serif] text-2xl font-semibold sm:text-3xl lg:text-5xl">Prioridades
                     no mapa</h2>
                 <div class="mt-6 grid gap-5 sm:mt-8 lg:grid-cols-2 lg:gap-7">
-                    <div class="flex flex-col gap-3">
-                        <div
-                            class="card flex-1 justify-center rounded-lg text-[#183D23] bg-[#E8F3E9] hover:bg-[#285C35] hover:text-white p-5">
-                            <h3 class="text-xl font-bold">Área prioritária</h3>
-                            <p>Possibilidade de plantio</p>
-                            <p class="mt-1 text-sm">Exemplo de registro</p>
-                        </div>
-                        <div
-                            class="card flex-1 justify-center rounded-lg bg-[#E8F3E9] p-5 text-[#183D23] hover:bg-[#285C35] hover:text-white">
-                            <h3 class="text-xl font-bold">Área verde</h3>
-                            <p>Vegetação existente</p>
-                            <p class="mt-1 text-sm">Exemplo de registro</p>
-                        </div>
-                        <div
-                            class="card flex-1 justify-center rounded-lg bg-[#E8F3E9] p-5 text-[#183D23] hover:bg-[#285C35] hover:text-white">
-                            <h3 class="text-xl font-bold">Manutenção</h3>
-                            <p>Necessita avaliação</p>
-                            <p class="mt-1 text-sm">Exemplo de registro</p>
+                    <div id="lista-prioridades" class="flex flex-col gap-3">
+                        <p v-if="aviso" role="status">{{ aviso }}</p>
+                        <div v-for="local in itens" :key="local.id" class="card flex-1 rounded-lg bg-[#E8F3E9] p-5 text-[#183D23]">
+                            <h3 class="text-xl font-bold">{{ local.nome }}</h3><p>{{ local.categoria }} · {{ local.prioridade }}</p><p>{{ local.andamento }}</p>
                         </div>
                         <a href="mapa.html"
                             class="btn h-12 w-full shrink-0 lg:h-16 border-0 bg-[#285C35] text-white shadow-none hover:bg-[#183D23]">Acessar
@@ -336,8 +323,7 @@
                     </div>
                     <div id="mapa-prioridades" aria-label="Mapa de prioridades do bairro Potengi, em Natal"
                         class="relative z-0 h-[320px] w-full overflow-hidden rounded-lg bg-[#E8F3E9] sm:h-[400px] lg:h-[448px]">
-                        <img src="assets/mapa-prioridades.png" alt="Mapa ilustrativo com três pontos de prioridade"
-                            class="h-full w-full object-contain">
+                        <p class="p-4">Carregando mapa…</p>
                     </div>
                 </div>
             </div>
@@ -350,27 +336,11 @@
                     <h2 class="mt-2 font-['Manrope',sans-serif] text-2xl font-semibold sm:text-3xl lg:text-5xl">
                         Conversas da comunidade</h2>
                 </div>
-                <div class="mt-6 grid gap-4 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-                    <a href="forum.html" class="card gap-3 rounded-xl bg-[#FDFCF2] p-4 lg:p-5 hover:bg-[#E8F3E9]">
-                        <p class="text-sm font-semibold">Equipe Flora Web · Conscientização</p>
-                        <img src="assets/post-arvores.png" alt=""
-                            class="h-40 w-full rounded-xl bg-[#E8F3E9] object-contain lg:h-60">
-                        <h3 class="text-xl font-bold">Por que plantar árvores?</h3>
-                        <p class="text-sm text-[#285C35]">Sombra e conforto nas ruas.</p>
-                    </a>
-                    <a href="forum.html" class="card gap-3 rounded-xl bg-[#FDFCF2] p-4 lg:p-5 hover:bg-[#E8F3E9]">
-                        <p class="text-sm font-semibold">Equipe Flora Web · Comunidade</p>
-                        <img src="assets/post-bairro.png" alt=""
-                            class="h-40 w-full rounded-xl bg-[#F7EDE3] object-contain lg:h-60">
-                        <h3 class="text-xl font-bold">Transforme seu bairro</h3>
-                        <p class="text-sm text-[#285C35]">Ideias para cuidar do Potengi.</p>
-                    </a>
-                    <a href="forum.html" class="card gap-3 rounded-xl bg-[#FDFCF2] p-4 lg:p-5 hover:bg-[#E8F3E9]">
-                        <p class="text-sm font-semibold">Equipe Flora Web · Arborização</p>
-                        <img src="assets/post-especies.png" alt=""
-                            class="h-40 w-full rounded-xl bg-[#DDEBDC] object-contain lg:h-60">
-                        <h3 class="text-xl font-bold">A árvore certa no lugar certo</h3>
-                        <p class="text-sm text-[#285C35]">Espécies e espaço para crescer.</p>
+                <div id="conversas" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <p v-if="aviso" role="status">{{ aviso }}</p>
+                    <a v-for="post in itens" :key="post.id" :href="'forum.html?post=' + post.id" class="card gap-3 rounded-xl bg-[#FDFCF2] p-5 hover:bg-[#E8F3E9]">
+                        <p>{{ post.autorNome }} · {{ post.categoria }}</p>
+                        <h3 class="text-xl font-bold">{{ post.titulo }}</h3><p class="line-clamp-3">{{ post.texto }}</p>
                     </a>
                 </div>
                 <a href="forum.html"
@@ -506,8 +476,24 @@
         document.getElementById('panorama').hidden = false;
     </script>
     <script>
+        const locaisHome = FloraLocais.ler();
+        for (const [id, fonte, vazio] of [
+            ['#lista-prioridades', locaisHome.then(locais => {
+                const ordem = ['Alta', 'Média', 'Baixa', 'A definir'];
+                return locais.slice().sort((a,b) => ordem.indexOf(a.prioridade) - ordem.indexOf(b.prioridade)).slice(0,3);
+            }), 'Nenhum local publicado.'],
+            ['#conversas', Flora.api('publicacoes?limite=3'), 'Nenhuma publicação ainda.']
+        ]) {
+            Vue.createApp({
+                data: () => ({ itens: [], aviso: 'Carregando…' }),
+                async mounted() {
+                    try { this.itens = await fonte; this.aviso = this.itens.length ? '' : vazio; }
+                    catch (e) { this.aviso = e.message; }
+                }
+            }).mount(id);
+        }
         document.querySelectorAll('#mapa-prioridades, #mapa-ferramenta').forEach((elemento) => {
-            if (!window.L) return;
+            if (!window.L) { elemento.textContent = 'Mapa indisponível.'; return; }
 
             // A imagem continua visível se o Leaflet não carregar.
             elemento.replaceChildren();
@@ -523,10 +509,10 @@
 
             const marcadores = L.layerGroup().addTo(mapa);
 
-            function atualizarPontos() {
+            async function atualizarPontos() {
                 let registros;
                 try {
-                    registros = FloraLocais.ler();
+                    registros = await locaisHome;
                 } catch {
                     return;
                 }
@@ -551,11 +537,7 @@
             }
 
             atualizarPontos();
-            window.addEventListener('pageshow', atualizarPontos);
-            window.addEventListener('storage', (evento) => {
-                if (evento.key === FloraLocais.chave || evento.key === null) atualizarPontos();
-            });
-        })();
+        });
     </script>
 </body>
 

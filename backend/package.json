@@ -3,12 +3,17 @@
   "private": true,
   "scripts": {
     "db:validar": "prisma validate --schema ./schema.prisma",
-    "db:gerar": "prisma generate --schema ./schema.prisma"
+    "db:gerar": "prisma generate --schema ./schema.prisma",
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "node --test api.test.mjs",
+    "test:e2e": "node --env-file-if-exists=.env e2e.mjs"
   },
   "dependencies": {
-    "@prisma/client": "6.19.0"
+    "@prisma/client": "6.19.0",
+    "@supabase/supabase-js": "2.49.1"
   },
   "devDependencies": {
-    "prisma": "6.19.0"
+    "prisma": "6.19.0",
+    "playwright": "1.56.1"
   }
 }

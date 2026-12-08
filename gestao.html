@@ -14,6 +14,8 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Manrope:wght@600;700&amp;display=swap"
         rel="stylesheet">
+<script src="/vendor/supabase.js"></script>
+    <script src="assets/js/sessao.js"></script>
 </head>
 
 <body class="bg-[#F7FAF6] font-['Inter',sans-serif] text-[#183D23]">
@@ -195,7 +197,7 @@
                 </template>
 
                 <form v-else class="grid gap-3" @submit.prevent="confirmarRegistro">
-                    <p class="text-sm text-[#52665A]">{{ modal === 'revisao' ? 'Confira os dados antes de salvar neste navegador.' : 'Descreva o ponto que você identificou no Potengi.' }}</p>
+                    <p class="text-sm text-[#52665A]">{{ modal === 'revisao' ? 'Confira os dados antes de salvar no Flora Web.' : 'Descreva o ponto que você identificou no Potengi.' }}</p>
                     <div class="grid gap-1 rounded-lg bg-[#E8F3E9] p-3">
                         <label for="registro-nome" class="text-sm font-semibold">Local</label>
                         <input id="registro-nome" v-model.trim="rascunho.nome" type="text" required maxlength="100"
@@ -241,14 +243,6 @@
     </div>
     <script src="assets/js/locais.js"></script>
     <script>
-        const registrosExemplo = [
-            { id: 2, nome: 'Área verde 02', categoria: 'Área verde', prioridade: 'Baixa', situacao: 'Em avaliação' },
-            { id: 4, nome: 'Local prioritário 04', categoria: 'Plantio', prioridade: 'Alta', situacao: 'Pendente' },
-            { id: 1, nome: 'Área verde 01', categoria: 'Área verde', prioridade: 'Baixa', situacao: 'Em avaliação' },
-            { id: 5, nome: 'Local prioritário 05', categoria: 'Plantio', prioridade: 'Alta', situacao: 'Pendente' },
-            { id: 3, nome: 'Área verde 03', categoria: 'Área verde', prioridade: 'Média', situacao: 'Em avaliação' },
-            { id: 6, nome: 'Local prioritário 06', categoria: 'Manutenção', prioridade: 'Média', situacao: 'Pendente' }
-        ].map(local => ({ ...local, observacao: 'Registro demonstrativo do bairro Potengi, em Natal.' }));
         const categorias = ['Área verde', 'Plantio', 'Manutenção'];
 
 
@@ -272,19 +266,19 @@
                     tipos: [{ nome: 'Todos', valor: '' }, { nome: 'Áreas verdes', valor: 'verdes' }, { nome: 'Locais prioritários', valor: 'prioritarios' }],
                     categorias,
                     salvos: [], filtro: '', busca: '', tipoBusca: '', modal: '',
-                    selecionado: null, veioDaBusca: false, rascunho: {}, aviso: '', erro: ''
+                    selecionado: null, veioDaBusca: false, rascunho: {}, aviso: 'Carregando registros…', erro: ''
                 };
             },
-            mounted() {
+            async mounted() {
                 try {
-                    this.salvos = FloraLocais.ler();
-                } catch {
-                    this.aviso = 'Não foi possível carregar os registros deste navegador.';
+                    this.salvos = await FloraLocais.ler();
+                    this.aviso = '';
+                } catch (e) { this.aviso = e.message;
                 }
             },
             computed: {
                 registros() {
-                    return [...registrosExemplo, ...this.salvos];
+                    return this.salvos;
                 },
                 registrosFiltrados() {
                     return this.registros.filter(local => !this.filtro || local.situacao === this.filtro);
@@ -318,6 +312,8 @@
                     return this.registros.filter(local => !situacao || local.situacao === situacao).length;
                 },
                 async abrir(tipo) {
+                    try { if (tipo === 'registro' && !await Flora.permitirEscrita()) return; }
+                    catch (e) { this.aviso = e.message; return; }
                     this.modal = tipo;
                     this.erro = '';
                     if (tipo === 'registro') this.rascunho = { nome: '', categoria: '', observacao: '' };
@@ -333,7 +329,7 @@
                     this.veioDaBusca = veioDaBusca;
                     this.abrir('detalhes');
                 },
-                confirmarRegistro() {
+                async confirmarRegistro() {
                     if (!this.rascunho.nome || !categorias.includes(this.rascunho.categoria) || !this.rascunho.observacao) {
                         this.erro = 'Preencha o local, a categoria e a observação.';
                         return;
@@ -344,13 +340,12 @@
                         return;
                     }
                     try {
-                        this.salvos = FloraLocais.adicionar({ ...this.rascunho });
-                    } catch {
-                        this.erro = 'Não foi possível salvar neste navegador.';
+                        this.salvos.unshift(await FloraLocais.adicionar({ ...this.rascunho }));
+                    } catch (e) { this.erro = e.message;
                         return;
                     }
                     this.filtro = '';
-                    this.aviso = 'Registro salvo neste navegador.';
+                    this.aviso = 'Registro salvo no Flora Web.';
                     this.$refs.janela.close();
                 }
             }

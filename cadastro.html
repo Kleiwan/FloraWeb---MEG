@@ -91,61 +91,19 @@
                 class="font-semibold text-[#285C35] transition-colors hover:text-[#367A46] hover:underline">Entre</a>
             </p>
           </div>
-        </form>
+        <p id="retorno-cadastro" role="status"></p></form>
       </div>
     </section>
   </main>
 
-  <script src="assets/js/sessao.js"></script>
+  <script src="/vendor/supabase.js"></script>
+    <script src="assets/js/sessao.js"></script>
   <script>
     const formulario = document.getElementById('form-cadastro');
     const senha = document.getElementById('senha');
     const confirmacao = document.getElementById('confirmar-senha');
     const campoNome = document.getElementById('nome');
     const campoEmail = document.getElementById('email');
-
-    const chaveContas = 'floraweb.contas.v1';
-    const ITERACOES_SENHA = 600000;
-
-    function bytesParaBase64(bytes) {
-      let binario = '';
-      bytes.forEach((byte) => { binario += String.fromCharCode(byte); });
-      return btoa(binario);
-    }
-
-    async function gerarCredenciaisSenha(senhaTexto) {
-      if (!window.crypto || !window.crypto.subtle) {
-        throw new Error('CRIPTOGRAFIA_INDISPONIVEL');
-      }
-
-      const salt = window.crypto.getRandomValues(new Uint8Array(16));
-      const chave = await window.crypto.subtle.importKey(
-        'raw',
-        new TextEncoder().encode(senhaTexto),
-        'PBKDF2',
-        false,
-        ['deriveBits']
-      );
-
-      const resultado = await window.crypto.subtle.deriveBits(
-        {
-          name: 'PBKDF2',
-          salt,
-          iterations: ITERACOES_SENHA,
-          hash: 'SHA-256'
-        },
-        chave,
-        256
-      );
-
-      return {
-        senhaAlgoritmo: 'PBKDF2-SHA-256',
-        senhaSalt: bytesParaBase64(salt),
-        senhaHash: bytesParaBase64(new Uint8Array(resultado)),
-        senhaIteracoes: ITERACOES_SENHA
-      };
-    }
-
 
     formulario.addEventListener('input', () => {
       senha.setCustomValidity('');
@@ -195,47 +153,13 @@
       const email = campoEmail.value.trim().toLowerCase();
 
       try {
-        const salvas = JSON.parse(localStorage.getItem(chaveContas) || '[]');
-        if (!Array.isArray(salvas)) {
-          throw new Error('DADOS_INVALIDOS');
-        }
-
-        const existe = salvas.some((conta) =>
-          String(conta.email || '').trim().toLowerCase() === email
-        );
-
-        if (existe) {
-          campoEmail.setCustomValidity('Este e-mail já está cadastrado. Entre na sua conta.');
-          campoEmail.reportValidity();
-          return;
-        }
-
-        const credenciais = await gerarCredenciaisSenha(senha.value);
-        const novaConta = {
-          nome,
-          email,
-          ...credenciais,
-          perfil: {
-            bairro: 'Potengi · Natal, RN'
-          },
-          criadaEm: new Date().toISOString()
-        };
-
-        salvas.push(novaConta);
-        localStorage.setItem(chaveContas, JSON.stringify(salvas));
-
-        try {
-          FloraSessao.salvar(email);
-          window.location.href = 'index.html';
-        } catch {
-          window.location.href = 'login.html';
-        }
+        const client = await Flora.cliente();
+        const {data,error} = await client.auth.signUp({email, password:senha.value, options:{data:{nome},emailRedirectTo:new URL('perfil.html',location.href).href}});
+        if (error) throw error;
+        if (data.session) location.assign('perfil.html');
+        else document.getElementById('retorno-cadastro').textContent = 'Confira seu e-mail para confirmar o cadastro e entrar.';
       } catch (erro) {
-        if (erro && erro.message === 'CRIPTOGRAFIA_INDISPONIVEL') {
-          campoEmail.setCustomValidity('Abra o FloraWeb por HTTPS ou por localhost para cadastrar com segurança.');
-        } else {
-          campoEmail.setCustomValidity('Não foi possível salvar a conta neste navegador.');
-        }
+        campoEmail.setCustomValidity(erro.message);
         campoEmail.reportValidity();
       }
     });

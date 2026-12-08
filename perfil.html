@@ -112,18 +112,18 @@
                     class="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-x-7 sm:gap-y-2 lg:ml-[57px] text-[#484D55]">
                     <li class="flex min-w-0 flex-col items-center gap-1 sm:flex-row sm:items-end sm:gap-5">
                         <span
-                            class="font-['Manrope',sans-serif] text-2xl sm:text-[32px] leading-[1.2] font-semibold [font-feature-settings:'salt'_1]">0</span>
+                            class="font-['Manrope',sans-serif] text-2xl sm:text-[32px] leading-[1.2] font-semibold [font-feature-settings:'salt'_1]">{{ perfil.posts ?? 0 }}</span>
                         <span class="text-xs sm:text-[18px] leading-[1.4]">Publicações</span>
                     </li>
                     <li class="flex min-w-0 flex-col items-center gap-1 sm:flex-row sm:items-end sm:gap-5">
                         <span
-                            class="font-['Manrope',sans-serif] text-2xl sm:text-[32px] leading-[1.2] font-semibold [font-feature-settings:'salt'_1]">0</span>
+                            class="font-['Manrope',sans-serif] text-2xl sm:text-[32px] leading-[1.2] font-semibold [font-feature-settings:'salt'_1]">{{ perfil.locais ?? 0 }}</span>
                         <span class="text-xs sm:text-[18px] leading-[1.4]">Registros</span>
                     </li>
                     <li class="flex min-w-0 flex-col items-center gap-1 sm:flex-row sm:items-end sm:gap-5">
                         <span
-                            class="font-['Manrope',sans-serif] text-2xl sm:text-[32px] leading-[1.2] font-semibold [font-feature-settings:'salt'_1]">0</span>
-                        <span class="text-xs sm:text-[18px] leading-[1.4]">Favoritos</span>
+                            class="font-['Manrope',sans-serif] text-2xl sm:text-[32px] leading-[1.2] font-semibold [font-feature-settings:'salt'_1]">{{ perfil.curtidas ?? 0 }}</span>
+                        <span class="text-xs sm:text-[18px] leading-[1.4]">Curtidas</span>
                     </li>
                 </ul>
             </div>
@@ -135,11 +135,11 @@
                 class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm sm:mt-[26px] sm:gap-x-12 sm:text-[18px] leading-[normal] font-semibold">
                 <li><span class="transition-colors hover:text-[#367A46]">Publicações</span></li>
                 <li><span class="transition-colors hover:text-[#367A46]">Registros</span></li>
-                <li><span class="transition-colors hover:text-[#367A46]">Favoritos</span></li>
+                <li><span class="transition-colors hover:text-[#367A46]">Curtidas</span></li>
             </ul>
 
             <div class="mt-8 lg:mt-[59px] text-[#52665A]">
-                <p class="text-[18px] leading-[normal]">Você ainda não possui atividades.</p>
+                <p class="text-[18px] leading-[normal]">Consulte suas publicações e registros nas páginas da comunidade.</p>
                 <p class="mt-[18px] text-[16px] leading-[normal]">Explore o mapa ou participe da comunidade para
                     começar.</p>
             </div>
@@ -165,7 +165,7 @@
                     {{ revisando ? 'Revisão · Editar perfil' : 'Editar perfil' }}
                 </h2>
                 <p class="mt-3 text-[#285C35]">
-                    {{ revisando ? 'Confira os dados antes de salvar neste navegador.' : 'Atualize os dados públicos do perfil.' }}
+                    {{ revisando ? 'Confira os dados antes de atualizar seu perfil.' : 'Atualize os dados da sua conta.' }}
                 </p>
 
                 <form class="mt-4 grid gap-4" @submit.prevent="confirmar">
@@ -263,9 +263,9 @@
             </div>
         </div>
     </footer>
+    <script src="/vendor/supabase.js"></script>
     <script src="assets/js/sessao.js"></script>
     <script>
-        const chaveContas = 'floraweb.contas.v1';
         const bairroPadrao = 'Potengi · Natal, RN';
 
 
@@ -284,39 +284,9 @@
                     emailAutenticado: ''
                 };
             },
-            mounted() {
-                try {
-                    const sessao = FloraSessao.obter();
-                    if (!sessao) {
-                        window.location.replace('login.html');
-                        return;
-                    }
-
-                    const contas = JSON.parse(localStorage.getItem(chaveContas) || '[]');
-                    if (!Array.isArray(contas)) {
-                        throw new Error('CONTAS_INVALIDAS');
-                    }
-
-                    const conta = contas.find((item) =>
-                        String(item.email || '').trim().toLowerCase() === String(sessao.email).trim().toLowerCase()
-                    );
-
-                    if (!conta || !conta.senhaHash || !conta.senhaSalt) {
-                        FloraSessao.encerrar();
-                        window.location.replace('login.html');
-                        return;
-                    }
-
-                    this.emailAutenticado = conta.email;
-                    this.perfil = {
-                        nome: String(conta.nome || 'Usuário').trim().slice(0, 60),
-                        email: conta.email,
-                        bairro: String(conta.perfil && conta.perfil.bairro || bairroPadrao).trim().slice(0, 80)
-                    };
-                } catch {
-                    this.aviso = 'Não foi possível carregar os dados da conta neste navegador.';
-                    window.location.replace('login.html');
-                }
+            async mounted() {
+                try { this.perfil = await Flora.api('perfil'); }
+                catch (e) { if (e.status === 401) Flora.login(); else this.aviso = e.message; }
             },
             methods: {
                 async abrirEdicao() {
@@ -355,42 +325,19 @@
                     }
 
                     try {
-                        const contas = JSON.parse(localStorage.getItem(chaveContas) || '[]');
-                        if (!Array.isArray(contas)) throw new Error('CONTAS_INVALIDAS');
-
-                        const indice = contas.findIndex((item) =>
-                            String(item.email || '').trim().toLowerCase() === this.emailAutenticado.toLowerCase()
-                        );
-                        if (indice === -1) throw new Error('CONTA_NAO_ENCONTRADA');
-
-                        const contaAtualizada = {
-                            ...contas[indice],
-                            nome: this.rascunho.nome.slice(0, 60),
-                            perfil: {
-                                ...(contas[indice].perfil || {}),
-                                bairro: this.rascunho.bairro.slice(0, 80)
-                            }
-                        };
-
-                        contas[indice] = contaAtualizada;
-                        localStorage.setItem(chaveContas, JSON.stringify(contas));
-
-                        this.perfil = {
-                            nome: contaAtualizada.nome,
-                            email: contaAtualizada.email,
-                            bairro: contaAtualizada.perfil.bairro
-                        };
-                        this.aviso = 'Perfil atualizado na conta deste navegador.';
+                        Object.assign(this.perfil, await Flora.api('perfil','PATCH',this.rascunho));
+                        this.aviso = 'Perfil atualizado.';
                         this.$refs.dialogoPerfil.close();
-                    } catch {
-                        this.erro = 'Não foi possível salvar as alterações da conta neste navegador.';
+                    } catch (e) {
+                        this.erro = e.message;
                     }
                 },
-                sair() {
+                async sair() {
                     try {
-                        FloraSessao.encerrar();
-                    } finally {
+                        const {error} = await (await Flora.cliente()).auth.signOut();
+                        if (error) throw error;
                         window.location.replace('login.html');
+                    } catch (e) { this.aviso = e.message;
                     }
                 }
             }
