@@ -16,8 +16,9 @@
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
     <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="/vendor/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.js"></script>
     <script src="assets/js/sessao.js"></script>
+    <script src="assets/js/dados.js"></script>
 </head>
 
 <body class="bg-[#EDF1DF] font-['Inter',sans-serif] text-[#183D23]">
@@ -482,7 +483,7 @@
                 const ordem = ['Alta', 'Média', 'Baixa', 'A definir'];
                 return locais.slice().sort((a,b) => ordem.indexOf(a.prioridade) - ordem.indexOf(b.prioridade)).slice(0,3);
             }), 'Nenhum local publicado.'],
-            ['#conversas', Flora.api('publicacoes?limite=3'), 'Nenhuma publicação ainda.']
+            ['#conversas', FloraDados.recentes(), 'Nenhuma publicação ainda.']
         ]) {
             Vue.createApp({
                 data: () => ({ itens: [], aviso: 'Carregando…' }),
