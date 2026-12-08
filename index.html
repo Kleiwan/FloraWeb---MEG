@@ -262,51 +262,185 @@
         </section>
 
         <section id="ferramentas" class="bg-[url(assets/textura-jardim.png)] bg-[#E1EBDA]">
-            <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-18">
+            <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-18">
                 <p class="font-semibold text-[#285C35]">Nossas ferramentas</p>
-                <h2 class="mt-2 font-['Manrope',sans-serif] text-2xl font-semibold sm:text-3xl lg:text-5xl">Ferramentas
-                    do Floraweb</h2>
-                <div class="mt-6 grid gap-4 sm:mt-8 sm:gap-5 lg:grid-cols-2">
-                    <article class="card overflow-hidden rounded-lg bg-[#285C35] text-white">
+                <h2
+                    class="mt-2 font-['Manrope',sans-serif] text-2xl font-semibold tracking-tight sm:text-3xl lg:text-5xl">
+                    Ferramentas do Floraweb</h2>
+                <p class="mt-4 max-w-xl text-sm leading-relaxed text-[#425847] sm:text-base">Explore, planeje e
+                    contribua para um Potengi mais verde.</p>
+                <div class="mt-8 grid gap-4 sm:mt-10 sm:gap-5 lg:grid-cols-2">
+                    <article
+                        class="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#285C35] bg-[#285C35] text-white shadow-sm">
                         <div id="mapa-ferramenta" aria-label="Mapa interativo do bairro Potengi"
-                            class="relative z-0 h-44 w-full lg:h-60">
+                            class="relative z-0 min-h-56 w-full flex-1 bg-[#D3EFD5] text-[#183D23] lg:min-h-64">
                             <p class="p-4">Carregando mapa…</p>
                         </div>
-
-                        <h3 class="text-lg font-semibold">
-                            <a href="mapa.html" class="block p-5 hover:bg-[#183D23] focus-visible:underline">
-                                Mapeamento interativo
-                            </a>
-                        </h3>
-                    </article>
-                    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 lg:gap-5">
-                        <a id="link-diagnostico" href="#diagnostico"
-                            class="card rounded-lg bg-[#FAF6E8] p-5 hover:bg-[#E8F3E9]">
-                            <h3 class="text-xl font-bold">Diagnóstico territorial</h3>
-                            <p class="mt-2">Conheça o território.</p>
+                        <a href="mapa.html"
+                            class="group flex items-center gap-4 p-5 transition-colors hover:bg-[#183D23] focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-white sm:p-6">
+                            <span
+                                class="grid size-12 shrink-0 place-items-center rounded-xl bg-white/10 text-[#B8E4BD]"><svg
+                                    class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Zm6-3v15m6-12v15" />
+                                </svg></span>
+                            <div class="min-w-0 flex-1">
+                                <h3 class="font-['Manrope',sans-serif] text-xl font-bold leading-tight sm:text-2xl">
+                                    Mapeamento interativo</h3>
+                                <p class="mt-1 text-sm leading-relaxed text-[#D3EFD5]">Explore as áreas verdes do
+                                    bairro.</p>
+                            </div>
+                            <span
+                                class="grid size-10 shrink-0 place-items-center rounded-full border border-white/30 text-white transition-colors group-hover:bg-white group-hover:text-[#285C35]"><svg
+                                    class="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M7 17 17 7M7 7h10v10" />
+                                </svg></span>
                         </a>
-                        <a href="especies.html" class="card rounded-lg bg-[#FAF6E8] p-5 hover:bg-[#E8F3E9]">
-                            <h3 class="text-xl font-bold">Recomendação de espécies</h3>
-                            <p class="mt-2">Escolha a árvore adequada.</p>
+                    </article>
+                    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 lg:grid-rows-2 lg:gap-5">
+                        <a id="link-diagnostico" href="#diagnostico"
+                            class="group flex min-w-0 flex-col justify-between gap-5 rounded-2xl border border-[#BACDB5] bg-[#FAF6E8] p-5 text-[#183D23] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#759779] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#285C35] motion-reduce:transform-none sm:p-6">
+                            <div class="flex items-center justify-between gap-3">
+                                <span
+                                    class="grid size-12 shrink-0 place-items-center rounded-xl bg-[#285C35]/10 text-[#285C35]"><svg
+                                        class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M3 3v18h18M8 16v-5m5 5V7m5 9V4" />
+                                    </svg></span>
+                                <span
+                                    class="grid size-9 shrink-0 place-items-center rounded-full border border-[#285C35]/20 text-[#285C35] transition-colors group-hover:bg-[#285C35] group-hover:text-white"><svg
+                                        class="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M7 17 17 7M7 7h10v10" />
+                                    </svg></span>
+                            </div>
+                            <div>
+                                <h3
+                                    class="font-['Manrope',sans-serif] text-xl sm:text-2xl font-bold leading-tight tracking-tight">
+                                    Diagnóstico territorial</h3>
+                                <p class="mt-2 text-sm leading-relaxed text-[#425847]">Conheça o território e seus
+                                    indicadores ambientais.</p>
+                            </div>
+                        </a>
+                        <a href="especies.html"
+                            class="group flex min-w-0 flex-col justify-between gap-5 rounded-2xl border border-[#BACDB5] bg-[#D1E3C8] p-5 text-[#183D23] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#759779] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#285C35] motion-reduce:transform-none sm:p-6">
+                            <div class="flex items-center justify-between gap-3">
+                                <span
+                                    class="grid size-12 shrink-0 place-items-center rounded-xl bg-[#285C35]/10 text-[#285C35]"><svg
+                                        class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path
+                                            d="M12 22v-9M12 15C4 15 3 9 3 6c6 0 9 3 9 9Zm0-3c0-6 3-9 9-9 0 6-3 9-9 9ZM6 22h12" />
+                                    </svg></span>
+                                <span
+                                    class="grid size-9 shrink-0 place-items-center rounded-full border border-[#285C35]/20 text-[#285C35] transition-colors group-hover:bg-[#285C35] group-hover:text-white"><svg
+                                        class="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M7 17 17 7M7 7h10v10" />
+                                    </svg></span>
+                            </div>
+                            <div>
+                                <h3
+                                    class="font-['Manrope',sans-serif] text-xl sm:text-2xl font-bold leading-tight tracking-tight">
+                                    Recomendação de espécies</h3>
+                                <p class="mt-2 text-sm leading-relaxed text-[#425847]">Encontre árvores adequadas às
+                                    características de cada local.</p>
+                            </div>
                         </a>
                     </div>
                 </div>
                 <div class="mt-4 grid gap-4 sm:mt-5 sm:grid-cols-3 sm:gap-5">
-                    <a href="gestao.html" class="card rounded-lg bg-[#FAF6E8] p-5 hover:bg-[#E8F3E9]">
-                        <h3 class="font-bold">Gestão e manutenção</h3>
-                        <p class="mt-2 text-sm">Acompanhe registros</p>
+                    <a href="gestao.html"
+                        class="group flex min-w-0 flex-col justify-between gap-5 rounded-2xl border border-[#BACDB5] bg-[#FAF6E8] p-5 text-[#183D23] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#759779] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#285C35] motion-reduce:transform-none sm:p-6">
+                        <div class="flex items-center justify-between gap-3">
+                            <span
+                                class="grid size-12 shrink-0 place-items-center rounded-xl bg-[#285C35]/10 text-[#285C35]"><svg
+                                    class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <rect x="5" y="4" width="14" height="18" rx="2" />
+                                    <rect x="9" y="2" width="6" height="4" rx="1" />
+                                    <path d="m9 14 2 2 4-5" />
+                                </svg></span>
+                            <span
+                                class="grid size-9 shrink-0 place-items-center rounded-full border border-[#285C35]/20 text-[#285C35] transition-colors group-hover:bg-[#285C35] group-hover:text-white"><svg
+                                    class="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M7 17 17 7M7 7h10v10" />
+                                </svg></span>
+                        </div>
+                        <div>
+                            <h3
+                                class="font-['Manrope',sans-serif] text-lg sm:text-xl font-bold leading-tight tracking-tight">
+                                Gestão e manutenção</h3>
+                            <p class="mt-2 text-sm leading-relaxed text-[#425847]">Acompanhe registros e necessidades de
+                                manutenção.</p>
+                        </div>
                     </a>
-                    <a href="mapa.html" class="card rounded-lg bg-[#FAF6E8] p-5 hover:bg-[#E8F3E9]">
-                        <h3 class="font-bold">Registro de locais</h3>
-                        <p class="mt-2 text-sm">Identifique necessidades</p>
+                    <a href="mapa.html"
+                        class="group flex min-w-0 flex-col justify-between gap-5 rounded-2xl border border-[#BACDB5] bg-[#FAF6E8] p-5 text-[#183D23] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#759779] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#285C35] motion-reduce:transform-none sm:p-6">
+                        <div class="flex items-center justify-between gap-3">
+                            <span
+                                class="grid size-12 shrink-0 place-items-center rounded-xl bg-[#285C35]/10 text-[#285C35]"><svg
+                                    class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0ZM9 10h6m-3-3v6" />
+                                </svg></span>
+                            <span
+                                class="grid size-9 shrink-0 place-items-center rounded-full border border-[#285C35]/20 text-[#285C35] transition-colors group-hover:bg-[#285C35] group-hover:text-white"><svg
+                                    class="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M7 17 17 7M7 7h10v10" />
+                                </svg></span>
+                        </div>
+                        <div>
+                            <h3
+                                class="font-['Manrope',sans-serif] text-lg sm:text-xl font-bold leading-tight tracking-tight">
+                                Registro de locais</h3>
+                            <p class="mt-2 text-sm leading-relaxed text-[#425847]">Identifique locais que precisam de
+                                atenção ou novos plantios.</p>
+                        </div>
                     </a>
-                    <a href="forum.html" class="card rounded-lg bg-[#FAF6E8] p-5 hover:bg-[#E8F3E9]">
-                        <h3 class="font-bold">Comunidade</h3>
-                        <p class="mt-2 text-sm">Compartilhe ideias</p>
+                    <a href="forum.html"
+                        class="group flex min-w-0 flex-col justify-between gap-5 rounded-2xl border border-[#BACDB5] bg-[#FAF6E8] p-5 text-[#183D23] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#759779] hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#285C35] motion-reduce:transform-none sm:p-6">
+                        <div class="flex items-center justify-between gap-3">
+                            <span
+                                class="grid size-12 shrink-0 place-items-center rounded-xl bg-[#285C35]/10 text-[#285C35]"><svg
+                                    class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                                    aria-hidden="true">
+                                    <path d="M21 11a9 9 0 0 1-9 9H3l2-5a9 9 0 1 1 16-4ZM8 10h8m-8 4h5" />
+                                </svg></span>
+                            <span
+                                class="grid size-9 shrink-0 place-items-center rounded-full border border-[#285C35]/20 text-[#285C35] transition-colors group-hover:bg-[#285C35] group-hover:text-white"><svg
+                                    class="size-5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M7 17 17 7M7 7h10v10" />
+                                </svg></span>
+                        </div>
+                        <div>
+                            <h3
+                                class="font-['Manrope',sans-serif] text-lg sm:text-xl font-bold leading-tight tracking-tight">
+                                Comunidade</h3>
+                            <p class="mt-2 text-sm leading-relaxed text-[#425847]">Compartilhe ideias e participe da
+                                arborização do bairro.</p>
+                        </div>
                     </a>
                 </div>
             </div>
         </section>
+
 
         <section id="prioridades" class="bg-[url(assets/textura-jardim.png)] bg-[#144C40] text-[#E8F3E9]">
             <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
@@ -317,11 +451,12 @@
                     <div id="lista-prioridades" class="flex flex-col gap-3">
                         <p v-if="aviso" role="status">{{ aviso }}</p>
                         <button v-for="local in itens" :key="local.id" type="button"
-                            :disabled="!pontosPrioritarios.has(local.id)"
-                            @click="pontosPrioritarios.get(local.id)()"
+                            :disabled="!pontosPrioritarios.has(local.id)" @click="pontosPrioritarios.get(local.id)()"
                             class="rounded-lg bg-[#E8F3E9] px-4 py-3 text-left text-[#183D23] enabled:cursor-pointer enabled:hover:bg-white focus-visible:outline-2">
-                            <span class="block break-words text-base font-semibold leading-tight">{{ local.nome }}</span>
-                            <span class="mt-1 block text-sm leading-snug">{{ local.categoria }} · {{ local.prioridade }} · {{ local.andamento }}</span>
+                            <span class="block break-words text-base font-semibold leading-tight">{{ local.nome
+                                }}</span>
+                            <span class="mt-1 block text-sm leading-snug">{{ local.categoria }} · {{ local.prioridade }}
+                                · {{ local.andamento }}</span>
                         </button>
                         <a href="mapa.html"
                             class="btn h-12 w-full shrink-0 border-0 bg-[#285C35] text-white shadow-none hover:bg-[#183D23]">Acessar
